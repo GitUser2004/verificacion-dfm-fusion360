@@ -1,0 +1,66 @@
+{
+  "clave": "12_cota_negativa/impreso",
+  "titulo": "Impreso: ancho de ventana negativo",
+  "explicacion": "Con -4 mm el rectángulo de la ventana se dibuja hacia el otro lado de su cota: la ventana se corre 4 mm a la izquierda. Fusion no avisa.",
+  "parametro": "ventana_ancho",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "-4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    }
+  ],
+  "error_carpeta": "12_cota_negativa",
+  "pieza": "impreso"
+}

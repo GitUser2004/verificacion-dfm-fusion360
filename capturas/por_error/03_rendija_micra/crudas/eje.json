@@ -1,0 +1,76 @@
+{
+  "clave": "03_rendija_micra/eje",
+  "titulo": "Eje: ranura de salida de 0.001 mm de ancho",
+  "explicacion": "La ranura de salida queda reducida a un corte de una micra: ningún inserto entra ahí.",
+  "parametro": "ranura_ancho",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "eje_antes.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "eje_despues.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "0.001 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": "rendija de 0.001 mm",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "rendija de 0.001 mm"
+      ],
+      "huella": [
+        1,
+        17,
+        84146.756,
+        14903.926
+      ]
+    }
+  ],
+  "error_carpeta": "03_rendija_micra",
+  "pieza": "eje"
+}

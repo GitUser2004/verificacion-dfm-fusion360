@@ -1,0 +1,67 @@
+{
+  "clave": "05_agujeros_tangentes/soporte",
+  "titulo": "Soporte: agujeros del patrón tangentes entre sí",
+  "explicacion": "Con paso igual al diámetro, los agujeros del patrón se tocan en una línea (tubos rojos).",
+  "parametro": "paso_y",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "6 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": "2 aristas no variedad",
+      "caras_rojas": 0,
+      "aristas_rojas": 2,
+      "alertas": [
+        "2 aristas no variedad",
+        "filo de 0.0°"
+      ],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    }
+  ],
+  "error_carpeta": "05_agujeros_tangentes",
+  "pieza": "soporte"
+}

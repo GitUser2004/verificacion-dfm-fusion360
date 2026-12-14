@@ -1,0 +1,76 @@
+{
+  "clave": "09_pieza_partida/eje",
+  "titulo": "Eje: la ranura de salida parte el eje",
+  "explicacion": "Con 15 mm de profundidad la ranura llega al eje de giro y el eje queda en dos cuerpos.",
+  "parametro": "ranura_prof",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "eje_antes.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "eje_despues.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "15 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": "2 cuerpos sólidos",
+      "caras_rojas": 8,
+      "aristas_rojas": 0,
+      "alertas": [
+        "2 cuerpos sólidos"
+      ],
+      "huella": [
+        2,
+        16,
+        82026.315,
+        15766.302
+      ]
+    }
+  ],
+  "error_carpeta": "09_pieza_partida",
+  "pieza": "eje"
+}

@@ -1,0 +1,49 @@
+{
+  "nombre": "haas_referencia",
+  "estado": "Referencia tomada de la bibliografía. Sin confirmar con un taller real.",
+  "material": "aluminio 6061/7075",
+  "fresado": {
+    "maquina": {
+      "modelo": "Haas VF-2",
+      "recorridos_mm": [762, 406, 508],
+      "fuente": "docs/bibliografia_manufactura.md [M1]"
+    },
+    "herramientas": [
+      {
+        "nombre": "Kyocera SGS 44769 (serie 43ML)",
+        "diametro_mm": 6.0,
+        "filo_mm": 10.0,
+        "alcance_mm": 19.99,
+        "radio_punta_mm": 0.5,
+        "fuente": "[M5]"
+      }
+    ],
+    "reglas": {}
+  },
+  "torneado": {
+    "maquina": {
+      "modelo": "Haas TL-1",
+      "diametro_max_poste_mm": 406,
+      "diametro_max_torreta_mm": 203,
+      "largo_max_mm": 762,
+      "fuente": "[M3]; el diámetro con torreta es de [M4], visto solo en el buscador"
+    },
+    "montaje": "torreta",
+    "sujecion": "contrapunto",
+    "esbeltez_por_sujecion": {
+      "contrapunto": { "violacion": 8.0 },
+      "plato": { "aviso": 3.0, "violacion": 5.0 },
+      "fuente": "plato: [T1] (libro abierto sin autor); contrapunto: guías comerciales"
+    },
+    "inserto": { "nombre": "CCMT 09T304", "radio_punta_mm": 0.4, "fuente": "[M6], solo buscador" },
+    "barras_mandrinar": [
+      { "mango_mm": 8, "agujero_min_mm": 10.5, "voladizo_diametros": 4 },
+      { "mango_mm": 10, "agujero_min_mm": 13.0, "voladizo_diametros": 4 },
+      { "mango_mm": 12, "agujero_min_mm": 16.0, "voladizo_diametros": 4 }
+    ],
+    "fuente_barras": "agujero mínimo: [M7], solo buscador; voladizo de barra de acero: [T3]",
+    "reglas": {
+      "ranura_ancho_min_mm": 0.5
+    }
+  }
+}

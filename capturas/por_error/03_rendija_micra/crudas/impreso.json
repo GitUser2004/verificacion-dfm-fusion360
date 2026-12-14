@@ -1,0 +1,69 @@
+{
+  "clave": "03_rendija_micra/impreso",
+  "titulo": "Impreso: ventana de 0.001 mm",
+  "explicacion": "La ventana de la pared queda como una rendija de una micra, que la impresión cierra.",
+  "parametro": "ventana_ancho",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "0.001 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": "rendija de 0.001 mm",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "rendija de 0.001 mm",
+        "arista de 0.001 mm"
+      ],
+      "huella": [
+        1,
+        23,
+        25042.971,
+        13281.21
+      ]
+    }
+  ],
+  "error_carpeta": "03_rendija_micra",
+  "pieza": "impreso"
+}

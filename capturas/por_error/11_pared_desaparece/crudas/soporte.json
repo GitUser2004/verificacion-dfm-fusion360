@@ -1,0 +1,64 @@
+{
+  "clave": "11_pared_desaparece/soporte",
+  "titulo": "Soporte: dos agujeros se funden en uno",
+  "explicacion": "Con paso menor que el diámetro, los agujeros del patrón se solapan y forman un solo hueco.",
+  "parametro": "paso_y",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "4 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        103123.197,
+        20834.164
+      ]
+    }
+  ],
+  "error_carpeta": "11_pared_desaparece",
+  "pieza": "soporte"
+}

@@ -1,0 +1,66 @@
+{
+  "clave": "11_pared_desaparece/impreso",
+  "titulo": "Impreso: la ventana se come el agujero horizontal",
+  "explicacion": "La ventana crece hasta alcanzar el agujero horizontal y el extremo de la pared: desaparecen.",
+  "parametro": "ventana_ancho",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "32 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        26,
+        23819.559,
+        12796.597
+      ]
+    }
+  ],
+  "error_carpeta": "11_pared_desaparece",
+  "pieza": "impreso"
+}

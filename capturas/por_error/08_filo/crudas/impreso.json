@@ -1,0 +1,69 @@
+{
+  "clave": "08_filo/impreso",
+  "titulo": "Impreso: agujero que rompe el borde y deja un filo",
+  "explicacion": "El agujero corta la cara exterior y deja filos de material muy agudos.",
+  "parametro": "d_pin",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "12.5 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": "filo de 16.3°",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "pared de 0.75 mm",
+        "filo de 16.26°"
+      ],
+      "huella": [
+        1,
+        24,
+        24422.754,
+        13094.284
+      ]
+    }
+  ],
+  "error_carpeta": "08_filo",
+  "pieza": "impreso"
+}

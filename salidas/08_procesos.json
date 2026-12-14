@@ -1,0 +1,1567 @@
+{
+  "id": "20261203_211421_8b0bcc",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== eje (torneado)",
+      "   base: 9 operaciones {'Healthy': 9}, 17 caras, 13 parámetros; revisar tarda 37.2 ms",
+      "   violaciones en la pieza sana: ninguna",
+      "   info: 3 caras no son de revolución: requieren fresado o herramienta motorizada",
+      "   r_hombro: 1 mm -> 0.1 mm  (redondeo de hombro menor que la punta del inserto)",
+      "      Fusion: sano   regla radio_interno_torneado: DETECTADA",
+      "      violaciones nuevas: ['radio_interno_torneado (0.1 vs 0.4 mm)']",
+      "      por caras (14.6 ms): ['RedondeoHombro'] -> 2 parámetros de modelo -> usuario ['r_hombro']  [acierta]",
+      "      por sensibilidad (2090.1 ms, 13 parámetros): r_hombro:0.001  [culpable en posición 1]",
+      "      corrección: r_hombro de 0.1 mm a 0.42 mm en 1 paso(s): RESUELVE",
+      "   ranura_ancho: 3 mm -> 0.6 mm  (ranura más angosta que el inserto de ranurar)",
+      "      Fusion: sano   regla ranura_angosta: DETECTADA",
+      "      violaciones nuevas: ['ranura_angosta (0.6 vs 1.2 mm)']",
+      "      por caras (15.0 ms): ['RanuraSalida'] -> 5 parámetros de modelo -> usuario ['ranura_ancho', 'ranura_prof', 'l1', 'd1']  [acierta]",
+      "      por sensibilidad (1729.2 ms, 13 parámetros): ranura_ancho:0.006  [culpable en posición 1]",
+      "      corrección: ranura_ancho de 0.6 mm a 1.26 mm en 1 paso(s): RESUELVE",
+      "   d3: 20 mm -> 12 mm  (extremo demasiado delgado para el largo del eje)",
+      "      Fusion: sano   regla esbeltez: DETECTADA",
+      "      violaciones nuevas: ['esbeltez (10.0 vs 8.0 largo/diám)']",
+      "      por caras (12.6 ms): ['Torneado'] -> 7 parámetros de modelo -> usuario ['l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
+      "      por sensibilidad (1791.5 ms, 13 parámetros): d3:-0.1, l3:0.04, l2:0.03, l1:0.02  [culpable en posición 1]",
+      "      corrección: d3 de 12 mm a 15.5628866 mm en 2 paso(s): RESUELVE",
+      "   d_agujero: 10 mm -> 19.4 mm  (agujero axial casi tan grande como el eje)",
+      "      Fusion: sano   regla espesor_pared: DETECTADA",
+      "      violaciones nuevas: ['espesor_pared (0.3 vs 0.5 mm)']",
+      "      por caras (12.0 ms): ['AgujeroAxial', 'Torneado'] -> 10 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero', 'l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
+      "      por sensibilidad (1706.3 ms, 13 parámetros): d3:0.1, d_agujero:-0.097  [culpable en posición 2]",
+      "      corrección: d3 de 20 mm a 20.45 mm en 1 paso(s): RESUELVE",
+      "   prof_agujero: 30 mm -> 60 mm  (agujero axial demasiado profundo)",
+      "      Fusion: sano   regla relacion_agujero_axial: DETECTADA",
+      "      violaciones nuevas: ['relacion_agujero_axial (6.0 vs 4.0 prof/diám)']",
+      "      por caras (12.5 ms): ['AgujeroAxial'] -> 3 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero']  [acierta]",
+      "      por sensibilidad (1629.1 ms, 13 parámetros): d_agujero:-0.06, prof_agujero:0.06  [culpable en posición 2]",
+      "      corrección: d_agujero de 10 mm a 15.010352 mm en 2 paso(s): RESUELVE",
+      "   l3: 50 mm -> 160 mm  (eje más largo que la capacidad del torno)",
+      "      Fusion: sano   regla largo_maximo: DETECTADA",
+      "      violaciones nuevas: ['esbeltez (11.5 vs 8.0 largo/diám)', 'largo_maximo (230.0 vs 228.6 mm)']",
+      "      por caras (11.8 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
+      "      por sensibilidad (1683.8 ms, 13 parámetros): l3:1.6, l2:0.4, l1:0.3  [culpable en posición 1]",
+      "      corrección: l3 de 160 mm a 147.17 mm en 1 paso(s): RESUELVE; quedan: ['esbeltez']",
+      "   silencioso d_agujero = 19.99 mm   Fusion: sano   | geometría: pared de 0.005 mm | reglas: espesor_pared",
+      "   silencioso d_agujero = 20 mm      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso d_agujero = 22 mm      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso ranura_prof = 14.9 mm    Fusion: sano   | geometría: - | reglas: diametro_minimo",
+      "   silencioso ranura_prof = 14.999 mm  Fusion: sano   | geometría: arista de 0.00628 mm | reglas: diametro_minimo",
+      "   silencioso ranura_prof = 15 mm      Fusion: sano   | geometría: 2 cuerpos sólidos | reglas: pieza_partida",
+      "   OJO: al devolver ranura_prof a su valor la pieza NO volvió a ser la misma. Fusion: sano. Huella (cuerpos, caras, mm3, mm2) (1, 19, 83569.622, 15481.988) en vez de (1, 17, 83743.981, 14875.661). Geometría: vacío interno cerrado",
+      "   silencioso d2 = 30 mm      Fusion: AVISA  | geometría: - | reglas: -",
+      "        > BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfi",
+      "   silencioso d2 = 29 mm      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso l2 = 0.001 mm   Fusion: sano   | geometría: pared de 0.001 mm | reglas: espesor_pared",
+      "   silencioso l2 = 0 mm       Fusion: AVISA  | geometría: pared de 0.001 mm | reglas: espesor_pared",
+      "        > BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil",
+      "== soporte (fresado)",
+      "   base: 8 operaciones {'Healthy': 8}, 19 caras, 8 parámetros; revisar tarda 34.6 ms",
+      "   violaciones en la pieza sana: ninguna",
+      "   r_caja: 4 mm -> 1 mm  (esquinas de la caja más cerradas que la fresa)",
+      "      Fusion: sano   regla radio_interno_minimo: DETECTADA",
+      "      violaciones nuevas: ['radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)']",
+      "      por caras (8.9 ms): ['RedondeoCaja'] -> 2 parámetros de modelo -> usuario ['r_caja']  [acierta]",
+      "      por sensibilidad (1089.4 ms, 8 parámetros): r_caja:0.01  [culpable en posición 1]",
+      "      corrección: r_caja de 1 mm a 3.49965 mm en 1 paso(s): RESUELVE",
+      "   caja_prof: 10 mm -> 19.5 mm  (suelo de la caja de 0.5 mm)",
+      "      Fusion: sano   regla espesor_pared: DETECTADA",
+      "      violaciones nuevas: ['radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'espesor_pared (0.5 vs 0.8 mm)']",
+      "      por caras (10.8 ms): ['Caja', 'Base'] -> 10 parámetros de modelo -> usuario ['caja_prof', 'caja_x', 'caja_y']  [acierta]",
+      "      por sensibilidad (1197.0 ms, 8 parámetros): caja_prof:-0.195  [culpable en posición 1]",
+      "      corrección: caja_prof de 19.5 mm a 19.16 mm en 1 paso(s): RESUELVE; quedan: ['radio_interno_minimo']",
+      "   d_agujero: 6 mm -> 4 mm  (agujeros demasiado profundos para su diámetro)",
+      "      Fusion: sano   regla relacion_agujero: DETECTADA",
+      "      violaciones nuevas: ['relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)']",
+      "      por caras (19.8 ms): ['PatronAgujeros'] (copia de ['Agujero']) -> 9 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (1097.4 ms, 8 parámetros): d_agujero:-0.05  [culpable en posición 1]",
+      "      corrección: d_agujero de 4 mm a 5.1876289 mm en 2 paso(s): RESUELVE",
+      "   margen_agujero: 10 mm -> 3.2 mm  (agujeros a 0.2 mm del borde)",
+      "      Fusion: sano   regla espesor_pared: DETECTADA",
+      "      violaciones nuevas: ['espesor_pared (0.2 vs 0.8 mm)']",
+      "      por caras (19.7 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (1172.2 ms, 8 parámetros): margen_agujero:0.032, d_agujero:-0.03  [culpable en posición 1]",
+      "      corrección: margen_agujero de 3.2 mm a 3.84 mm en 1 paso(s): RESUELVE",
+      "   paso_x: 80 mm -> 86.8 mm  (el patrón lleva dos agujeros a 0.2 mm del borde)",
+      "      Fusion: sano   regla espesor_pared: DETECTADA",
+      "      violaciones nuevas: ['espesor_pared (0.2 vs 0.8 mm)']",
+      "      por caras (77.0 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (1238.5 ms, 8 parámetros): paso_x:-0.868, margen_agujero:-0.1, d_agujero:-0.03  [culpable en posición 1]",
+      "      corrección: paso_x de 86.8 mm a 86.16 mm en 1 paso(s): RESUELVE",
+      "   silencioso margen_agujero = 3.01 mm    Fusion: sano   | geometría: pared de 0.01 mm | reglas: espesor_pared",
+      "   silencioso margen_agujero = 3 mm       Fusion: sano   | geometría: 4 aristas no variedad | reglas: -",
+      "   silencioso margen_agujero = 2.5 mm     Fusion: sano   | geometría: 2 cuerpos sólidos | reglas: pieza_partida, radio_interno_minimo",
+      "   silencioso caja_prof = 19.999 mm  Fusion: sano   | geometría: pared de 0.001 mm | reglas: espesor_pared, radio_interno_minimo",
+      "   silencioso caja_prof = 20 mm      Fusion: sano   | geometría: - | reglas: radio_interno_minimo",
+      "   silencioso caja_x = 74 mm      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso caja_x = 80 mm      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso paso_x = 87 mm      Fusion: sano   | geometría: 2 aristas no variedad | reglas: -",
+      "   silencioso paso_x = 90 mm      Fusion: sano   | geometría: - | reglas: radio_interno_minimo",
+      "== impreso (fdm)",
+      "   base: 14 operaciones {'Healthy': 14}, 23 caras, 9 parámetros; revisar tarda 38.2 ms",
+      "   violaciones en la pieza sana: ninguna",
+      "   ang_voladizo: 30 deg -> 60 deg  (caras inclinadas a más de 45 grados)",
+      "      Fusion: sano   regla voladizo: DETECTADA",
+      "      violaciones nuevas: ['voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'rendija (0.21539 vs 0.5 mm)']",
+      "      por caras (20.9 ms): ['Saliente'] -> 6 parámetros de modelo -> usuario ['ang_voladizo']  [acierta]",
+      "      por sensibilidad (1577.9 ms, 9 parámetros): ang_voladizo:0.6  [culpable en posición 1]",
+      "      corrección: ang_voladizo de 60 deg a 42.8 deg en 1 paso(s): RESUELVE",
+      "   ventana_ancho: 4 mm -> 12 mm  (techo de la ventana demasiado largo)",
+      "      Fusion: sano   regla puente: DETECTADA",
+      "      violaciones nuevas: ['puente (12.0 vs 5.0 mm de luz)']",
+      "      por caras (20.6 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
+      "      por sensibilidad (1318.3 ms, 9 parámetros): ventana_ancho:0.12  [culpable en posición 1]",
+      "      corrección: ventana_ancho de 12 mm a 4.75 mm en 1 paso(s): RESUELVE",
+      "   ventana_ancho: 4 mm -> 20 mm  (la ventana crece hasta chocar con el agujero horizontal)",
+      "      Fusion: sano   regla puente: DETECTADA",
+      "      violaciones nuevas: ['puente (17.0 vs 5.0 mm de luz)']",
+      "      por caras (20.0 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
+      "      por sensibilidad (1330.0 ms, 9 parámetros): d_horizontal:-0.03  [culpable en posición None]",
+      "      corrección: d_horizontal de 6 mm a 30.50 mm en 1 paso(s): RESUELVE; nuevas: ['pieza_partida (2)']",
+      "   nervio_esp: 1.6 mm -> 0.3 mm  (nervio más delgado que dos pasadas de boquilla)",
+      "      Fusion: sano   regla espesor_pared: DETECTADA",
+      "      violaciones nuevas: ['espesor_pared (0.3 vs 0.8 mm)']",
+      "      por caras (21.4 ms): ['Nervio'] -> 6 parámetros de modelo -> usuario ['base_esp', 'nervio_esp', 'pared_esp']  [acierta]",
+      "      por sensibilidad (1222.2 ms, 9 parámetros): nervio_esp:0.003  [culpable en posición 1]",
+      "      corrección: nervio_esp de 0.3 mm a 0.84 mm en 1 paso(s): RESUELVE",
+      "   d_pin: 3 mm -> 1 mm  (agujero vertical demasiado pequeño)",
+      "      Fusion: sano   regla agujero_minimo: DETECTADA",
+      "      violaciones nuevas: ['agujero_minimo (1.0 vs 2.0 mm)']",
+      "      por caras (22.3 ms): ['Pin'] -> 5 parámetros de modelo -> usuario ['base_esp', 'd_pin']  [acierta]",
+      "      por sensibilidad (1254.8 ms, 9 parámetros): d_pin:0.01  [culpable en posición 1]",
+      "      corrección: d_pin de 1 mm a 2.10 mm en 1 paso(s): RESUELVE",
+      "   d_horizontal: 6 mm -> 12 mm  (agujero horizontal que necesita soporte)",
+      "      Fusion: sano   regla agujero_horizontal: DETECTADA",
+      "      violaciones nuevas: ['agujero_horizontal (12.0 vs 8.0 mm)']",
+      "      por caras (21.2 ms): ['AgujeroHorizontal'] -> 5 parámetros de modelo -> usuario ['pared_esp', 'd_horizontal']  [acierta]",
+      "      por sensibilidad (1289.0 ms, 9 parámetros): d_horizontal:0.12  [culpable en posición 1]",
+      "      corrección: d_horizontal de 12 mm a 7.60 mm en 1 paso(s): RESUELVE",
+      "   pared_alto: 40 mm -> 300 mm  (pieza más alta que la impresora)",
+      "      Fusion: sano   regla volumen_de_impresion: DETECTADA",
+      "      violaciones nuevas: ['volumen_de_impresion (304.0 vs 250.0 mm)']",
+      "      por caras (21.0 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
+      "      por sensibilidad (1242.6 ms, 9 parámetros): pared_alto:3.0, base_esp:0.04  [culpable en posición 1]",
+      "      corrección: pared_alto de 300 mm a 233.50 mm en 1 paso(s): RESUELVE",
+      "   silencioso nervio_esp = 0.001 mm   Fusion: sano   | geometría: pared de 0.001 mm; arista de 0.001 mm | reglas: espesor_pared",
+      "   silencioso nervio_esp = 0 mm       Fusion: AVISA  | geometría: pared de 0.001 mm; arista de 0.001 mm | reglas: espesor_pared",
+      "        > BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoN",
+      "   silencioso ventana_ancho = 31.9 mm    Fusion: sano   | geometría: pared de 0.1 mm | reglas: espesor_pared, puente",
+      "   silencioso ventana_ancho = 32 mm      Fusion: sano   | geometría: - | reglas: puente",
+      "   silencioso ventana_ancho = 40 mm      Fusion: sano   | geometría: - | reglas: puente",
+      "   silencioso pared_esp = 0.3 mm     Fusion: sano   | geometría: pared de 0.3 mm | reglas: espesor_pared",
+      "   silencioso pared_esp = 0.001 mm   Fusion: sano   | geometría: pared de 0.001 mm; arista de 0.001 mm | reglas: espesor_pared",
+      "   silencioso ang_voladizo = 89 deg     Fusion: sano   | geometría: filo de 1.0° | reglas: puente, volumen_de_impresion",
+      "   silencioso ang_voladizo = 0 deg      Fusion: sano   | geometría: - | reglas: -",
+      "   silencioso ang_voladizo = -30 deg    Fusion: sano   | geometría: - | reglas: -",
+      "TOTAL inyecciones: 18; Fusion avisó en 0; regla detectada en 18",
+      "  rastreo por caras acierta el parámetro en 16 de 18; por sensibilidad lo pone primero en 15 y entre los dos primeros en 17",
+      "  candidatos que deja cada método: por caras 3.2 de media; por sensibilidad 1.6",
+      "  costo: por caras 20 ms de media; por sensibilidad 1426 ms",
+      "  corrección sugerida: 18 intentadas, 17 resuelven sin violaciones nuevas",
+      "TOTAL silenciosos: 29 pasos; Fusion avisó en 3; con alerta geométrica o de regla y Fusion sano en 19",
+      "Parámetros que al volver a su valor NO devolvieron la pieza original: ['ranura_prof']"
+    ],
+    "reglas": {
+      "torneado": {
+        "eje": [
+          1,
+          0,
+          0
+        ],
+        "esbeltez_max": 8.0,
+        "pared_min_mm": 0.5,
+        "ranura_ancho_min_mm": 1.2,
+        "diametro_min_mm": 0.76,
+        "radio_punta_mm": 0.4,
+        "relacion_agujero_max": 4.0,
+        "diametro_max_mm": 100.33,
+        "largo_max_mm": 228.6
+      },
+      "fresado": {
+        "eje": [
+          0,
+          0,
+          1
+        ],
+        "radio_herr_mm": 3.0,
+        "radio_por_profundidad": 0.3333333333333333,
+        "relacion_max": 4.0,
+        "relacion_agujero_max": 4.0,
+        "relacion_agujero_limite": 10.0,
+        "pared_min_mm": 0.8,
+        "grabado_prof_max_mm": 1.5,
+        "grabado_prof_relativa": 0.005
+      },
+      "fdm": {
+        "eje": [
+          0,
+          0,
+          1
+        ],
+        "voladizo_max_grados": 45.0,
+        "puente_max_mm": 5.0,
+        "pared_min_mm": 0.8,
+        "rendija_min_mm": 0.5,
+        "agujero_min_mm": 2.0,
+        "agujero_horizontal_max_mm": 8.0,
+        "volumen_mm": [
+          220.0,
+          220.0,
+          250.0
+        ]
+      }
+    },
+    "piezas": [
+      {
+        "pieza": "eje",
+        "proceso": "torneado",
+        "no_restaurados": [
+          {
+            "parametro": "ranura_prof",
+            "huella_base": [
+              1,
+              17,
+              83743.981,
+              14875.661
+            ],
+            "huella_despues": [
+              1,
+              19,
+              83569.622,
+              15481.988
+            ],
+            "fusion": [],
+            "alertas": [
+              "vacío interno cerrado"
+            ]
+          }
+        ],
+        "base": {
+          "operaciones": 9,
+          "salud": {
+            "Healthy": 9
+          },
+          "caras": 17,
+          "parametros_de_usuario": 13,
+          "violaciones": [],
+          "informativas": [
+            "3 caras no son de revolución: requieren fresado o herramienta motorizada"
+          ],
+          "ms_revisar": 37.2
+        },
+        "inyecciones": [
+          {
+            "parametro": "r_hombro",
+            "de": "1 mm",
+            "a": "0.1 mm",
+            "regla_esperada": "radio_interno_torneado",
+            "significado": "redondeo de hombro menor que la punta del inserto",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "radio_interno_torneado (0.1 vs 0.4 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "RedondeoHombro"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 2,
+              "parametros_de_usuario": [
+                "r_hombro"
+              ],
+              "ms": 14.6,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 2090.1,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "r_hombro",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.001
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "r_hombro",
+              "de": "0.1 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "0.42 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "ranura_ancho",
+            "de": "3 mm",
+            "a": "0.6 mm",
+            "regla_esperada": "ranura_angosta",
+            "significado": "ranura más angosta que el inserto de ranurar",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "ranura_angosta (0.6 vs 1.2 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "RanuraSalida"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 5,
+              "parametros_de_usuario": [
+                "ranura_ancho",
+                "ranura_prof",
+                "l1",
+                "d1"
+              ],
+              "ms": 15.0,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1729.2,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "ranura_ancho",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.006
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "ranura_ancho",
+              "de": "0.6 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "1.26 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "d3",
+            "de": "20 mm",
+            "a": "12 mm",
+            "regla_esperada": "esbeltez",
+            "significado": "extremo demasiado delgado para el largo del eje",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "esbeltez (10.0 vs 8.0 largo/diám)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Torneado"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 7,
+              "parametros_de_usuario": [
+                "l1",
+                "d1",
+                "l2",
+                "d2",
+                "l3",
+                "d3"
+              ],
+              "ms": 12.6,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1791.5,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "d3",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.1
+                },
+                {
+                  "parametro": "l3",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.04
+                },
+                {
+                  "parametro": "l2",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.03
+                },
+                {
+                  "parametro": "l1",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.02
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "d3",
+              "de": "12 mm",
+              "iteraciones": 2,
+              "resuelve": true,
+              "a": "15.5628866 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "d_agujero",
+            "de": "10 mm",
+            "a": "19.4 mm",
+            "regla_esperada": "espesor_pared",
+            "significado": "agujero axial casi tan grande como el eje",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "espesor_pared (0.3 vs 0.5 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "AgujeroAxial",
+                "Torneado"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 10,
+              "parametros_de_usuario": [
+                "prof_agujero",
+                "d_agujero",
+                "l1",
+                "d1",
+                "l2",
+                "d2",
+                "l3",
+                "d3"
+              ],
+              "ms": 12.0,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1706.3,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "d3",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.1
+                },
+                {
+                  "parametro": "d_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.097
+                }
+              ],
+              "posicion_del_culpable": 2
+            },
+            "correccion": {
+              "parametro": "d3",
+              "de": "20 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "20.45 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "prof_agujero",
+            "de": "30 mm",
+            "a": "60 mm",
+            "regla_esperada": "relacion_agujero_axial",
+            "significado": "agujero axial demasiado profundo",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "relacion_agujero_axial (6.0 vs 4.0 prof/diám)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "AgujeroAxial"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 3,
+              "parametros_de_usuario": [
+                "prof_agujero",
+                "d_agujero"
+              ],
+              "ms": 12.5,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1629.1,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "d_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.06
+                },
+                {
+                  "parametro": "prof_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.06
+                }
+              ],
+              "posicion_del_culpable": 2
+            },
+            "correccion": {
+              "parametro": "d_agujero",
+              "de": "10 mm",
+              "iteraciones": 2,
+              "resuelve": true,
+              "a": "15.010352 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "l3",
+            "de": "50 mm",
+            "a": "160 mm",
+            "regla_esperada": "largo_maximo",
+            "significado": "eje más largo que la capacidad del torno",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "esbeltez (11.5 vs 8.0 largo/diám)",
+              "largo_maximo (230.0 vs 228.6 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 0,
+              "parametros_de_usuario": [],
+              "ms": 11.8,
+              "acierta": false
+            },
+            "por_sensibilidad": {
+              "ms": 1683.8,
+              "parametros_probados": 13,
+              "con_efecto": [
+                {
+                  "parametro": "l3",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 1.6
+                },
+                {
+                  "parametro": "l2",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.4
+                },
+                {
+                  "parametro": "l1",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.3
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "l3",
+              "de": "160 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "147.17 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [
+                "esbeltez"
+              ],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          }
+        ],
+        "silenciosos": [
+          {
+            "parametro": "d_agujero",
+            "valor": "19.99 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.005 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "d_agujero",
+            "valor": "20 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "d_agujero",
+            "valor": "22 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "ranura_prof",
+            "valor": "14.9 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": [
+              "diametro_minimo"
+            ]
+          },
+          {
+            "parametro": "ranura_prof",
+            "valor": "14.999 mm",
+            "fusion": [],
+            "alertas": [
+              "arista de 0.00628 mm"
+            ],
+            "reglas": [
+              "diametro_minimo"
+            ]
+          },
+          {
+            "parametro": "ranura_prof",
+            "valor": "15 mm",
+            "fusion": [],
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "reglas": [
+              "pieza_partida"
+            ]
+          },
+          {
+            "parametro": "d2",
+            "valor": "30 mm",
+            "fusion": [
+              "BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfi"
+            ],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "d2",
+            "valor": "29 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "l2",
+            "valor": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "l2",
+            "valor": "0 mm",
+            "fusion": [
+              "BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil"
+            ],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          }
+        ]
+      },
+      {
+        "pieza": "soporte",
+        "proceso": "fresado",
+        "no_restaurados": [],
+        "base": {
+          "operaciones": 8,
+          "salud": {
+            "Healthy": 8
+          },
+          "caras": 19,
+          "parametros_de_usuario": 8,
+          "violaciones": [],
+          "informativas": [],
+          "ms_revisar": 34.6
+        },
+        "inyecciones": [
+          {
+            "parametro": "r_caja",
+            "de": "4 mm",
+            "a": "1 mm",
+            "regla_esperada": "radio_interno_minimo",
+            "significado": "esquinas de la caja más cerradas que la fresa",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "radio_interno_minimo (1.0 vs 3.333 mm)",
+              "radio_interno_minimo (1.0 vs 3.333 mm)",
+              "radio_interno_minimo (1.0 vs 3.333 mm)",
+              "radio_interno_minimo (1.0 vs 3.333 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "RedondeoCaja"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 2,
+              "parametros_de_usuario": [
+                "r_caja"
+              ],
+              "ms": 8.9,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1089.4,
+              "parametros_probados": 8,
+              "con_efecto": [
+                {
+                  "parametro": "r_caja",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.01
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "r_caja",
+              "de": "1 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "3.49965 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "caja_prof",
+            "de": "10 mm",
+            "a": "19.5 mm",
+            "regla_esperada": "espesor_pared",
+            "significado": "suelo de la caja de 0.5 mm",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "radio_interno_minimo (4.0 vs 6.5 mm)",
+              "radio_interno_minimo (4.0 vs 6.5 mm)",
+              "radio_interno_minimo (4.0 vs 6.5 mm)",
+              "radio_interno_minimo (4.0 vs 6.5 mm)",
+              "espesor_pared (0.5 vs 0.8 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Caja",
+                "Base"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 10,
+              "parametros_de_usuario": [
+                "caja_prof",
+                "caja_x",
+                "caja_y"
+              ],
+              "ms": 10.8,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1197.0,
+              "parametros_probados": 8,
+              "con_efecto": [
+                {
+                  "parametro": "caja_prof",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.195
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "caja_prof",
+              "de": "19.5 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "19.16 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [
+                "radio_interno_minimo"
+              ],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "d_agujero",
+            "de": "6 mm",
+            "a": "4 mm",
+            "regla_esperada": "relacion_agujero",
+            "significado": "agujeros demasiado profundos para su diámetro",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "relacion_agujero (5.0 vs 4.0 prof/diam)",
+              "relacion_agujero (5.0 vs 4.0 prof/diam)",
+              "relacion_agujero (5.0 vs 4.0 prof/diam)",
+              "relacion_agujero (5.0 vs 4.0 prof/diam)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "PatronAgujeros"
+              ],
+              "operaciones_copiadas": [
+                "Agujero"
+              ],
+              "parametros_de_modelo": 9,
+              "parametros_de_usuario": [
+                "paso_x",
+                "paso_y",
+                "d_agujero",
+                "margen_agujero"
+              ],
+              "ms": 19.8,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1097.4,
+              "parametros_probados": 8,
+              "con_efecto": [
+                {
+                  "parametro": "d_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.05
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "d_agujero",
+              "de": "4 mm",
+              "iteraciones": 2,
+              "resuelve": true,
+              "a": "5.1876289 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "margen_agujero",
+            "de": "10 mm",
+            "a": "3.2 mm",
+            "regla_esperada": "espesor_pared",
+            "significado": "agujeros a 0.2 mm del borde",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "espesor_pared (0.2 vs 0.8 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "PatronAgujeros",
+                "Base"
+              ],
+              "operaciones_copiadas": [
+                "Agujero"
+              ],
+              "parametros_de_modelo": 13,
+              "parametros_de_usuario": [
+                "paso_x",
+                "paso_y",
+                "d_agujero",
+                "margen_agujero"
+              ],
+              "ms": 19.7,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1172.2,
+              "parametros_probados": 8,
+              "con_efecto": [
+                {
+                  "parametro": "margen_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.032
+                },
+                {
+                  "parametro": "d_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.03
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "margen_agujero",
+              "de": "3.2 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "3.84 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "paso_x",
+            "de": "80 mm",
+            "a": "86.8 mm",
+            "regla_esperada": "espesor_pared",
+            "significado": "el patrón lleva dos agujeros a 0.2 mm del borde",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "espesor_pared (0.2 vs 0.8 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "PatronAgujeros",
+                "Base"
+              ],
+              "operaciones_copiadas": [
+                "Agujero"
+              ],
+              "parametros_de_modelo": 13,
+              "parametros_de_usuario": [
+                "paso_x",
+                "paso_y",
+                "d_agujero",
+                "margen_agujero"
+              ],
+              "ms": 77.0,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1238.5,
+              "parametros_probados": 8,
+              "con_efecto": [
+                {
+                  "parametro": "paso_x",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.868
+                },
+                {
+                  "parametro": "margen_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.1
+                },
+                {
+                  "parametro": "d_agujero",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.03
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "paso_x",
+              "de": "86.8 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "86.16 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          }
+        ],
+        "silenciosos": [
+          {
+            "parametro": "margen_agujero",
+            "valor": "3.01 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.01 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "margen_agujero",
+            "valor": "3 mm",
+            "fusion": [],
+            "alertas": [
+              "4 aristas no variedad"
+            ],
+            "reglas": []
+          },
+          {
+            "parametro": "margen_agujero",
+            "valor": "2.5 mm",
+            "fusion": [],
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "reglas": [
+              "pieza_partida",
+              "radio_interno_minimo"
+            ]
+          },
+          {
+            "parametro": "caja_prof",
+            "valor": "19.999 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared",
+              "radio_interno_minimo"
+            ]
+          },
+          {
+            "parametro": "caja_prof",
+            "valor": "20 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": [
+              "radio_interno_minimo"
+            ]
+          },
+          {
+            "parametro": "caja_x",
+            "valor": "74 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "caja_x",
+            "valor": "80 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "paso_x",
+            "valor": "87 mm",
+            "fusion": [],
+            "alertas": [
+              "2 aristas no variedad"
+            ],
+            "reglas": []
+          },
+          {
+            "parametro": "paso_x",
+            "valor": "90 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": [
+              "radio_interno_minimo"
+            ]
+          }
+        ]
+      },
+      {
+        "pieza": "impreso",
+        "proceso": "fdm",
+        "no_restaurados": [],
+        "base": {
+          "operaciones": 14,
+          "salud": {
+            "Healthy": 14
+          },
+          "caras": 23,
+          "parametros_de_usuario": 9,
+          "violaciones": [],
+          "informativas": [],
+          "ms_revisar": 38.2
+        },
+        "inyecciones": [
+          {
+            "parametro": "ang_voladizo",
+            "de": "30 deg",
+            "a": "60 deg",
+            "regla_esperada": "voladizo",
+            "significado": "caras inclinadas a más de 45 grados",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "voladizo (60.0 vs 45.0 grados)",
+              "voladizo (60.0 vs 45.0 grados)",
+              "voladizo (60.0 vs 45.0 grados)",
+              "voladizo (60.0 vs 45.0 grados)",
+              "voladizo (60.0 vs 45.0 grados)",
+              "rendija (0.21539 vs 0.5 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Saliente"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 6,
+              "parametros_de_usuario": [
+                "ang_voladizo"
+              ],
+              "ms": 20.9,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1577.9,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "ang_voladizo",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.6
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "ang_voladizo",
+              "de": "60 deg",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "42.8 deg",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "ventana_ancho",
+            "de": "4 mm",
+            "a": "12 mm",
+            "regla_esperada": "puente",
+            "significado": "techo de la ventana demasiado largo",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "puente (12.0 vs 5.0 mm de luz)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Ventana"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 6,
+              "parametros_de_usuario": [
+                "pared_esp",
+                "ventana_ancho",
+                "ventana_alto"
+              ],
+              "ms": 20.6,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1318.3,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "ventana_ancho",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.12
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "ventana_ancho",
+              "de": "12 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "4.75 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "ventana_ancho",
+            "de": "4 mm",
+            "a": "20 mm",
+            "regla_esperada": "puente",
+            "significado": "la ventana crece hasta chocar con el agujero horizontal",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "puente (17.0 vs 5.0 mm de luz)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Ventana"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 6,
+              "parametros_de_usuario": [
+                "pared_esp",
+                "ventana_ancho",
+                "ventana_alto"
+              ],
+              "ms": 20.0,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1330.0,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "d_horizontal",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": -0.03
+                }
+              ],
+              "posicion_del_culpable": null
+            },
+            "correccion": {
+              "parametro": "d_horizontal",
+              "de": "6 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "30.50 mm",
+              "violaciones_nuevas": [
+                "pieza_partida (2)"
+              ],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "nervio_esp",
+            "de": "1.6 mm",
+            "a": "0.3 mm",
+            "regla_esperada": "espesor_pared",
+            "significado": "nervio más delgado que dos pasadas de boquilla",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "espesor_pared (0.3 vs 0.8 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Nervio"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 6,
+              "parametros_de_usuario": [
+                "base_esp",
+                "nervio_esp",
+                "pared_esp"
+              ],
+              "ms": 21.4,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1222.2,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "nervio_esp",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.003
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "nervio_esp",
+              "de": "0.3 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "0.84 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "d_pin",
+            "de": "3 mm",
+            "a": "1 mm",
+            "regla_esperada": "agujero_minimo",
+            "significado": "agujero vertical demasiado pequeño",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "agujero_minimo (1.0 vs 2.0 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "Pin"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 5,
+              "parametros_de_usuario": [
+                "base_esp",
+                "d_pin"
+              ],
+              "ms": 22.3,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1254.8,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "d_pin",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.01
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "d_pin",
+              "de": "1 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "2.10 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "d_horizontal",
+            "de": "6 mm",
+            "a": "12 mm",
+            "regla_esperada": "agujero_horizontal",
+            "significado": "agujero horizontal que necesita soporte",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "agujero_horizontal (12.0 vs 8.0 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [
+                "AgujeroHorizontal"
+              ],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 5,
+              "parametros_de_usuario": [
+                "pared_esp",
+                "d_horizontal"
+              ],
+              "ms": 21.2,
+              "acierta": true
+            },
+            "por_sensibilidad": {
+              "ms": 1289.0,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "d_horizontal",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.12
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "d_horizontal",
+              "de": "12 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "7.60 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          },
+          {
+            "parametro": "pared_alto",
+            "de": "40 mm",
+            "a": "300 mm",
+            "regla_esperada": "volumen_de_impresion",
+            "significado": "pieza más alta que la impresora",
+            "excepcion": null,
+            "fusion": [],
+            "violaciones_nuevas": [
+              "volumen_de_impresion (304.0 vs 250.0 mm)"
+            ],
+            "detectada": true,
+            "por_caras": {
+              "operaciones": [],
+              "operaciones_copiadas": [],
+              "parametros_de_modelo": 0,
+              "parametros_de_usuario": [],
+              "ms": 21.0,
+              "acierta": false
+            },
+            "por_sensibilidad": {
+              "ms": 1242.6,
+              "parametros_probados": 9,
+              "con_efecto": [
+                {
+                  "parametro": "pared_alto",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 3.0
+                },
+                {
+                  "parametro": "base_esp",
+                  "efecto": "mueve",
+                  "cambio_por_1pct": 0.04
+                }
+              ],
+              "posicion_del_culpable": 1
+            },
+            "correccion": {
+              "parametro": "pared_alto",
+              "de": "300 mm",
+              "iteraciones": 1,
+              "resuelve": true,
+              "a": "233.50 mm",
+              "violaciones_nuevas": [],
+              "violaciones_restantes": [],
+              "avisos_de_fusion": []
+            },
+            "restaurado": true
+          }
+        ],
+        "silenciosos": [
+          {
+            "parametro": "nervio_esp",
+            "valor": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "nervio_esp",
+            "valor": "0 mm",
+            "fusion": [
+              "BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoN"
+            ],
+            "alertas": [
+              "pared de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "ventana_ancho",
+            "valor": "31.9 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.1 mm"
+            ],
+            "reglas": [
+              "espesor_pared",
+              "puente"
+            ]
+          },
+          {
+            "parametro": "ventana_ancho",
+            "valor": "32 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": [
+              "puente"
+            ]
+          },
+          {
+            "parametro": "ventana_ancho",
+            "valor": "40 mm",
+            "fusion": [],
+            "alertas": [],
+            "reglas": [
+              "puente"
+            ]
+          },
+          {
+            "parametro": "pared_esp",
+            "valor": "0.3 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.3 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "pared_esp",
+            "valor": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "reglas": [
+              "espesor_pared"
+            ]
+          },
+          {
+            "parametro": "ang_voladizo",
+            "valor": "89 deg",
+            "fusion": [],
+            "alertas": [
+              "filo de 1.0°"
+            ],
+            "reglas": [
+              "puente",
+              "volumen_de_impresion"
+            ]
+          },
+          {
+            "parametro": "ang_voladizo",
+            "valor": "0 deg",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          },
+          {
+            "parametro": "ang_voladizo",
+            "valor": "-30 deg",
+            "fusion": [],
+            "alertas": [],
+            "reglas": []
+          }
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 76425.188
+}

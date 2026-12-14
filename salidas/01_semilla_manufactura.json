@@ -1,0 +1,198 @@
+{
+  "id": "20261203_212439_d2b938",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Documento nuevo: Untitled",
+      "Operaciones en el historial: 14",
+      "Salud: {'Healthy': 14}",
+      "Fallos al construir: ninguno",
+      "Defectos sembrados:",
+      "  CajaA: 4 esquinas internas vivas",
+      "  CajaD: 4 esquinas vivas y pared de 0.5 mm contra CajaA",
+      "  RedondeoCajaB: radio interno de 1 mm (herramienta de 3 mm)",
+      "  RanuraC: 4 x 26 mm: relación 6.5, y 4 esquinas vivas",
+      "  AgujeroProfundo: D3 x 28 mm: relación 9.3",
+      "  SocavadoE: cavidad lateral inaccesible desde +Z"
+    ],
+    "documento": "Untitled",
+    "fallos": [],
+    "esperado": [
+      {
+        "operacion": "CajaA",
+        "defecto": "4 esquinas internas vivas",
+        "regla": "radio_interno_minimo"
+      },
+      {
+        "operacion": "CajaD",
+        "defecto": "4 esquinas vivas y pared de 0.5 mm contra CajaA",
+        "regla": "radio_interno_minimo, espesor_pared"
+      },
+      {
+        "operacion": "RedondeoCajaB",
+        "defecto": "radio interno de 1 mm (herramienta de 3 mm)",
+        "regla": "radio_interno_minimo"
+      },
+      {
+        "operacion": "RanuraC",
+        "defecto": "4 x 26 mm: relación 6.5, y 4 esquinas vivas",
+        "regla": "relacion_aspecto_cavidad, radio_interno_minimo"
+      },
+      {
+        "operacion": "AgujeroProfundo",
+        "defecto": "D3 x 28 mm: relación 9.3",
+        "regla": "relacion_agujero"
+      },
+      {
+        "operacion": "SocavadoE",
+        "defecto": "cavidad lateral inaccesible desde +Z",
+        "regla": "accesibilidad"
+      }
+    ],
+    "historial": [
+      {
+        "indice": 0,
+        "nombre": "BocetoBloque",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 1,
+        "nombre": "Bloque",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 2,
+        "nombre": "BocetoCajaA",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 3,
+        "nombre": "CajaA",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 4,
+        "nombre": "BocetoCajaD",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 5,
+        "nombre": "CajaD",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 6,
+        "nombre": "BocetoCajaB",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 7,
+        "nombre": "CajaB",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 8,
+        "nombre": "RedondeoCajaB",
+        "tipo": "FilletFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 9,
+        "nombre": "BocetoRanuraC",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 10,
+        "nombre": "RanuraC",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 11,
+        "nombre": "AgujeroProfundo",
+        "tipo": "HoleFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 12,
+        "nombre": "BocetoSocavadoE",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 13,
+        "nombre": "SocavadoE",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 6461.31
+}

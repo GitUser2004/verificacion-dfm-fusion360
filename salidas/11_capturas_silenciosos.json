@@ -1,0 +1,734 @@
+{
+  "id": "20261203_212506_289cd8",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== pared_micra: Pared de 0.001 mm entre dos cajas",
+      "   antes    pared_micra_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  pared_micra_despues.png | Fusion: sano | rojo: pared de 0.001 mm (2 caras, 0 aristas) | alertas: pared de 0.001 mm",
+      "== suelo_micra: Suelo de 0.001 mm en una caja ciega",
+      "   antes    suelo_micra_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  suelo_micra_despues.png | Fusion: sano | rojo: pared de 0.001 mm (2 caras, 0 aristas) | alertas: pared de 0.001 mm",
+      "== rendija_micra: Caja de 0.001 mm de ancho",
+      "   antes    rendija_micra_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  rendija_micra_despues.png | Fusion: sano | rojo: rendija de 0.001 mm (2 caras, 0 aristas) | alertas: rendija de 0.001 mm; arista de 0.001 mm",
+      "== agujero_tangente: Agujero tangente a la cara exterior",
+      "   antes    agujero_tangente_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  agujero_tangente_despues.png | Fusion: sano | rojo: 1 aristas no variedad (0 caras, 1 aristas) | alertas: 1 aristas no variedad",
+      "== agujeros_tangentes: Dos agujeros tangentes entre sí",
+      "   antes    agujeros_tangentes_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  agujeros_tangentes_despues.png | Fusion: sano | rojo: 1 aristas no variedad (0 caras, 1 aristas) | alertas: 1 aristas no variedad; filo de 0.0°",
+      "== tapa_en_el_borde: Tapa apoyada solo en el borde de la caja",
+      "   despues  tapa_en_el_borde_despues.png | Fusion: sano | rojo: 4 aristas no variedad (0 caras, 4 aristas) | alertas: 4 aristas no variedad",
+      "== vacio_interno: Vacío interno cerrado",
+      "   despues  vacio_interno_despues.png | Fusion: sano | rojo: 6 caras de un vacío interno (6 caras, 0 aristas) | alertas: vacío interno cerrado",
+      "== filo: Filo de 29° al romper la cara exterior",
+      "   antes    filo_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  filo_despues.png | Fusion: sano | rojo: filo de 29.0° (2 caras, 0 aristas) | alertas: filo de 28.96°",
+      "== pieza_partida: Ranura que parte la pieza en dos",
+      "   antes    pieza_partida_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  pieza_partida_despues.png | Fusion: sano | rojo: 2 cuerpos sólidos (6 caras, 0 aristas) | alertas: 2 cuerpos sólidos",
+      "== sin_efecto: Operación que no hace nada",
+      "   antes    sin_efecto_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  sin_efecto_despues.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: sin efecto: Saliente",
+      "== pared_desaparece: Pared 0: las dos cajas se funden",
+      "   antes    pared_desaparece_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  pared_desaparece_despues.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "== cota_negativa: Cota negativa aceptada",
+      "   antes    cota_negativa_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  cota_negativa_despues.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "== redondeo_excesivo: Redondeo de 30 mm en una pieza de 40 mm",
+      "   antes    redondeo_excesivo_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  redondeo_excesivo_despues.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "== boceto_espejo: El parámetro vuelve a su valor y la pieza no",
+      "   antes    boceto_espejo_antes.png | Fusion: sano | rojo: - (0 caras, 0 aristas) | alertas: -",
+      "   despues  boceto_espejo_despues.png | Fusion: sano | rojo: 4 caras de un vacío interno (4 caras, 0 aristas) | alertas: vacío interno cerrado"
+    ],
+    "carpeta": "C:\\taller\\secondv\\capturas\\silenciosos\\crudas",
+    "casos": [
+      {
+        "clave": "pared_micra",
+        "titulo": "Pared de 0.001 mm entre dos cajas",
+        "explicacion": "Las dos cajas quedan separadas por una pared de una micra (rojo). Fusion lo da por sano.",
+        "parametro": "pared",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "pared_micra_antes.png",
+            "guardada": true,
+            "parametros": {
+              "pared": "2 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              16,
+              43200.0,
+              9920.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "pared_micra_despues.png",
+            "guardada": true,
+            "parametros": {
+              "pared": "0.001 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": "pared de 0.001 mm",
+            "caras_rojas": 2,
+            "aristas_rojas": 0,
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "huella": [
+              1,
+              16,
+              43200.0,
+              9920.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "suelo_micra",
+        "titulo": "Suelo de 0.001 mm en una caja ciega",
+        "explicacion": "La caja parece pasante, pero le queda un suelo de una micra contra la cara inferior.",
+        "parametro": "prof",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "suelo_micra_antes.png",
+            "guardada": true,
+            "parametros": {
+              "prof": "10 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              44000.0,
+              9600.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "suelo_micra_despues.png",
+            "guardada": true,
+            "parametros": {
+              "prof": "19.999 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": "pared de 0.001 mm",
+            "caras_rojas": 2,
+            "aristas_rojas": 0,
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "huella": [
+              1,
+              11,
+              40000.4,
+              10399.92
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "rendija_micra",
+        "titulo": "Caja de 0.001 mm de ancho",
+        "explicacion": "Queda una rendija de una micra: ninguna herramienta entra ahí.",
+        "parametro": "ancho",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "rendija_micra_antes.png",
+            "guardada": true,
+            "parametros": {
+              "ancho": "5 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              47200.0,
+              9200.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "rendija_micra_despues.png",
+            "guardada": true,
+            "parametros": {
+              "ancho": "0.001 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": "rendija de 0.001 mm",
+            "caras_rojas": 2,
+            "aristas_rojas": 0,
+            "alertas": [
+              "rendija de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "huella": [
+              1,
+              11,
+              47999.84,
+              9120.016
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "agujero_tangente",
+        "titulo": "Agujero tangente a la cara exterior",
+        "explicacion": "El agujero toca la cara exterior en una línea (tubo rojo): espesor cero, una arista compartida por cuatro caras.",
+        "parametro": "dist",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "agujero_tangente_antes.png",
+            "guardada": true,
+            "parametros": {
+              "dist": "8 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              7,
+              46994.69,
+              9202.124
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "agujero_tangente_despues.png",
+            "guardada": true,
+            "parametros": {
+              "dist": "4 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": "1 aristas no variedad",
+            "caras_rojas": 0,
+            "aristas_rojas": 1,
+            "alertas": [
+              "1 aristas no variedad"
+            ],
+            "huella": [
+              1,
+              8,
+              46994.69,
+              9202.124
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "agujeros_tangentes",
+        "titulo": "Dos agujeros tangentes entre sí",
+        "explicacion": "Los dos agujeros se tocan en una línea (tubo rojo): espesor cero, una arista compartida por cuatro caras.",
+        "parametro": "paso",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "agujeros_tangentes_antes.png",
+            "guardada": true,
+            "parametros": {
+              "paso": "12 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              8,
+              45989.381,
+              9604.248
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "agujeros_tangentes_despues.png",
+            "guardada": true,
+            "parametros": {
+              "paso": "8 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": "1 aristas no variedad",
+            "caras_rojas": 0,
+            "aristas_rojas": 1,
+            "alertas": [
+              "1 aristas no variedad",
+              "filo de 0.0°"
+            ],
+            "huella": [
+              1,
+              8,
+              45989.381,
+              9604.248
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "tapa_en_el_borde",
+        "titulo": "Tapa apoyada solo en el borde de la caja",
+        "explicacion": "La tapa mide lo mismo que la caja: tapa y bloque se unen solo por cuatro aristas de espesor cero (tubos rojos).",
+        "parametro": "lado",
+        "imagenes": [
+          {
+            "etiqueta": "despues",
+            "archivo": "tapa_en_el_borde_despues.png",
+            "guardada": true,
+            "parametros": {
+              "lado": "20 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": "4 aristas no variedad",
+            "caras_rojas": 0,
+            "aristas_rojas": 4,
+            "alertas": [
+              "4 aristas no variedad"
+            ],
+            "huella": [
+              1,
+              17,
+              45200.0,
+              10640.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "vacio_interno",
+        "titulo": "Vacío interno cerrado",
+        "explicacion": "La tapa cierra la caja: queda una cavidad sellada (rojo) imposible de mecanizar.",
+        "parametro": "lado",
+        "imagenes": [
+          {
+            "etiqueta": "despues",
+            "archivo": "vacio_interno_despues.png",
+            "guardada": true,
+            "parametros": {
+              "lado": "24 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": "6 caras de un vacío interno",
+            "caras_rojas": 6,
+            "aristas_rojas": 0,
+            "alertas": [
+              "vacío interno cerrado"
+            ],
+            "huella": [
+              1,
+              17,
+              45728.0,
+              10688.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "filo",
+        "titulo": "Filo de 29° al romper la cara exterior",
+        "explicacion": "El agujero corta el borde y deja dos filos de 29° de material (rojo).",
+        "parametro": "dist",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "filo_antes.png",
+            "guardada": true,
+            "parametros": {
+              "dist": "8 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              7,
+              46994.69,
+              9202.124
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "filo_despues.png",
+            "guardada": true,
+            "parametros": {
+              "dist": "3.5 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": "filo de 29.0°",
+            "caras_rojas": 2,
+            "aristas_rojas": 0,
+            "alertas": [
+              "filo de 28.96°"
+            ],
+            "huella": [
+              1,
+              8,
+              47020.851,
+              9046.423
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "pieza_partida",
+        "titulo": "Ranura que parte la pieza en dos",
+        "explicacion": "La ranura llega al fondo y el diseño queda en dos cuerpos sueltos (uno en rojo).",
+        "parametro": "prof_corte",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "pieza_partida_antes.png",
+            "guardada": true,
+            "parametros": {
+              "prof_corte": "10 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              10,
+              46400.0,
+              9520.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "pieza_partida_despues.png",
+            "guardada": true,
+            "parametros": {
+              "prof_corte": "20 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": "2 cuerpos sólidos",
+            "caras_rojas": 6,
+            "aristas_rojas": 0,
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "huella": [
+              2,
+              12,
+              44800.0,
+              9920.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "sin_efecto",
+        "titulo": "Operación que no hace nada",
+        "explicacion": "El saliente se extruye hacia dentro: la operación sigue en el historial, sana, y no cambia nada.",
+        "parametro": "alto",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "sin_efecto_antes.png",
+            "guardada": true,
+            "parametros": {
+              "alto": "5 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              48500.0,
+              9000.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "sin_efecto_despues.png",
+            "guardada": true,
+            "parametros": {
+              "alto": "-5 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [
+              "sin efecto: Saliente"
+            ],
+            "huella": [
+              1,
+              6,
+              48000.0,
+              8800.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "pared_desaparece",
+        "titulo": "Pared 0: las dos cajas se funden",
+        "explicacion": "Con pared 0 las dos cajas son una. La geometría es válida; solo se nota comparando.",
+        "parametro": "pared",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "pared_desaparece_antes.png",
+            "guardada": true,
+            "parametros": {
+              "pared": "2 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              16,
+              43200.0,
+              9920.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "pared_desaparece_despues.png",
+            "guardada": true,
+            "parametros": {
+              "pared": "0 mm"
+            },
+            "operaciones": 6,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              43200.0,
+              9600.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "cota_negativa",
+        "titulo": "Cota negativa aceptada",
+        "explicacion": "El parámetro dice -2 mm y la caja sale igual que con +2 mm.",
+        "parametro": "ancho",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "cota_negativa_antes.png",
+            "guardada": true,
+            "parametros": {
+              "ancho": "2 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              47680.0,
+              9152.0
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "cota_negativa_despues.png",
+            "guardada": true,
+            "parametros": {
+              "ancho": "-2 mm"
+            },
+            "operaciones": 4,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              11,
+              47680.0,
+              9152.0
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "redondeo_excesivo",
+        "titulo": "Redondeo de 30 mm en una pieza de 40 mm",
+        "explicacion": "Un radio mayor que media pieza cambia la forma y borra caras; Fusion recién falla a 45 mm.",
+        "parametro": "radio_ext",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "redondeo_excesivo_antes.png",
+            "guardada": true,
+            "parametros": {
+              "radio_ext": "3 mm"
+            },
+            "operaciones": 3,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              10,
+              47845.487,
+              8681.54
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "redondeo_excesivo_despues.png",
+            "guardada": true,
+            "parametros": {
+              "radio_ext": "30 mm"
+            },
+            "operaciones": 3,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              6,
+              37525.026,
+              6952.313
+            ]
+          }
+        ]
+      },
+      {
+        "clave": "boceto_espejo",
+        "titulo": "El parámetro vuelve a su valor y la pieza no",
+        "explicacion": "Vista en corte por el eje. Mismo valor del parámetro: el boceto resolvió al otro lado del eje y la ranura de salida quedó enterrada como un anillo hueco (rojo). El boceto sigue \"totalmente restringido\".",
+        "parametro": "ranura_prof",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "boceto_espejo_antes.png",
+            "guardada": true,
+            "parametros": {
+              "d1": "30 mm",
+              "l1": "30 mm",
+              "d2": "40 mm",
+              "l2": "40 mm",
+              "d3": "20 mm",
+              "l3": "50 mm",
+              "r_hombro": "1 mm",
+              "ranura_ancho": "3 mm",
+              "ranura_prof": "1.5 mm",
+              "d_agujero": "10 mm",
+              "prof_agujero": "30 mm",
+              "chavetero_ancho": "8 mm",
+              "chavetero_prof": "4 mm"
+            },
+            "operaciones": 9,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              17,
+              83743.981,
+              14875.661
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "boceto_espejo_despues.png",
+            "guardada": true,
+            "parametros": {
+              "d1": "30 mm",
+              "l1": "30 mm",
+              "d2": "40 mm",
+              "l2": "40 mm",
+              "d3": "20 mm",
+              "l3": "50 mm",
+              "r_hombro": "1 mm",
+              "ranura_ancho": "3 mm",
+              "ranura_prof": "1.5 mm",
+              "d_agujero": "10 mm",
+              "prof_agujero": "30 mm",
+              "chavetero_ancho": "8 mm",
+              "chavetero_prof": "4 mm"
+            },
+            "operaciones": 9,
+            "fusion": [],
+            "resaltado": "4 caras de un vacío interno",
+            "caras_rojas": 4,
+            "aristas_rojas": 0,
+            "alertas": [
+              "vacío interno cerrado"
+            ],
+            "huella": [
+              1,
+              19,
+              83569.622,
+              15481.988
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 27307.912
+}

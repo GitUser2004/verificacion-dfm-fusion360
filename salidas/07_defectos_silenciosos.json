@@ -1,0 +1,2682 @@
+{
+  "id": "20261203_211307_07ee0f",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== pared_entre_cajas: pared entre dos cajas que se adelgaza hasta desaparecer",
+      "   pared = 2 mm       Fusion: sano     | 1 cuerpo(s), 16 caras, 43200.0 mm3 | sin alertas",
+      "   pared = 0.5 mm     Fusion: sano     | 1 cuerpo(s), 16 caras, 43200.0 mm3 | pared de 0.5 mm",
+      "   pared = 0.05 mm    Fusion: sano     | 1 cuerpo(s), 16 caras, 43200.0 mm3 | pared de 0.05 mm",
+      "   pared = 0.001 mm   Fusion: sano     | 1 cuerpo(s), 16 caras, 43200.0 mm3 | pared de 0.001 mm",
+      "   pared = 0 mm       Fusion: sano     | 1 cuerpo(s), 11 caras, 43200.0 mm3 | sin alertas",
+      "   pared = -1 mm      Fusion: sano     | 1 cuerpo(s), 11 caras, 43360.0 mm3 | sin alertas",
+      "== pared_exterior: caja que se acerca al borde de la pieza hasta romperlo",
+      "   margen = 2 mm       Fusion: sano     | 1 cuerpo(s), 11 caras, 45600.0 mm3 | sin alertas",
+      "   margen = 0.05 mm    Fusion: sano     | 1 cuerpo(s), 11 caras, 45600.0 mm3 | pared de 0.05 mm",
+      "   margen = 0.001 mm   Fusion: sano     | 1 cuerpo(s), 11 caras, 45600.0 mm3 | pared de 0.001 mm",
+      "   margen = 0 mm       Fusion: sano     | 1 cuerpo(s), 10 caras, 45600.0 mm3 | sin alertas",
+      "   margen = -1 mm      Fusion: sano     | 1 cuerpo(s), 11 caras, 45600.0 mm3 | sin alertas",
+      "== suelo: caja ciega cuyo suelo se adelgaza hasta volverse pasante",
+      "   prof = 19 mm      Fusion: sano     | 1 cuerpo(s), 11 caras, 40400.0 mm3 | sin alertas",
+      "   prof = 19.95 mm   Fusion: sano     | 1 cuerpo(s), 11 caras, 40020.0 mm3 | pared de 0.05 mm",
+      "   prof = 19.999 mm  Fusion: sano     | 1 cuerpo(s), 11 caras, 40000.4 mm3 | pared de 0.001 mm",
+      "   prof = 20 mm      Fusion: sano     | 1 cuerpo(s), 10 caras, 40000.0 mm3 | sin alertas",
+      "   prof = 25 mm      Fusion: sano     | 1 cuerpo(s), 10 caras, 40000.0 mm3 | sin alertas",
+      "== agujero_tangente: agujero D8 que se acerca a la cara exterior: tangente a 4 mm, la rompe por debajo",
+      "   dist = 8 mm       Fusion: sano     | 1 cuerpo(s), 7 caras, 46994.69 mm3 | sin alertas",
+      "   dist = 4.5 mm     Fusion: sano     | 1 cuerpo(s), 7 caras, 46994.69 mm3 | pared de 0.5 mm",
+      "   dist = 4.01 mm    Fusion: sano     | 1 cuerpo(s), 7 caras, 46994.69 mm3 | pared de 0.01 mm",
+      "   dist = 4.001 mm   Fusion: sano     | 1 cuerpo(s), 7 caras, 46994.69 mm3 | pared de 0.001 mm",
+      "   dist = 4 mm       Fusion: sano     | 1 cuerpo(s), 8 caras, 46994.69 mm3 | 1 aristas no variedad",
+      "   dist = 3.5 mm     Fusion: sano     | 1 cuerpo(s), 8 caras, 47020.851 mm3 | filo de 28.96°",
+      "== agujeros_que_se_tocan: dos agujeros D8 que se juntan: tangentes a 8 mm, solapados por debajo",
+      "   paso = 12 mm      Fusion: sano     | 1 cuerpo(s), 8 caras, 45989.381 mm3 | sin alertas",
+      "   paso = 8.5 mm     Fusion: sano     | 1 cuerpo(s), 8 caras, 45989.381 mm3 | pared de 0.5 mm",
+      "   paso = 8.01 mm    Fusion: sano     | 1 cuerpo(s), 8 caras, 45989.381 mm3 | pared de 0.01 mm",
+      "   paso = 8.001 mm   Fusion: sano     | 1 cuerpo(s), 8 caras, 45989.381 mm3 | pared de 0.001 mm",
+      "   paso = 8 mm       Fusion: sano     | 1 cuerpo(s), 8 caras, 45989.381 mm3 | 1 aristas no variedad; filo de 0.0°",
+      "   paso = 7 mm       Fusion: sano     | 1 cuerpo(s), 8 caras, 46041.703 mm3 | sin alertas",
+      "== corte_que_parte: ranura de lado a lado cuya profundidad llega a partir la pieza en dos",
+      "   prof_corte = 10 mm      Fusion: sano     | 1 cuerpo(s), 10 caras, 46400.0 mm3 | sin alertas",
+      "   prof_corte = 19.9 mm    Fusion: sano     | 1 cuerpo(s), 10 caras, 44816.0 mm3 | pared de 0.1 mm",
+      "   prof_corte = 19.999 mm  Fusion: sano     | 1 cuerpo(s), 10 caras, 44800.16 mm3 | pared de 0.001 mm",
+      "   prof_corte = 20 mm      Fusion: sano     | 2 cuerpo(s), 12 caras, 44800.0 mm3 | 2 cuerpos sólidos",
+      "   prof_corte = 25 mm      Fusion: sano     | 2 cuerpo(s), 12 caras, 44800.0 mm3 | 2 cuerpos sólidos",
+      "== saliente: saliente cuya altura baja a 0 y luego se invierte hacia dentro del cuerpo",
+      "   alto = 5 mm       Fusion: sano     | 1 cuerpo(s), 11 caras, 48500.0 mm3 | sin alertas",
+      "   alto = 0.001 mm   Fusion: sano     | 1 cuerpo(s), 11 caras, 48000.1 mm3 | escalón de 0.001 mm; arista de 0.001 mm",
+      "   alto = 0 mm       Fusion: AVISA    | 1 cuerpo(s), 11 caras, 48000.1 mm3 | escalón de 0.001 mm; arista de 0.001 mm",
+      "        > Saliente Warning: Cannot extend extrusion to object. The extrusion profile falls outside the boundary of the selected body. Sele",
+      "   alto = -5 mm      Fusion: sano     | 1 cuerpo(s), 6 caras, 48000.0 mm3 | sin efecto: Saliente",
+      "== tapa_sobre_caja: tapa sobre una caja: la encierra, la toca solo por el borde o queda flotando",
+      "   lado = 24 mm      Fusion: sano     | 1 cuerpo(s), 17 caras, 45728.0 mm3 | vacío interno cerrado",
+      "   lado = 20.01 mm   Fusion: sano     | 1 cuerpo(s), 17 caras, 45201.2 mm3 | vacío interno cerrado; pared de 0.005 mm",
+      "   lado = 20 mm      Fusion: sano     | 1 cuerpo(s), 17 caras, 45200.0 mm3 | 4 aristas no variedad",
+      "   lado = 19 mm      Fusion: sano     | 2 cuerpo(s), 17 caras, 45083.0 mm3 | 2 cuerpos sólidos",
+      "== redondeo_exterior: redondeo de esquinas en una pieza de 40 mm: 20 mm ya es media pieza",
+      "   radio_ext = 3 mm       Fusion: sano     | 1 cuerpo(s), 10 caras, 47845.487 mm3 | sin alertas",
+      "   radio_ext = 19 mm      Fusion: sano     | 1 cuerpo(s), 10 caras, 41802.299 mm3 | sin alertas",
+      "   radio_ext = 20 mm      Fusion: sano     | 1 cuerpo(s), 6 caras, 41132.741 mm3 | sin alertas",
+      "   radio_ext = 21 mm      Fusion: sano     | 1 cuerpo(s), 8 caras, 40503.936 mm3 | sin alertas",
+      "   radio_ext = 30 mm      Fusion: sano     | 1 cuerpo(s), 6 caras, 37525.026 mm3 | sin alertas",
+      "   radio_ext = 45 mm      Fusion: AVISA    | 1 cuerpo(s), 6 caras, 48000.0 mm3 | sin alertas",
+      "        > RedondeoExterior Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting some of the",
+      "== ancho_de_caja: caja cuyo ancho baja a 0 y a negativo",
+      "   ancho = 5 mm       Fusion: sano     | 1 cuerpo(s), 11 caras, 47200.0 mm3 | sin alertas",
+      "   ancho = 0.01 mm    Fusion: sano     | 1 cuerpo(s), 11 caras, 47998.4 mm3 | rendija de 0.01 mm",
+      "   ancho = 0.001 mm   Fusion: sano     | 1 cuerpo(s), 11 caras, 47999.84 mm3 | rendija de 0.001 mm; arista de 0.001 mm",
+      "   ancho = 0 mm       Fusion: AVISA    | 1 cuerpo(s), 11 caras, 47999.84 mm3 | rendija de 0.001 mm; arista de 0.001 mm",
+      "        > BocetoCaja Warning: d6 : anchoFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoCaja",
+      "   ancho = -2 mm      Fusion: sano     | 1 cuerpo(s), 11 caras, 47680.0 mm3 | sin alertas",
+      "TOTAL: 52 pasos; Fusion avisó en 3; silenciosos (sano para Fusion, con alerta geométrica) 28",
+      "Costo de los indicadores por paso: máx 191.4 ms, medio 60.3 ms"
+    ],
+    "configuracion": {
+      "eje": [
+        0,
+        0,
+        1
+      ],
+      "radio_herr_mm": 3.0,
+      "relacion_max": 4.0,
+      "relacion_agujero_max": 4.0,
+      "pared_min_mm": 0.8,
+      "interes_mm": 1.0,
+      "angulo_filo_grados": 30.0,
+      "detalle_min_mm": 0.01
+    },
+    "casos": [
+      {
+        "caso": "pared_entre_cajas",
+        "parametro": "pared",
+        "descripcion": "pared entre dos cajas que se adelgaza hasta desaparecer",
+        "pasos": [
+          {
+            "valor": "2 mm",
+            "valor_aplicado": "2 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 16,
+              "aristas": 36,
+              "volumen_mm3": 43200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  34.5,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  42.0,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.6,
+            "ms_indicadores": 51.9,
+            "silencioso": false
+          },
+          {
+            "valor": "0.5 mm",
+            "valor_aplicado": "0.5 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.5 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 16,
+              "aristas": 36,
+              "volumen_mm3": 43200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 0.5,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  25.25,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  92,
+                  43
+                ],
+                "pares_medidos": 14,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.5,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      25.25,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      92,
+                      43
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  33.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.5,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.3,
+            "ms_indicadores": 53.6,
+            "silencioso": true
+          },
+          {
+            "valor": "0.05 mm",
+            "valor_aplicado": "0.05 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.05 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 16,
+              "aristas": 36,
+              "volumen_mm3": 43200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 0.05,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  25.025,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  117,
+                  43
+                ],
+                "pares_medidos": 14,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.05,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      25.025,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      117,
+                      43
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.55,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.05,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.6,
+            "ms_indicadores": 105.8,
+            "silencioso": true
+          },
+          {
+            "valor": "0.001 mm",
+            "valor_aplicado": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 16,
+              "aristas": 36,
+              "volumen_mm3": 43200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  25.0,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  142,
+                  43
+                ],
+                "pares_medidos": 14,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      25.0,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      142,
+                      43
+                    ]
+                  },
+                  "escalón": {
+                    "valor_mm": 0.001,
+                    "tipo": "escalón",
+                    "ubicacion_mm": [
+                      25.0,
+                      10.0,
+                      0.0
+                    ],
+                    "caras": [
+                      139,
+                      42
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.501,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.001,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.4,
+            "ms_indicadores": 49.0,
+            "silencioso": true
+          },
+          {
+            "valor": "0 mm",
+            "valor_aplicado": "0 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 43200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  30.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 13.3,
+            "ms_indicadores": 37.5,
+            "silencioso": false
+          },
+          {
+            "valor": "-1 mm",
+            "valor_aplicado": "-1 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 43360.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  39.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  39.0,
+                  30.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 13.5,
+            "ms_indicadores": 33.9,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "pared_exterior",
+        "parametro": "margen",
+        "descripcion": "caja que se acerca al borde de la pieza hasta romperlo",
+        "pasos": [
+          {
+            "valor": "2 mm",
+            "valor_aplicado": "2 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 45600.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  2.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  2.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.5,
+            "ms_indicadores": 23.6,
+            "silencioso": false
+          },
+          {
+            "valor": "0.05 mm",
+            "valor_aplicado": "0.05 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.05 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 45600.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 0.05,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  20.0,
+                  0.025,
+                  0.0
+                ],
+                "caras": [
+                  64,
+                  30
+                ],
+                "pares_medidos": 4,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.05,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      20.0,
+                      0.025,
+                      0.0
+                    ],
+                    "caras": [
+                      64,
+                      30
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.05,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  0.05,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 11.0,
+            "ms_indicadores": 28.3,
+            "silencioso": true
+          },
+          {
+            "valor": "0.001 mm",
+            "valor_aplicado": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 45600.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  20.0,
+                  0.0,
+                  0.0
+                ],
+                "caras": [
+                  89,
+                  30
+                ],
+                "pares_medidos": 4,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      20.0,
+                      0.0,
+                      0.0
+                    ],
+                    "caras": [
+                      89,
+                      30
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.001,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  0.001,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 10.6,
+            "ms_indicadores": 118.1,
+            "silencioso": true
+          },
+          {
+            "valor": "0 mm",
+            "valor_aplicado": "0 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 45600.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  7.5,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  15.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.5,
+            "ms_indicadores": 26.2,
+            "silencioso": false
+          },
+          {
+            "valor": "-1 mm",
+            "valor_aplicado": "-1 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 45600.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 8.0,
+              "separacion_minima": {
+                "valor_mm": 1.0,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  20.0,
+                  0.5,
+                  0.0
+                ],
+                "caras": [
+                  139,
+                  30
+                ],
+                "pares_medidos": 2,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 1.0,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      20.0,
+                      0.5,
+                      0.0
+                    ],
+                    "caras": [
+                      139,
+                      30
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  1.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 11.3,
+            "ms_indicadores": 28.7,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "suelo",
+        "parametro": "prof",
+        "descripcion": "caja ciega cuyo suelo se adelgaza hasta volverse pasante",
+        "pasos": [
+          {
+            "valor": "19 mm",
+            "valor_aplicado": "19 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 40400.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 19.0,
+              "separacion_minima": {
+                "valor_mm": 1.0,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  20.0,
+                  -19.5
+                ],
+                "caras": [
+                  29,
+                  35
+                ],
+                "pares_medidos": 5,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 1.0,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      20.0,
+                      -19.5
+                    ],
+                    "caras": [
+                      29,
+                      35
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -9.5
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 5.8,
+            "ms_indicadores": 34.4,
+            "silencioso": false
+          },
+          {
+            "valor": "19.95 mm",
+            "valor_aplicado": "19.95 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.05 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 40020.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 19.95,
+              "separacion_minima": {
+                "valor_mm": 0.05,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  20.0,
+                  -19.975
+                ],
+                "caras": [
+                  68,
+                  35
+                ],
+                "pares_medidos": 5,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.05,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      20.0,
+                      -19.975
+                    ],
+                    "caras": [
+                      68,
+                      35
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -9.975
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 6.2,
+            "ms_indicadores": 33.7,
+            "silencioso": true
+          },
+          {
+            "valor": "19.999 mm",
+            "valor_aplicado": "19.999 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 40000.4,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 19.999,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  20.0,
+                  -20.0
+                ],
+                "caras": [
+                  93,
+                  35
+                ],
+                "pares_medidos": 5,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      20.0,
+                      -20.0
+                    ],
+                    "caras": [
+                      93,
+                      35
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -9.999
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 5.9,
+            "ms_indicadores": 135.8,
+            "silencioso": true
+          },
+          {
+            "valor": "20 mm",
+            "valor_aplicado": "20 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 40000.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -10.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 7.7,
+            "ms_indicadores": 34.7,
+            "silencioso": false
+          },
+          {
+            "valor": "25 mm",
+            "valor_aplicado": "25 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 40000.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  30.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  30.0,
+                  -10.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 6.9,
+            "ms_indicadores": 30.3,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "agujero_tangente",
+        "parametro": "dist",
+        "descripcion": "agujero D8 que se acerca a la cara exterior: tangente a 4 mm, la rompe por debajo",
+        "pasos": [
+          {
+            "valor": "8 mm",
+            "valor_aplicado": "8 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 7,
+              "aristas": 14,
+              "volumen_mm3": 46994.69,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  34.0,
+                  8.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.4,
+            "ms_indicadores": 22.3,
+            "silencioso": false
+          },
+          {
+            "valor": "4.5 mm",
+            "valor_aplicado": "4.5 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.5 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 7,
+              "aristas": 14,
+              "volumen_mm3": 46994.69,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.5,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  0.25,
+                  -20.0
+                ],
+                "caras": [
+                  34,
+                  16
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.5,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      0.25,
+                      -20.0
+                    ],
+                    "caras": [
+                      34,
+                      16
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  34.0,
+                  4.5,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 8.7,
+            "ms_indicadores": 24.0,
+            "silencioso": true
+          },
+          {
+            "valor": "4.01 mm",
+            "valor_aplicado": "4.01 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.01 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 7,
+              "aristas": 14,
+              "volumen_mm3": 46994.69,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.01,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  0.005,
+                  -20.0
+                ],
+                "caras": [
+                  39,
+                  16
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.01,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      0.005,
+                      -20.0
+                    ],
+                    "caras": [
+                      39,
+                      16
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  34.0,
+                  4.01,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 8.6,
+            "ms_indicadores": 24.2,
+            "silencioso": true
+          },
+          {
+            "valor": "4.001 mm",
+            "valor_aplicado": "4.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 7,
+              "aristas": 14,
+              "volumen_mm3": 46994.69,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  0.001,
+                  -20.0
+                ],
+                "caras": [
+                  44,
+                  16
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      0.001,
+                      -20.0
+                    ],
+                    "caras": [
+                      44,
+                      16
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  34.0,
+                  4.001,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 8.8,
+            "ms_indicadores": 127.4,
+            "silencioso": true
+          },
+          {
+            "valor": "4 mm",
+            "valor_aplicado": "4 mm",
+            "fusion": [],
+            "alertas": [
+              "1 aristas no variedad"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 17,
+              "volumen_mm3": 46994.69,
+              "aristas_no_variedad": 1,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  8.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 11.8,
+            "ms_indicadores": 26.6,
+            "silencioso": true
+          },
+          {
+            "valor": "3.5 mm",
+            "valor_aplicado": "3.5 mm",
+            "fusion": [],
+            "alertas": [
+              "filo de 28.96°"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 18,
+              "volumen_mm3": 47020.851,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 28.96,
+                "ubicacion_mm": [
+                  28.064,
+                  0.0,
+                  -10.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 10.8,
+            "ms_indicadores": 28.1,
+            "silencioso": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "agujeros_que_se_tocan",
+        "parametro": "paso",
+        "descripcion": "dos agujeros D8 que se juntan: tangentes a 8 mm, solapados por debajo",
+        "pasos": [
+          {
+            "valor": "12 mm",
+            "valor_aplicado": "12 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 16,
+              "volumen_mm3": 45989.381,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  36.0,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.5,
+            "ms_indicadores": 32.9,
+            "silencioso": false
+          },
+          {
+            "valor": "8.5 mm",
+            "valor_aplicado": "8.5 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.5 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 16,
+              "volumen_mm3": 45989.381,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.5,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  24.25,
+                  20.0,
+                  -20.0
+                ],
+                "caras": [
+                  39,
+                  18
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.5,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      24.25,
+                      20.0,
+                      -20.0
+                    ],
+                    "caras": [
+                      39,
+                      18
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.5,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 8.9,
+            "ms_indicadores": 145.8,
+            "silencioso": true
+          },
+          {
+            "valor": "8.01 mm",
+            "valor_aplicado": "8.01 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.01 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 16,
+              "volumen_mm3": 45989.381,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.01,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  24.005,
+                  20.0,
+                  -20.0
+                ],
+                "caras": [
+                  44,
+                  18
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.01,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      24.005,
+                      20.0,
+                      -20.0
+                    ],
+                    "caras": [
+                      44,
+                      18
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.01,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 9.0,
+            "ms_indicadores": 39.2,
+            "silencioso": true
+          },
+          {
+            "valor": "8.001 mm",
+            "valor_aplicado": "8.001 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 16,
+              "volumen_mm3": 45989.381,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  24.001,
+                  20.0,
+                  -20.0
+                ],
+                "caras": [
+                  49,
+                  18
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      24.001,
+                      20.0,
+                      -20.0
+                    ],
+                    "caras": [
+                      49,
+                      18
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.001,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 10.1,
+            "ms_indicadores": 41.6,
+            "silencioso": true
+          },
+          {
+            "valor": "8 mm",
+            "valor_aplicado": "8 mm",
+            "fusion": [],
+            "alertas": [
+              "1 aristas no variedad",
+              "filo de 0.0°"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 17,
+              "volumen_mm3": 45989.381,
+              "aristas_no_variedad": 1,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 0.0,
+                "ubicacion_mm": [
+                  24.0,
+                  20.0,
+                  -10.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.8,
+            "ms_indicadores": 41.8,
+            "silencioso": true
+          },
+          {
+            "valor": "7 mm",
+            "valor_aplicado": "7 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 18,
+              "volumen_mm3": 46041.703,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 57.91,
+                "ubicacion_mm": [
+                  23.5,
+                  18.064,
+                  -10.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 11.2,
+            "ms_indicadores": 119.2,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "corte_que_parte",
+        "parametro": "prof_corte",
+        "descripcion": "ranura de lado a lado cuya profundidad llega a partir la pieza en dos",
+        "pasos": [
+          {
+            "valor": "10 mm",
+            "valor_aplicado": "10 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 46400.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 4.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.0,
+                  -10.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.0,
+                  20.0,
+                  -10.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.5,
+            "ms_indicadores": 26.4,
+            "silencioso": false
+          },
+          {
+            "valor": "19.9 mm",
+            "valor_aplicado": "19.9 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.1 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 44816.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 4.0,
+              "separacion_minima": {
+                "valor_mm": 0.1,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  20.0,
+                  -19.95
+                ],
+                "caras": [
+                  63,
+                  34
+                ],
+                "pares_medidos": 3,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.1,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      20.0,
+                      -19.95
+                    ],
+                    "caras": [
+                      63,
+                      34
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.0,
+                  -19.9
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.0,
+                  20.0,
+                  -19.9
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 7.2,
+            "ms_indicadores": 31.3,
+            "silencioso": true
+          },
+          {
+            "valor": "19.999 mm",
+            "valor_aplicado": "19.999 mm",
+            "fusion": [],
+            "alertas": [
+              "pared de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 44800.16,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 4.0,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  30.0,
+                  20.0,
+                  -20.0
+                ],
+                "caras": [
+                  88,
+                  34
+                ],
+                "pares_medidos": 3,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.001,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      30.0,
+                      20.0,
+                      -20.0
+                    ],
+                    "caras": [
+                      88,
+                      34
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.0,
+                  -19.999
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  32.0,
+                  20.0,
+                  -19.999
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 7.4,
+            "ms_indicadores": 29.6,
+            "silencioso": true
+          },
+          {
+            "valor": "20 mm",
+            "valor_aplicado": "20 mm",
+            "fusion": [],
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "datos": {
+              "cuerpos_solidos": 2,
+              "bultos": 2,
+              "vacios_internos": 0,
+              "caras": 12,
+              "aristas": 24,
+              "volumen_mm3": 44800.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  28.0,
+                  0.0,
+                  -10.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 9.7,
+            "ms_indicadores": 143.1,
+            "silencioso": true
+          },
+          {
+            "valor": "25 mm",
+            "valor_aplicado": "25 mm",
+            "fusion": [],
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "datos": {
+              "cuerpos_solidos": 2,
+              "bultos": 2,
+              "vacios_internos": 0,
+              "caras": 12,
+              "aristas": 24,
+              "volumen_mm3": 44800.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  0.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 12.9,
+            "ms_indicadores": 34.4,
+            "silencioso": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "saliente",
+        "parametro": "alto",
+        "descripcion": "saliente cuya altura baja a 0 y luego se invierte hacia dentro del cuerpo",
+        "pasos": [
+          {
+            "valor": "5 mm",
+            "valor_aplicado": "5 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 48500.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 5.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  25.0,
+                  25.0,
+                  2.5
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  25.0,
+                  0.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.6,
+            "ms_indicadores": 30.2,
+            "silencioso": false
+          },
+          {
+            "valor": "0.001 mm",
+            "valor_aplicado": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "escalón de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 48000.1,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 0.001,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "escalón",
+                "ubicacion_mm": [
+                  30.0,
+                  25.0,
+                  0.001
+                ],
+                "caras": [
+                  68,
+                  34
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "escalón": {
+                    "valor_mm": 0.001,
+                    "tipo": "escalón",
+                    "ubicacion_mm": [
+                      30.0,
+                      25.0,
+                      0.001
+                    ],
+                    "caras": [
+                      68,
+                      34
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  25.0,
+                  25.0,
+                  0.001
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  25.0,
+                  0.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 5.6,
+            "ms_indicadores": 136.1,
+            "silencioso": true
+          },
+          {
+            "valor": "0 mm",
+            "valor_aplicado": "0 mm",
+            "fusion": [
+              "Saliente Warning: Cannot extend extrusion to object. The extrusion profile falls outside the boundary of the selected body. Sele"
+            ],
+            "alertas": [
+              "escalón de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 48000.1,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 0.001,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "escalón",
+                "ubicacion_mm": [
+                  30.0,
+                  25.0,
+                  0.001
+                ],
+                "caras": [
+                  93,
+                  34
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "escalón": {
+                    "valor_mm": 0.001,
+                    "tipo": "escalón",
+                    "ubicacion_mm": [
+                      30.0,
+                      25.0,
+                      0.001
+                    ],
+                    "caras": [
+                      93,
+                      34
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  25.0,
+                  25.0,
+                  0.001
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  25.0,
+                  0.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 6.5,
+            "ms_indicadores": 34.1,
+            "silencioso": false
+          },
+          {
+            "valor": "-5 mm",
+            "valor_aplicado": "-5 mm",
+            "fusion": [],
+            "alertas": [
+              "sin efecto: Saliente"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 6,
+              "aristas": 12,
+              "volumen_mm3": 48000.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": [
+                "Saliente"
+              ]
+            },
+            "ms_cambio": 6.8,
+            "ms_indicadores": 26.8,
+            "silencioso": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "tapa_sobre_caja",
+        "parametro": "lado",
+        "descripcion": "tapa sobre una caja: la encierra, la toca solo por el borde o queda flotando",
+        "pasos": [
+          {
+            "valor": "24 mm",
+            "valor_aplicado": "24 mm",
+            "fusion": [],
+            "alertas": [
+              "vacío interno cerrado"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 1,
+              "caras": 17,
+              "aristas": 36,
+              "volumen_mm3": 45728.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 3.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  0.0,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.6,
+            "ms_indicadores": 59.9,
+            "silencioso": true
+          },
+          {
+            "valor": "20.01 mm",
+            "valor_aplicado": "20.01 mm",
+            "fusion": [],
+            "alertas": [
+              "vacío interno cerrado",
+              "pared de 0.005 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 1,
+              "caras": 17,
+              "aristas": 36,
+              "volumen_mm3": 45201.2,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 3.0,
+              "separacion_minima": {
+                "valor_mm": 0.005,
+                "tipo": "pared",
+                "ubicacion_mm": [
+                  40.0,
+                  30.002,
+                  0.0
+                ],
+                "caras": [
+                  41,
+                  97
+                ],
+                "pares_medidos": 21,
+                "por_tipo": {
+                  "pared": {
+                    "valor_mm": 0.005,
+                    "tipo": "pared",
+                    "ubicacion_mm": [
+                      40.0,
+                      30.002,
+                      0.0
+                    ],
+                    "caras": [
+                      41,
+                      97
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  0.0,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 16.3,
+            "ms_indicadores": 144.5,
+            "silencioso": true
+          },
+          {
+            "valor": "20 mm",
+            "valor_aplicado": "20 mm",
+            "fusion": [],
+            "alertas": [
+              "4 aristas no variedad"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 17,
+              "aristas": 32,
+              "volumen_mm3": 45200.0,
+              "aristas_no_variedad": 4,
+              "arista_minima_mm": 3.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.0,
+                  30.0,
+                  1.5
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -5.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 18.3,
+            "ms_indicadores": 152.2,
+            "silencioso": true
+          },
+          {
+            "valor": "19 mm",
+            "valor_aplicado": "19 mm",
+            "fusion": [],
+            "alertas": [
+              "2 cuerpos sólidos"
+            ],
+            "datos": {
+              "cuerpos_solidos": 2,
+              "bultos": 2,
+              "vacios_internos": 0,
+              "caras": 17,
+              "aristas": 36,
+              "volumen_mm3": 45083.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 3.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  40.0,
+                  10.0,
+                  -5.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 15.7,
+            "ms_indicadores": 174.3,
+            "silencioso": true
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "redondeo_exterior",
+        "parametro": "radio_ext",
+        "descripcion": "redondeo de esquinas en una pieza de 40 mm: 20 mm ya es media pieza",
+        "pasos": [
+          {
+            "valor": "3 mm",
+            "valor_aplicado": "3 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 47845.487,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 4.71239,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  0.879,
+                  39.121,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.7,
+            "ms_indicadores": 31.1,
+            "silencioso": false
+          },
+          {
+            "valor": "19 mm",
+            "valor_aplicado": "19 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 10,
+              "aristas": 24,
+              "volumen_mm3": 41802.299,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 2.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  5.565,
+                  34.435,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 15.6,
+            "ms_indicadores": 29.2,
+            "silencioso": false
+          },
+          {
+            "valor": "20 mm",
+            "valor_aplicado": "20 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 6,
+              "aristas": 12,
+              "volumen_mm3": 41132.741,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  0.0,
+                  20.0,
+                  -20.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 16.5,
+            "ms_indicadores": 144.7,
+            "silencioso": false
+          },
+          {
+            "valor": "21 mm",
+            "valor_aplicado": "21 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 8,
+              "aristas": 18,
+              "volumen_mm3": 40503.936,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 18.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  6.78,
+                  34.54,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 19.0,
+            "ms_indicadores": 26.2,
+            "silencioso": false
+          },
+          {
+            "valor": "30 mm",
+            "valor_aplicado": "30 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 6,
+              "aristas": 12,
+              "volumen_mm3": 37525.026,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 15.27864,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  10.113,
+                  37.386,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 17.6,
+            "ms_indicadores": 22.4,
+            "silencioso": false
+          },
+          {
+            "valor": "45 mm",
+            "valor_aplicado": "45 mm",
+            "fusion": [
+              "RedondeoExterior Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting some of the"
+            ],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 6,
+              "aristas": 12,
+              "volumen_mm3": 48000.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 20.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  30.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": null,
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 13.2,
+            "ms_indicadores": 22.3,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      },
+      {
+        "caso": "ancho_de_caja",
+        "parametro": "ancho",
+        "descripcion": "caja cuyo ancho baja a 0 y a negativo",
+        "pasos": [
+          {
+            "valor": "5 mm",
+            "valor_aplicado": "5 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 47200.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 5.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  22.5,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  25.0,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 0.6,
+            "ms_indicadores": 35.4,
+            "silencioso": false
+          },
+          {
+            "valor": "0.01 mm",
+            "valor_aplicado": "0.01 mm",
+            "fusion": [],
+            "alertas": [
+              "rendija de 0.01 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 47998.4,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 0.01,
+              "separacion_minima": {
+                "valor_mm": 0.01,
+                "tipo": "rendija",
+                "ubicacion_mm": [
+                  20.005,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  65,
+                  67
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "rendija": {
+                    "valor_mm": 0.01,
+                    "tipo": "rendija",
+                    "ubicacion_mm": [
+                      20.005,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      65,
+                      67
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.005,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.01,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 14.3,
+            "ms_indicadores": 191.4,
+            "silencioso": true
+          },
+          {
+            "valor": "0.001 mm",
+            "valor_aplicado": "0.001 mm",
+            "fusion": [],
+            "alertas": [
+              "rendija de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 47999.84,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 0.001,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "rendija",
+                "ubicacion_mm": [
+                  20.0,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  90,
+                  92
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "rendija": {
+                    "valor_mm": 0.001,
+                    "tipo": "rendija",
+                    "ubicacion_mm": [
+                      20.0,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      90,
+                      92
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.001,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 16.0,
+            "ms_indicadores": 38.3,
+            "silencioso": true
+          },
+          {
+            "valor": "0 mm",
+            "valor_aplicado": "0 mm",
+            "fusion": [
+              "BocetoCaja Warning: d6 : anchoFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoCaja"
+            ],
+            "alertas": [
+              "rendija de 0.001 mm",
+              "arista de 0.001 mm"
+            ],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 47999.84,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 0.001,
+              "separacion_minima": {
+                "valor_mm": 0.001,
+                "tipo": "rendija",
+                "ubicacion_mm": [
+                  20.0,
+                  20.0,
+                  -4.0
+                ],
+                "caras": [
+                  115,
+                  117
+                ],
+                "pares_medidos": 1,
+                "por_tipo": {
+                  "rendija": {
+                    "valor_mm": 0.001,
+                    "tipo": "rendija",
+                    "ubicacion_mm": [
+                      20.0,
+                      20.0,
+                      -4.0
+                    ],
+                    "caras": [
+                      115,
+                      117
+                    ]
+                  }
+                }
+              },
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.0,
+                  10.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  20.001,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 24.6,
+            "ms_indicadores": 37.9,
+            "silencioso": false
+          },
+          {
+            "valor": "-2 mm",
+            "valor_aplicado": "-2 mm",
+            "fusion": [],
+            "alertas": [],
+            "datos": {
+              "cuerpos_solidos": 1,
+              "bultos": 1,
+              "vacios_internos": 0,
+              "caras": 11,
+              "aristas": 24,
+              "volumen_mm3": 47680.0,
+              "aristas_no_variedad": 0,
+              "arista_minima_mm": 2.0,
+              "separacion_minima": null,
+              "filo_minimo": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  18.0,
+                  20.0,
+                  0.0
+                ]
+              },
+              "rendija_minima": {
+                "grados": 90.0,
+                "ubicacion_mm": [
+                  18.0,
+                  10.0,
+                  -4.0
+                ]
+              },
+              "operaciones_sin_efecto": []
+            },
+            "ms_cambio": 19.1,
+            "ms_indicadores": 36.3,
+            "silencioso": false
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 73303.112
+}

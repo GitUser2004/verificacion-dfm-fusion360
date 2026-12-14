@@ -1,0 +1,544 @@
+{
+  "id": "20261203_212448_a85ba0",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Diseño: Untitled   caras del cuerpo: 37",
+      "Caras con UNA operación de origen: 37 (100 %)",
+      "Caras reclamadas por VARIAS operaciones: 0",
+      "Caras SIN operación de origen: 0",
+      "Operaciones:",
+      "  #1 Bloque (ExtrudeFeature): 6 caras; bocetos ['BocetoBloque']; parámetros d15[AlongDistance]=-bloque_z, d16[TaperAngle]=0.0 deg",
+      "  #3 CajaA (ExtrudeFeature): 5 caras; bocetos ['BocetoCajaA']; parámetros d21[AlongDistance]=-cajaA_prof, d22[TaperAngle]=0.0 deg",
+      "  #5 CajaD (ExtrudeFeature): 5 caras; bocetos ['BocetoCajaD']; parámetros d27[AlongDistance]=-cajaA_prof, d28[TaperAngle]=0.0 deg",
+      "  #7 CajaB (ExtrudeFeature): 5 caras; bocetos ['BocetoCajaB']; parámetros d33[AlongDistance]=-cajaB_prof, d34[TaperAngle]=0.0 deg",
+      "  #8 RedondeoCajaB (FilletFeature): 4 caras; bocetos -; parámetros d35[TangencyWeight]=1, d36[Radius]=cajaB_radio",
+      "  #10 RanuraC (ExtrudeFeature): 5 caras; bocetos ['BocetoRanuraC']; parámetros d41[AlongDistance]=-ranura_prof, d42[TaperAngle]=0.0 deg",
+      "  #11 AgujeroProfundo (HoleFeature): 2 caras; bocetos -; parámetros d43[HoleDepth]=agujero_prof, d44[HoleDiameter]=agujero_diam, d45[TipAngle]=118.0 deg",
+      "  #13 SocavadoE (ExtrudeFeature): 5 caras; bocetos ['BocetoSocavadoE']; parámetros d46[AlongDistance]=socavado_prof, d47[TaperAngle]=0.0 deg",
+      "Aristas de un redondeo: {'operacion': 'RedondeoCajaB', 'directo': \"excepción: 3 : Didn't roll editing feature back.\", 'retrocediendo': 4}",
+      "Parámetros de usuario y quién los usa:",
+      "  bloque_x = 80 mm -> d13",
+      "  bloque_y = 60 mm -> d14",
+      "  bloque_z = 30 mm -> d15",
+      "  cajaA_prof = 10 mm -> d21, d27",
+      "  pared_AD = 0.5 mm -> d25",
+      "  cajaB_prof = 12 mm -> d33",
+      "  cajaB_radio = 1 mm -> d36",
+      "  ranura_ancho = 4 mm -> d37",
+      "  ranura_prof = 26 mm -> d41",
+      "  agujero_diam = 3 mm -> d44",
+      "  agujero_prof = 28 mm -> d43",
+      "  socavado_prof = 10 mm -> d46",
+      "Estabilidad de referencias: {'parametro': 'cajaA_prof', 'de': '10 mm', 'a': '11 mm', 'caras_antes': 37, 'caras_despues': 37, 'tokens_resueltos_a_una_cara': 37, 'tokens_resueltos_a_varias': 0, 'tokens_perdidos': 0, 'conservan_el_mismo_tempId': 6}",
+      "Tiempos (ms): {'origen_de_caras': 2.094, 'parametros_por_origen': 1.172, 'bocetos_por_operacion': 11.12, 'retroceder_y_volver': 11.255, 'leer_tokens': 13.089, 'cambiar_parametro': 35.995, 'resolver_tokens': 9.699}"
+    ],
+    "operaciones": [
+      {
+        "indice": 1,
+        "nombre": "Bloque",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 6,
+        "bocetos": [
+          "BocetoBloque"
+        ],
+        "parametros": [
+          {
+            "nombre": "d15",
+            "rol": "AlongDistance",
+            "expresion": "-bloque_z",
+            "valor": "-30.00 mm",
+            "depende_de": [
+              "bloque_z"
+            ]
+          },
+          {
+            "nombre": "d16",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 1,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoBloque": [
+            {
+              "nombre": "d13",
+              "rol": "Linear Dimension-2",
+              "expresion": "bloque_x",
+              "valor": "80.00 mm",
+              "depende_de": [
+                "bloque_x"
+              ]
+            },
+            {
+              "nombre": "d14",
+              "rol": "Linear Dimension-3",
+              "expresion": "bloque_y",
+              "valor": "60.00 mm",
+              "depende_de": [
+                "bloque_y"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "indice": 3,
+        "nombre": "CajaA",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 5,
+        "bocetos": [
+          "BocetoCajaA"
+        ],
+        "parametros": [
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ]
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 0,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoCajaA": [
+            {
+              "nombre": "d17",
+              "rol": "Linear Dimension-2",
+              "expresion": "25 mm",
+              "valor": "25.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d18",
+              "rol": "Linear Dimension-3",
+              "expresion": "22 mm",
+              "valor": "22.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d19",
+              "rol": "Linear Dimension-4",
+              "expresion": "8 mm",
+              "valor": "8.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d20",
+              "rol": "Linear Dimension-5",
+              "expresion": "8 mm",
+              "valor": "8.00 mm",
+              "depende_de": []
+            }
+          ]
+        }
+      },
+      {
+        "indice": 5,
+        "nombre": "CajaD",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 5,
+        "bocetos": [
+          "BocetoCajaD"
+        ],
+        "parametros": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ]
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 0,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoCajaD": [
+            {
+              "nombre": "d23",
+              "rol": "Linear Dimension-2",
+              "expresion": "16.5 mm",
+              "valor": "16.50 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d24",
+              "rol": "Linear Dimension-3",
+              "expresion": "22 mm",
+              "valor": "22.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d25",
+              "rol": "Linear Dimension-4",
+              "expresion": "33 mm + pared_AD",
+              "valor": "33.50 mm",
+              "depende_de": [
+                "pared_AD"
+              ]
+            },
+            {
+              "nombre": "d26",
+              "rol": "Linear Dimension-5",
+              "expresion": "8 mm",
+              "valor": "8.00 mm",
+              "depende_de": []
+            }
+          ]
+        }
+      },
+      {
+        "indice": 7,
+        "nombre": "CajaB",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 5,
+        "bocetos": [
+          "BocetoCajaB"
+        ],
+        "parametros": [
+          {
+            "nombre": "d33",
+            "rol": "AlongDistance",
+            "expresion": "-cajaB_prof",
+            "valor": "-12.00 mm",
+            "depende_de": [
+              "cajaB_prof"
+            ]
+          },
+          {
+            "nombre": "d34",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 0,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoCajaB": [
+            {
+              "nombre": "d29",
+              "rol": "Linear Dimension-2",
+              "expresion": "25 mm",
+              "valor": "25.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d30",
+              "rol": "Linear Dimension-3",
+              "expresion": "18 mm",
+              "valor": "18.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d31",
+              "rol": "Linear Dimension-4",
+              "expresion": "8 mm",
+              "valor": "8.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d32",
+              "rol": "Linear Dimension-5",
+              "expresion": "36 mm",
+              "valor": "36.00 mm",
+              "depende_de": []
+            }
+          ]
+        }
+      },
+      {
+        "indice": 8,
+        "nombre": "RedondeoCajaB",
+        "tipo": "FilletFeature",
+        "caras_reportadas": 4,
+        "bocetos": [],
+        "parametros": [
+          {
+            "nombre": "d35",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": []
+          },
+          {
+            "nombre": "d36",
+            "rol": "Radius",
+            "expresion": "cajaB_radio",
+            "valor": "1.00 mm",
+            "depende_de": [
+              "cajaB_radio"
+            ]
+          }
+        ],
+        "parametros_de_bocetos": {}
+      },
+      {
+        "indice": 10,
+        "nombre": "RanuraC",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 5,
+        "bocetos": [
+          "BocetoRanuraC"
+        ],
+        "parametros": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ]
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 0,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoRanuraC": [
+            {
+              "nombre": "d37",
+              "rol": "Linear Dimension-2",
+              "expresion": "ranura_ancho",
+              "valor": "4.00 mm",
+              "depende_de": [
+                "ranura_ancho"
+              ]
+            },
+            {
+              "nombre": "d38",
+              "rol": "Linear Dimension-3",
+              "expresion": "46 mm",
+              "valor": "46.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d39",
+              "rol": "Linear Dimension-4",
+              "expresion": "58 mm",
+              "valor": "58.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d40",
+              "rol": "Linear Dimension-5",
+              "expresion": "8 mm",
+              "valor": "8.00 mm",
+              "depende_de": []
+            }
+          ]
+        }
+      },
+      {
+        "indice": 11,
+        "nombre": "AgujeroProfundo",
+        "tipo": "HoleFeature",
+        "caras_reportadas": 2,
+        "bocetos": [],
+        "parametros": [
+          {
+            "nombre": "d43",
+            "rol": "HoleDepth",
+            "expresion": "agujero_prof",
+            "valor": "28.00 mm",
+            "depende_de": [
+              "agujero_prof"
+            ]
+          },
+          {
+            "nombre": "d44",
+            "rol": "HoleDiameter",
+            "expresion": "agujero_diam",
+            "valor": "3.00 mm",
+            "depende_de": [
+              "agujero_diam"
+            ]
+          },
+          {
+            "nombre": "d45",
+            "rol": "TipAngle",
+            "expresion": "118.0 deg",
+            "valor": "118.0 deg",
+            "depende_de": []
+          }
+        ],
+        "endFaces": 1,
+        "sideFaces": 1,
+        "parametros_de_bocetos": {}
+      },
+      {
+        "indice": 13,
+        "nombre": "SocavadoE",
+        "tipo": "ExtrudeFeature",
+        "caras_reportadas": 5,
+        "bocetos": [
+          "BocetoSocavadoE"
+        ],
+        "parametros": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ]
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "startFaces": 0,
+        "endFaces": 1,
+        "sideFaces": 4,
+        "parametros_de_bocetos": {
+          "BocetoSocavadoE": []
+        }
+      }
+    ],
+    "caras_con_varias": {},
+    "caras_sin_origen": [],
+    "lectura_redondeo": {
+      "operacion": "RedondeoCajaB",
+      "directo": "excepción: 3 : Didn't roll editing feature back.",
+      "retrocediendo": 4
+    },
+    "grafo_parametros": {
+      "bloque_x": {
+        "expresion": "80 mm",
+        "usado_por": [
+          "d13"
+        ]
+      },
+      "bloque_y": {
+        "expresion": "60 mm",
+        "usado_por": [
+          "d14"
+        ]
+      },
+      "bloque_z": {
+        "expresion": "30 mm",
+        "usado_por": [
+          "d15"
+        ]
+      },
+      "cajaA_prof": {
+        "expresion": "10 mm",
+        "usado_por": [
+          "d21",
+          "d27"
+        ]
+      },
+      "pared_AD": {
+        "expresion": "0.5 mm",
+        "usado_por": [
+          "d25"
+        ]
+      },
+      "cajaB_prof": {
+        "expresion": "12 mm",
+        "usado_por": [
+          "d33"
+        ]
+      },
+      "cajaB_radio": {
+        "expresion": "1 mm",
+        "usado_por": [
+          "d36"
+        ]
+      },
+      "ranura_ancho": {
+        "expresion": "4 mm",
+        "usado_por": [
+          "d37"
+        ]
+      },
+      "ranura_prof": {
+        "expresion": "26 mm",
+        "usado_por": [
+          "d41"
+        ]
+      },
+      "agujero_diam": {
+        "expresion": "3 mm",
+        "usado_por": [
+          "d44"
+        ]
+      },
+      "agujero_prof": {
+        "expresion": "28 mm",
+        "usado_por": [
+          "d43"
+        ]
+      },
+      "socavado_prof": {
+        "expresion": "10 mm",
+        "usado_por": [
+          "d46"
+        ]
+      }
+    },
+    "estabilidad": {
+      "parametro": "cajaA_prof",
+      "de": "10 mm",
+      "a": "11 mm",
+      "caras_antes": 37,
+      "caras_despues": 37,
+      "tokens_resueltos_a_una_cara": 37,
+      "tokens_resueltos_a_varias": 0,
+      "tokens_perdidos": 0,
+      "conservan_el_mismo_tempId": 6
+    },
+    "tiempos_ms": {
+      "origen_de_caras": 2.094,
+      "parametros_por_origen": 1.172,
+      "bocetos_por_operacion": 11.12,
+      "retroceder_y_volver": 11.255,
+      "leer_tokens": 13.089,
+      "cambiar_parametro": 35.995,
+      "resolver_tokens": 9.699
+    }
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 230.539
+}

@@ -1,0 +1,1872 @@
+{
+  "id": "20261203_212446_72936d",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Diseño: Untitled   caras: 37   aristas: 87",
+      "Configuración: {'eje': [0, 0, 1], 'radio_herr_mm': 3.0, 'relacion_max': 4.0, 'relacion_agujero_max': 4.0, 'pared_min_mm': 0.8, 'interes_mm': 1.0, 'angulo_filo_grados': 30.0, 'detalle_min_mm': 0.01}",
+      "Violaciones por regla: {'radio_interno_minimo': 18, 'relacion_agujero': 1, 'relacion_aspecto_cavidad': 1, 'relacion_aspecto_cavidad (cam)': 1, 'espesor_pared': 1, 'accesibilidad': 4}",
+      "Aristas cóncavas: {'concavas': 41, 'paralelas': 14, 'perpendiculares': 22, 'otras': 5}",
+      "Redondeos internos: [{'radio_mm': 1.0, 'fraccion': 0.25}, {'radio_mm': 1.0, 'fraccion': 0.25}, {'radio_mm': 1.0, 'fraccion': 0.25}, {'radio_mm': 1.0, 'fraccion': 0.25}]",
+      "Agujeros (por geometría): [{'diametro_mm': 3.0, 'profundidad_mm': 28.0, 'relacion': 9.33}]",
+      "Cavidades (por operación): [{'operacion': 'CajaA', 'profundidad_mm': 10.0, 'ancho_mm': 22.0, 'relacion': 0.45, 'nota': None}, {'operacion': 'CajaD', 'profundidad_mm': 10.0, 'ancho_mm': 16.5, 'relacion': 0.61, 'nota': None}, {'operacion': 'CajaB', 'profundidad_mm': 12.0, 'ancho_mm': 18.0, 'relacion': 0.67, 'nota': None}, {'operacion': 'RanuraC', 'profundidad_mm': 26.0, 'ancho_mm': 4.0, 'relacion': 6.5, 'nota': None}, {'operacion': 'SocavadoE', 'profundidad_mm': None, 'ancho_mm': None, 'relacion': None, 'nota': 'corte lateral: no entra por el eje de herramienta'}]",
+      "Reconocimiento CAM: {'cavidades': [{'profundidad_mm': 26.0, 'ancho_mm': 4.0, 'relacion': 6.5, 'pasante': False, 'cerrada': True, 'fondo': 0, 'caras': 5}, {'profundidad_mm': 12.0, 'ancho_mm': 18.0, 'relacion': 0.67, 'pasante': False, 'cerrada': True, 'fondo': 0, 'caras': 9}, {'profundidad_mm': 10.0, 'ancho_mm': 16.5, 'relacion': 0.61, 'pasante': False, 'cerrada': True, 'fondo': 0, 'caras': 5}, {'profundidad_mm': 10.0, 'ancho_mm': 22.0, 'relacion': 0.45, 'pasante': False, 'cerrada': True, 'fondo': 0, 'caras': 5}], 'agujeros_error': '3 : Requires the Manufacturing Extension to be active.'}",
+      "Espesor: {'api_preliminar': {'caras_planas': 31, 'con_resultado': 31, 'sin_resultado': 0, 'error': None, 'minimo_mm': 0.5, 'bajo_umbral': [0.5]}, 'por_rayo': {'pares_medidos': 26, 'minimo_mm': 0.5, 'pares_bajo_umbral': 1}}",
+      "Accesibilidad: {'caras_que_miran_abajo': 2, 'caras_tapadas': 4}",
+      "Análisis nativo: {'radio_optimo_mm': 0.0001, 'nota': 'un solo número para todo el cuerpo; la API no dice en qué caras'}",
+      "Validez básica: {'es_solido': True, 'bultos': 1, 'cascaras': 1, 'cascaras_abiertas': 0, 'vacios_internos': 0, 'volumen_mm3': 123536.257, 'caras': 37, 'aristas': 87, 'aristas_degeneradas': 1, 'aristas_tolerantes': 0, 'aristas_menores_0.01mm': 1, 'caras_menores_0.01mm2': 0}",
+      "Tiempos (ms): {'esquinas_vivas': 17.492, 'cilindros': 4.542, 'cavidades_por_operacion': 8.014, 'cam_cavidades': 55.656, 'cam_agujeros': 2.191, 'espesor_api_preliminar': 3.701, 'espesor_por_rayo': 3.578, 'accesibilidad_por_rayo': 4.461, 'analisis_radio_minimo_nativo': 11.373, 'validez_basica': 3.116, 'trazado': 10.017}",
+      "Violaciones trazadas:",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [38.0, 10.0, -18.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [50.0, 10.0, -18.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [62.0, 8.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [58.0, 8.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [62.0, 54.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [58.0, 54.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [50.0, 8.0, -5.0]",
+      "      origen: CajaD   parámetros: d27=-cajaA_prof, d28=0.0 deg, d23=16.5 mm, d24=22 mm, d25=33 mm + pared_AD, d26=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [33.5, 8.0, -5.0]",
+      "      origen: CajaD   parámetros: d27=-cajaA_prof, d28=0.0 deg, d23=16.5 mm, d24=22 mm, d25=33 mm + pared_AD, d26=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [50.0, 30.0, -5.0]",
+      "      origen: CajaD   parámetros: d27=-cajaA_prof, d28=0.0 deg, d23=16.5 mm, d24=22 mm, d25=33 mm + pared_AD, d26=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [33.5, 30.0, -5.0]",
+      "      origen: CajaD   parámetros: d27=-cajaA_prof, d28=0.0 deg, d23=16.5 mm, d24=22 mm, d25=33 mm + pared_AD, d26=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [33.0, 8.0, -5.0]",
+      "      origen: CajaA   parámetros: d21=-cajaA_prof, d22=0.0 deg, d17=25 mm, d18=22 mm, d19=8 mm, d20=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [8.0, 8.0, -5.0]",
+      "      origen: CajaA   parámetros: d21=-cajaA_prof, d22=0.0 deg, d17=25 mm, d18=22 mm, d19=8 mm, d20=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [33.0, 30.0, -5.0]",
+      "      origen: CajaA   parámetros: d21=-cajaA_prof, d22=0.0 deg, d17=25 mm, d18=22 mm, d19=8 mm, d20=8 mm",
+      "  [radio_interno_minimo] esquina interna viva (sin radio): 0.0 vs 3.0 mm en [8.0, 30.0, -5.0]",
+      "      origen: CajaA   parámetros: d21=-cajaA_prof, d22=0.0 deg, d17=25 mm, d18=22 mm, d19=8 mm, d20=8 mm",
+      "  [relacion_agujero] agujero D3.0 x 28.0 mm: 9.33 vs 4.0 prof/diam en [70.0, 28.5, -14.0]",
+      "      origen: AgujeroProfundo   parámetros: d43=agujero_prof, d44=agujero_diam, d45=118.0 deg",
+      "  [radio_interno_minimo] redondeo interno menor que el mínimo: 1.0 vs 3.0 mm en [8.293, 53.707, -6.0]",
+      "      origen: RedondeoCajaB   parámetros: d35=1, d36=cajaB_radio",
+      "  [radio_interno_minimo] redondeo interno menor que el mínimo: 1.0 vs 3.0 mm en [32.707, 53.707, -6.0]",
+      "      origen: RedondeoCajaB   parámetros: d35=1, d36=cajaB_radio",
+      "  [radio_interno_minimo] redondeo interno menor que el mínimo: 1.0 vs 3.0 mm en [8.293, 36.293, -6.0]",
+      "      origen: RedondeoCajaB   parámetros: d35=1, d36=cajaB_radio",
+      "  [radio_interno_minimo] redondeo interno menor que el mínimo: 1.0 vs 3.0 mm en [32.707, 36.293, -6.0]",
+      "      origen: RedondeoCajaB   parámetros: d35=1, d36=cajaB_radio",
+      "  [relacion_aspecto_cavidad] cavidad 26.0 x 4.0 mm (prof x ancho): 6.5 vs 4.0 prof/ancho en [60.0, 8.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [relacion_aspecto_cavidad] cavidad reconocida 26.0 x 4.0 mm: 6.5 vs 4.0 prof/ancho en [58.0, 31.0, -13.0]",
+      "      origen: RanuraC   parámetros: d41=-ranura_prof, d42=0.0 deg, d37=ranura_ancho, d38=46 mm, d39=58 mm, d40=8 mm",
+      "  [espesor_pared] pared delgada entre dos caras planas: 0.5 vs 0.8 mm en [33.5, 19.0, -5.0]",
+      "      origen: CajaD, CajaA   parámetros: d27=-cajaA_prof, d28=0.0 deg, d23=16.5 mm, d24=22 mm, d25=33 mm + pared_AD, d26=8 mm, d21=-cajaA_prof, d22=0.0 deg, d17=25 mm, d18=22 mm, d19=8 mm, d20=8 mm",
+      "  [accesibilidad] cara tapada desde la herramienta: 3.99 vs None mm hasta el obstáculo en [38.0, 5.0, -18.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg",
+      "  [accesibilidad] cara tapada desde la herramienta: 7.98 vs None mm hasta el obstáculo en [44.0, 5.0, -22.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg",
+      "  [accesibilidad] cara tapada desde la herramienta: 3.99 vs None mm hasta el obstáculo en [50.0, 5.0, -18.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg",
+      "  [accesibilidad] cara tapada desde la herramienta: 3.99 vs None mm hasta el obstáculo en [44.0, 10.0, -18.0]",
+      "      origen: SocavadoE   parámetros: d46=socavado_prof, d47=0.0 deg"
+    ],
+    "configuracion": {
+      "eje": [
+        0,
+        0,
+        1
+      ],
+      "radio_herr_mm": 3.0,
+      "relacion_max": 4.0,
+      "relacion_agujero_max": 4.0,
+      "pared_min_mm": 0.8,
+      "interes_mm": 1.0,
+      "angulo_filo_grados": 30.0,
+      "detalle_min_mm": 0.01
+    },
+    "violaciones": [
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          38.0,
+          10.0,
+          -18.0
+        ],
+        "caras": [
+          47,
+          48
+        ],
+        "arista": 46,
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          50.0,
+          10.0,
+          -18.0
+        ],
+        "caras": [
+          54,
+          48
+        ],
+        "arista": 53,
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          62.0,
+          8.0,
+          -13.0
+        ],
+        "caras": [
+          17,
+          16
+        ],
+        "arista": 57,
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          58.0,
+          8.0,
+          -13.0
+        ],
+        "caras": [
+          19,
+          16
+        ],
+        "arista": 59,
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          62.0,
+          54.0,
+          -13.0
+        ],
+        "caras": [
+          18,
+          17
+        ],
+        "arista": 60,
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          58.0,
+          54.0,
+          -13.0
+        ],
+        "caras": [
+          19,
+          18
+        ],
+        "arista": 62,
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          50.0,
+          8.0,
+          -5.0
+        ],
+        "caras": [
+          30,
+          29
+        ],
+        "arista": 73,
+        "operaciones": [
+          "CajaD"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d23",
+            "rol": "Linear Dimension-2",
+            "expresion": "16.5 mm",
+            "valor": "16.50 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d24",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d25",
+            "rol": "Linear Dimension-4",
+            "expresion": "33 mm + pared_AD",
+            "valor": "33.50 mm",
+            "depende_de": [
+              "pared_AD"
+            ],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d26",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          33.5,
+          8.0,
+          -5.0
+        ],
+        "caras": [
+          32,
+          29
+        ],
+        "arista": 75,
+        "operaciones": [
+          "CajaD"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d23",
+            "rol": "Linear Dimension-2",
+            "expresion": "16.5 mm",
+            "valor": "16.50 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d24",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d25",
+            "rol": "Linear Dimension-4",
+            "expresion": "33 mm + pared_AD",
+            "valor": "33.50 mm",
+            "depende_de": [
+              "pared_AD"
+            ],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d26",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          50.0,
+          30.0,
+          -5.0
+        ],
+        "caras": [
+          31,
+          30
+        ],
+        "arista": 76,
+        "operaciones": [
+          "CajaD"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d23",
+            "rol": "Linear Dimension-2",
+            "expresion": "16.5 mm",
+            "valor": "16.50 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d24",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d25",
+            "rol": "Linear Dimension-4",
+            "expresion": "33 mm + pared_AD",
+            "valor": "33.50 mm",
+            "depende_de": [
+              "pared_AD"
+            ],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d26",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          33.5,
+          30.0,
+          -5.0
+        ],
+        "caras": [
+          32,
+          31
+        ],
+        "arista": 78,
+        "operaciones": [
+          "CajaD"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d23",
+            "rol": "Linear Dimension-2",
+            "expresion": "16.5 mm",
+            "valor": "16.50 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d24",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d25",
+            "rol": "Linear Dimension-4",
+            "expresion": "33 mm + pared_AD",
+            "valor": "33.50 mm",
+            "depende_de": [
+              "pared_AD"
+            ],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d26",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          33.0,
+          8.0,
+          -5.0
+        ],
+        "caras": [
+          35,
+          34
+        ],
+        "arista": 81,
+        "operaciones": [
+          "CajaA"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d17",
+            "rol": "Linear Dimension-2",
+            "expresion": "25 mm",
+            "valor": "25.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d18",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d19",
+            "rol": "Linear Dimension-4",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d20",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          8.0,
+          8.0,
+          -5.0
+        ],
+        "caras": [
+          37,
+          34
+        ],
+        "arista": 83,
+        "operaciones": [
+          "CajaA"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d17",
+            "rol": "Linear Dimension-2",
+            "expresion": "25 mm",
+            "valor": "25.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d18",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d19",
+            "rol": "Linear Dimension-4",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d20",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          33.0,
+          30.0,
+          -5.0
+        ],
+        "caras": [
+          36,
+          35
+        ],
+        "arista": 84,
+        "operaciones": [
+          "CajaA"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d17",
+            "rol": "Linear Dimension-2",
+            "expresion": "25 mm",
+            "valor": "25.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d18",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d19",
+            "rol": "Linear Dimension-4",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d20",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          8.0,
+          30.0,
+          -5.0
+        ],
+        "caras": [
+          37,
+          36
+        ],
+        "arista": 86,
+        "operaciones": [
+          "CajaA"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d17",
+            "rol": "Linear Dimension-2",
+            "expresion": "25 mm",
+            "valor": "25.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d18",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d19",
+            "rol": "Linear Dimension-4",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d20",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          }
+        ]
+      },
+      {
+        "regla": "relacion_agujero",
+        "detalle": "agujero D3.0 x 28.0 mm",
+        "medido": 9.33,
+        "umbral": 4.0,
+        "unidad": "prof/diam",
+        "ubicacion_mm": [
+          70.0,
+          28.5,
+          -14.0
+        ],
+        "caras": [
+          92
+        ],
+        "operaciones": [
+          "AgujeroProfundo"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d43",
+            "rol": "HoleDepth",
+            "expresion": "agujero_prof",
+            "valor": "28.00 mm",
+            "depende_de": [
+              "agujero_prof"
+            ],
+            "origen": "AgujeroProfundo"
+          },
+          {
+            "nombre": "d44",
+            "rol": "HoleDiameter",
+            "expresion": "agujero_diam",
+            "valor": "3.00 mm",
+            "depende_de": [
+              "agujero_diam"
+            ],
+            "origen": "AgujeroProfundo"
+          },
+          {
+            "nombre": "d45",
+            "rol": "TipAngle",
+            "expresion": "118.0 deg",
+            "valor": "118.0 deg",
+            "depende_de": [],
+            "origen": "AgujeroProfundo"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          8.293,
+          53.707,
+          -6.0
+        ],
+        "caras": [
+          21
+        ],
+        "operaciones": [
+          "RedondeoCajaB"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d35",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": [],
+            "origen": "RedondeoCajaB"
+          },
+          {
+            "nombre": "d36",
+            "rol": "Radius",
+            "expresion": "cajaB_radio",
+            "valor": "1.00 mm",
+            "depende_de": [
+              "cajaB_radio"
+            ],
+            "origen": "RedondeoCajaB"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          32.707,
+          53.707,
+          -6.0
+        ],
+        "caras": [
+          23
+        ],
+        "operaciones": [
+          "RedondeoCajaB"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d35",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": [],
+            "origen": "RedondeoCajaB"
+          },
+          {
+            "nombre": "d36",
+            "rol": "Radius",
+            "expresion": "cajaB_radio",
+            "valor": "1.00 mm",
+            "depende_de": [
+              "cajaB_radio"
+            ],
+            "origen": "RedondeoCajaB"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          8.293,
+          36.293,
+          -6.0
+        ],
+        "caras": [
+          25
+        ],
+        "operaciones": [
+          "RedondeoCajaB"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d35",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": [],
+            "origen": "RedondeoCajaB"
+          },
+          {
+            "nombre": "d36",
+            "rol": "Radius",
+            "expresion": "cajaB_radio",
+            "valor": "1.00 mm",
+            "depende_de": [
+              "cajaB_radio"
+            ],
+            "origen": "RedondeoCajaB"
+          }
+        ]
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "umbral": 3.0,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          32.707,
+          36.293,
+          -6.0
+        ],
+        "caras": [
+          28
+        ],
+        "operaciones": [
+          "RedondeoCajaB"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d35",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": [],
+            "origen": "RedondeoCajaB"
+          },
+          {
+            "nombre": "d36",
+            "rol": "Radius",
+            "expresion": "cajaB_radio",
+            "valor": "1.00 mm",
+            "depende_de": [
+              "cajaB_radio"
+            ],
+            "origen": "RedondeoCajaB"
+          }
+        ]
+      },
+      {
+        "regla": "relacion_aspecto_cavidad",
+        "detalle": "cavidad 26.0 x 4.0 mm (prof x ancho)",
+        "medido": 6.5,
+        "umbral": 4.0,
+        "unidad": "prof/ancho",
+        "ubicacion_mm": [
+          60.0,
+          8.0,
+          -13.0
+        ],
+        "caras": [
+          16,
+          18,
+          17,
+          19
+        ],
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "relacion_aspecto_cavidad",
+        "fuente": "cam",
+        "detalle": "cavidad reconocida 26.0 x 4.0 mm",
+        "medido": 6.5,
+        "umbral": 4.0,
+        "unidad": "prof/ancho",
+        "caras": [
+          19,
+          16,
+          17,
+          18,
+          20
+        ],
+        "ubicacion_mm": [
+          58.0,
+          31.0,
+          -13.0
+        ],
+        "operaciones": [
+          "RanuraC"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d41",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-26.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d42",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "RanuraC"
+          },
+          {
+            "nombre": "d37",
+            "rol": "Linear Dimension-2",
+            "expresion": "ranura_ancho",
+            "valor": "4.00 mm",
+            "depende_de": [
+              "ranura_ancho"
+            ],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d38",
+            "rol": "Linear Dimension-3",
+            "expresion": "46 mm",
+            "valor": "46.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d39",
+            "rol": "Linear Dimension-4",
+            "expresion": "58 mm",
+            "valor": "58.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          },
+          {
+            "nombre": "d40",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoRanuraC"
+          }
+        ]
+      },
+      {
+        "regla": "espesor_pared",
+        "detalle": "pared delgada entre dos caras planas",
+        "medido": 0.5,
+        "umbral": 0.8,
+        "unidad": "mm",
+        "ubicacion_mm": [
+          33.5,
+          19.0,
+          -5.0
+        ],
+        "caras": [
+          32,
+          35
+        ],
+        "operaciones": [
+          "CajaD",
+          "CajaA"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d27",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d28",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaD"
+          },
+          {
+            "nombre": "d23",
+            "rol": "Linear Dimension-2",
+            "expresion": "16.5 mm",
+            "valor": "16.50 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d24",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d25",
+            "rol": "Linear Dimension-4",
+            "expresion": "33 mm + pared_AD",
+            "valor": "33.50 mm",
+            "depende_de": [
+              "pared_AD"
+            ],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d26",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaD"
+          },
+          {
+            "nombre": "d21",
+            "rol": "AlongDistance",
+            "expresion": "-cajaA_prof",
+            "valor": "-10.00 mm",
+            "depende_de": [
+              "cajaA_prof"
+            ],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d22",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "CajaA"
+          },
+          {
+            "nombre": "d17",
+            "rol": "Linear Dimension-2",
+            "expresion": "25 mm",
+            "valor": "25.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d18",
+            "rol": "Linear Dimension-3",
+            "expresion": "22 mm",
+            "valor": "22.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d19",
+            "rol": "Linear Dimension-4",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          },
+          {
+            "nombre": "d20",
+            "rol": "Linear Dimension-5",
+            "expresion": "8 mm",
+            "valor": "8.00 mm",
+            "depende_de": [],
+            "origen": "BocetoCajaA"
+          }
+        ]
+      },
+      {
+        "regla": "accesibilidad",
+        "detalle": "cara tapada desde la herramienta",
+        "medido": 3.99,
+        "umbral": null,
+        "unidad": "mm hasta el obstáculo",
+        "ubicacion_mm": [
+          38.0,
+          5.0,
+          -18.0
+        ],
+        "caras": [
+          47
+        ],
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      },
+      {
+        "regla": "accesibilidad",
+        "detalle": "cara tapada desde la herramienta",
+        "medido": 7.98,
+        "umbral": null,
+        "unidad": "mm hasta el obstáculo",
+        "ubicacion_mm": [
+          44.0,
+          5.0,
+          -22.0
+        ],
+        "caras": [
+          89
+        ],
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      },
+      {
+        "regla": "accesibilidad",
+        "detalle": "cara tapada desde la herramienta",
+        "medido": 3.99,
+        "umbral": null,
+        "unidad": "mm hasta el obstáculo",
+        "ubicacion_mm": [
+          50.0,
+          5.0,
+          -18.0
+        ],
+        "caras": [
+          54
+        ],
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      },
+      {
+        "regla": "accesibilidad",
+        "detalle": "cara tapada desde la herramienta",
+        "medido": 3.99,
+        "umbral": null,
+        "unidad": "mm hasta el obstáculo",
+        "ubicacion_mm": [
+          44.0,
+          10.0,
+          -18.0
+        ],
+        "caras": [
+          48
+        ],
+        "operaciones": [
+          "SocavadoE"
+        ],
+        "parametros_candidatos": [
+          {
+            "nombre": "d46",
+            "rol": "AlongDistance",
+            "expresion": "socavado_prof",
+            "valor": "10.00 mm",
+            "depende_de": [
+              "socavado_prof"
+            ],
+            "origen": "SocavadoE"
+          },
+          {
+            "nombre": "d47",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": [],
+            "origen": "SocavadoE"
+          }
+        ]
+      }
+    ],
+    "datos": {
+      "aristas": {
+        "concavas": 41,
+        "paralelas": 14,
+        "perpendiculares": 22,
+        "otras": 5
+      },
+      "cilindros": {
+        "cilindros": 5,
+        "concavos_paralelos": 5,
+        "redondeos_internos": [
+          {
+            "radio_mm": 1.0,
+            "fraccion": 0.25
+          },
+          {
+            "radio_mm": 1.0,
+            "fraccion": 0.25
+          },
+          {
+            "radio_mm": 1.0,
+            "fraccion": 0.25
+          },
+          {
+            "radio_mm": 1.0,
+            "fraccion": 0.25
+          }
+        ],
+        "agujeros": [
+          {
+            "diametro_mm": 3.0,
+            "profundidad_mm": 28.0,
+            "relacion": 9.33
+          }
+        ]
+      },
+      "cavidades": [
+        {
+          "operacion": "CajaA",
+          "caras": [
+            37,
+            36,
+            34,
+            35
+          ],
+          "profundidad_mm": 10.0,
+          "ancho_mm": 22.0,
+          "relacion": 0.45
+        },
+        {
+          "operacion": "CajaD",
+          "caras": [
+            31,
+            30,
+            29,
+            32
+          ],
+          "profundidad_mm": 10.0,
+          "ancho_mm": 16.5,
+          "relacion": 0.61
+        },
+        {
+          "operacion": "CajaB",
+          "caras": [
+            27,
+            3,
+            22,
+            24
+          ],
+          "profundidad_mm": 12.0,
+          "ancho_mm": 18.0,
+          "relacion": 0.67
+        },
+        {
+          "operacion": "RanuraC",
+          "caras": [
+            16,
+            18,
+            17,
+            19
+          ],
+          "profundidad_mm": 26.0,
+          "ancho_mm": 4.0,
+          "relacion": 6.5
+        },
+        {
+          "operacion": "SocavadoE",
+          "caras": [
+            47,
+            89,
+            54,
+            90
+          ],
+          "nota": "corte lateral: no entra por el eje de herramienta",
+          "lateral": true
+        }
+      ],
+      "cam": {
+        "cavidades": [
+          {
+            "profundidad_mm": 26.0,
+            "ancho_mm": 4.0,
+            "relacion": 6.5,
+            "pasante": false,
+            "cerrada": true,
+            "fondo": 0,
+            "caras": 5
+          },
+          {
+            "profundidad_mm": 12.0,
+            "ancho_mm": 18.0,
+            "relacion": 0.67,
+            "pasante": false,
+            "cerrada": true,
+            "fondo": 0,
+            "caras": 9
+          },
+          {
+            "profundidad_mm": 10.0,
+            "ancho_mm": 16.5,
+            "relacion": 0.61,
+            "pasante": false,
+            "cerrada": true,
+            "fondo": 0,
+            "caras": 5
+          },
+          {
+            "profundidad_mm": 10.0,
+            "ancho_mm": 22.0,
+            "relacion": 0.45,
+            "pasante": false,
+            "cerrada": true,
+            "fondo": 0,
+            "caras": 5
+          }
+        ],
+        "agujeros_error": "3 : Requires the Manufacturing Extension to be active."
+      },
+      "espesor": {
+        "api_preliminar": {
+          "caras_planas": 31,
+          "con_resultado": 31,
+          "sin_resultado": 0,
+          "error": null,
+          "minimo_mm": 0.5,
+          "bajo_umbral": [
+            0.5
+          ]
+        },
+        "por_rayo": {
+          "pares_medidos": 26,
+          "minimo_mm": 0.5,
+          "pares_bajo_umbral": 1
+        }
+      },
+      "accesibilidad": {
+        "caras_que_miran_abajo": 2,
+        "caras_tapadas": 4
+      },
+      "analisis_nativo": {
+        "radio_optimo_mm": 0.0001,
+        "nota": "un solo número para todo el cuerpo; la API no dice en qué caras"
+      },
+      "validez": {
+        "es_solido": true,
+        "bultos": 1,
+        "cascaras": 1,
+        "cascaras_abiertas": 0,
+        "vacios_internos": 0,
+        "volumen_mm3": 123536.257,
+        "caras": 37,
+        "aristas": 87,
+        "aristas_degeneradas": 1,
+        "aristas_tolerantes": 0,
+        "aristas_menores_0.01mm": 1,
+        "caras_menores_0.01mm2": 0
+      }
+    },
+    "tiempos_ms": {
+      "esquinas_vivas": 17.492,
+      "cilindros": 4.542,
+      "cavidades_por_operacion": 8.014,
+      "cam_cavidades": 55.656,
+      "cam_agujeros": 2.191,
+      "espesor_api_preliminar": 3.701,
+      "espesor_por_rayo": 3.578,
+      "accesibilidad_por_rayo": 4.461,
+      "analisis_radio_minimo_nativo": 11.373,
+      "validez_basica": 3.116,
+      "trazado": 10.017
+    }
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 157.331
+}

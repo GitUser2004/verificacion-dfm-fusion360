@@ -1,0 +1,74 @@
+{
+  "clave": "11_pared_desaparece/eje",
+  "titulo": "Eje: el agujero axial se come el extremo",
+  "explicacion": "Con el agujero del mismo diámetro que el extremo, los últimos 30 mm del eje desaparecen.",
+  "parametro": "d_agujero",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "eje_antes.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "eje_despues.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "20 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        15,
+        76124.83,
+        12087.489
+      ]
+    }
+  ],
+  "error_carpeta": "11_pared_desaparece",
+  "pieza": "eje"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "20261206_193329_cd350d",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== 14_boceto_espejo/soporte  Soporte: el parámetro vuelve a su valor y la pieza no",
+      "   antes    Fusion: sano | rojo: - | alertas: - | huella [1, 19, 102875.398, 21213.097]",
+      "   despues  Fusion: RedondeoCaja Warning: Edge 1 missingEdge 2 missing 2 Reference Failures The edge reference is lost and this feature is using cached geometry | rojo: - | alertas: - | huella [1, 16, 110306.726, 19947.434]"
+    ],
+    "casos": [
+      {
+        "clave": "14_boceto_espejo/soporte",
+        "titulo": "Soporte: el parámetro vuelve a su valor y la pieza no",
+        "explicacion": "La caja pasa por 60 mm (su cota de posición vale 0) y al volver a 30 mm el boceto resuelve la solución espejo: la caja queda en el borde de la placa, medio fuera. Fusion avisa solo de dos aristas perdidas en el redondeo, no de que la caja cambió de sitio.",
+        "parametro": "caja_y",
+        "imagenes": [
+          {
+            "etiqueta": "antes",
+            "archivo": "soporte_antes.png",
+            "guardada": true,
+            "parametros": {
+              "caja_x": "50 mm",
+              "caja_y": "30 mm",
+              "caja_prof": "10 mm",
+              "r_caja": "4 mm",
+              "d_agujero": "6 mm",
+              "margen_agujero": "10 mm",
+              "paso_x": "80 mm",
+              "paso_y": "40 mm"
+            },
+            "operaciones": 8,
+            "fusion": [],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              19,
+              102875.398,
+              21213.097
+            ]
+          },
+          {
+            "etiqueta": "despues",
+            "archivo": "soporte_despues.png",
+            "guardada": true,
+            "parametros": {
+              "caja_x": "50 mm",
+              "caja_y": "30 mm",
+              "caja_prof": "10 mm",
+              "r_caja": "4 mm",
+              "d_agujero": "6 mm",
+              "margen_agujero": "10 mm",
+              "paso_x": "80 mm",
+              "paso_y": "40 mm"
+            },
+            "operaciones": 8,
+            "fusion": [
+              "RedondeoCaja Warning: Edge 1 missingEdge 2 missing 2 Reference Failures The edge reference is lost and this feature is using cached geometry"
+            ],
+            "resaltado": null,
+            "caras_rojas": 0,
+            "aristas_rojas": 0,
+            "alertas": [],
+            "huella": [
+              1,
+              16,
+              110306.726,
+              19947.434
+            ]
+          }
+        ],
+        "error_carpeta": "14_boceto_espejo",
+        "pieza": "soporte"
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 1837.233
+}

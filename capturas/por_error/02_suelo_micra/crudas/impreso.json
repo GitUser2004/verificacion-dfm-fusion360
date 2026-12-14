@@ -1,0 +1,69 @@
+{
+  "clave": "02_suelo_micra/impreso",
+  "titulo": "Impreso: base de 0.001 mm",
+  "explicacion": "La base que apoya en la cama queda de una micra de espesor.",
+  "parametro": "base_esp",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "0.001 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": "pared de 0.001 mm",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "pared de 0.001 mm",
+        "arista de 0.001 mm"
+      ],
+      "huella": [
+        1,
+        23,
+        16661.47,
+        12903.026
+      ]
+    }
+  ],
+  "error_carpeta": "02_suelo_micra",
+  "pieza": "impreso"
+}

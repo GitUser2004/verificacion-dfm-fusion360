@@ -1,0 +1,25 @@
+// Configuración del analizador de Python que usa Zed (basedpyright).
+// Solo afecta al editor; no cambia cómo se ejecutan las demos en Fusion.
+{
+  // basedpyright trae por defecto el modo "recommended", que marca miles de
+  // avisos "Unknown" con una API dinámica como la de Fusion. "standard" deja
+  // los errores reales.
+  "typeCheckingMode": "standard",
+
+  // demos/entorno_fusion.pyi es un stub sin .py a propósito (solo describe lo
+  // que puente.py inyecta), así que no tiene sentido avisar de eso.
+  "reportMissingModuleSource": "none",
+
+  // Python embebido de Fusion 360 (webdeploy\production\...\Python).
+  "pythonVersion": "3.14",
+
+  "extraPaths": [
+    // Definiciones de la API (adsk.core, adsk.fusion, adsk.cam...) que instala
+    // Fusion. El módulo adsk no existe en pip: solo vive dentro de Fusion.
+    "C:/Users/dylan/AppData/Roaming/Autodesk/Autodesk Fusion 360/API/Python/defs",
+    // Para que __builtins__.pyi pueda importar comun, procesos y piezas.
+    "demos"
+  ],
+
+  "exclude": ["demos/referencias", "salidas", "**/__pycache__", "**/.*"]
+}

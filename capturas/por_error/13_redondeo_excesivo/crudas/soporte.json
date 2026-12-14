@@ -1,0 +1,64 @@
+{
+  "clave": "13_redondeo_excesivo/soporte",
+  "titulo": "Soporte: redondeo de 15 mm en una caja de 30 mm",
+  "explicacion": "Un radio igual a media caja convierte sus extremos en semicírculos y borra caras.",
+  "parametro": "r_caja",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "15 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        15,
+        104669.47,
+        21024.248
+      ]
+    }
+  ],
+  "error_carpeta": "13_redondeo_excesivo",
+  "pieza": "soporte"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "20261203_212448_b203cb",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Documento nuevo: Untitled",
+      "Fallos al construir: ninguno",
+      "- pieza sana: {'Healthy': 8}",
+      "- r_esquina = 30 mm (redondeo mayor que media pieza): {'Healthy': 8}",
+      "- r_esquina restaurado a 3 mm: {'Healthy': 8}",
+      "- r_ranura = 6 mm (radio mayor que media ranura): {'Healthy': 7, 'Error': 1}",
+      "    #5 RedondeoRanura (FilletFeature) Error:   The fillet/chamfer could not be created at the requested size.\n    Try adjusting the size, deselecting some of the edges (try disabling Tangent Chain), or using multiple separate operations.Compute FailedRedondeoRanura",
+      "- r_ranura restaurado a 2 mm: {'Healthy': 8}",
+      "- operación Ranura suprimida: {'Healthy': 6, 'Suppressed': 2}",
+      "    #4 Ranura (ExtrudeFeature) Suppressed: None",
+      "    #5 RedondeoRanura (FilletFeature) Suppressed: None",
+      "- operación Ranura reactivada: {'Healthy': 8}",
+      "- ranura_x = 100 mm (la ranura sale de la pieza): {'Healthy': 6, 'Warning': 1, 'Error': 1}",
+      "    #4 Ranura (ExtrudeFeature) Warning: No target body!Compute FailedRanura",
+      "    #5 RedondeoRanura (FilletFeature) Error: Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing<b>4 Reference Failures</b><br/>The edge reference is lost and this feature is using cached geometry.<br/>Edit this feature and select new edge references.No fillet edge found.Compute FailedRedondeoRanura"
+    ],
+    "documento": "Untitled",
+    "fallos": [],
+    "fotos": [
+      {
+        "etiqueta": "pieza sana",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 8
+        },
+        "no_sanos": []
+      },
+      {
+        "etiqueta": "r_esquina = 30 mm (redondeo mayor que media pieza)",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 8
+        },
+        "no_sanos": []
+      },
+      {
+        "etiqueta": "r_esquina restaurado a 3 mm",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 8
+        },
+        "no_sanos": []
+      },
+      {
+        "etiqueta": "r_ranura = 6 mm (radio mayor que media ranura)",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 7,
+          "Error": 1
+        },
+        "no_sanos": [
+          {
+            "indice": 5,
+            "nombre": "RedondeoRanura",
+            "tipo": "FilletFeature",
+            "salud": "Error",
+            "mensaje": "  The fillet/chamfer could not be created at the requested size.\n    Try adjusting the size, deselecting some of the edges (try disabling Tangent Chain), or using multiple separate operations.Compute FailedRedondeoRanura"
+          }
+        ]
+      },
+      {
+        "etiqueta": "r_ranura restaurado a 2 mm",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 8
+        },
+        "no_sanos": []
+      },
+      {
+        "etiqueta": "operación Ranura suprimida",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 6,
+          "Suppressed": 2
+        },
+        "no_sanos": [
+          {
+            "indice": 4,
+            "nombre": "Ranura",
+            "tipo": "ExtrudeFeature",
+            "salud": "Suppressed",
+            "mensaje": null
+          },
+          {
+            "indice": 5,
+            "nombre": "RedondeoRanura",
+            "tipo": "FilletFeature",
+            "salud": "Suppressed",
+            "mensaje": null
+          }
+        ]
+      },
+      {
+        "etiqueta": "operación Ranura reactivada",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 8
+        },
+        "no_sanos": []
+      },
+      {
+        "etiqueta": "ranura_x = 100 mm (la ranura sale de la pieza)",
+        "excepcion_al_cambiar": null,
+        "salud": {
+          "Healthy": 6,
+          "Warning": 1,
+          "Error": 1
+        },
+        "no_sanos": [
+          {
+            "indice": 4,
+            "nombre": "Ranura",
+            "tipo": "ExtrudeFeature",
+            "salud": "Warning",
+            "mensaje": "No target body!Compute FailedRanura"
+          },
+          {
+            "indice": 5,
+            "nombre": "RedondeoRanura",
+            "tipo": "FilletFeature",
+            "salud": "Error",
+            "mensaje": "Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing<b>4 Reference Failures</b><br/>The edge reference is lost and this feature is using cached geometry.<br/>Edit this feature and select new edge references.No fillet edge found.Compute FailedRedondeoRanura"
+          }
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 981.504
+}

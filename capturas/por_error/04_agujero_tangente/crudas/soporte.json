@@ -1,0 +1,66 @@
+{
+  "clave": "04_agujero_tangente/soporte",
+  "titulo": "Soporte: agujeros tangentes al borde",
+  "explicacion": "Con margen igual al radio, cada agujero toca las caras exteriores en una línea (tubos rojos).",
+  "parametro": "margen_agujero",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "3 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": "4 aristas no variedad",
+      "caras_rojas": 0,
+      "aristas_rojas": 4,
+      "alertas": [
+        "4 aristas no variedad"
+      ],
+      "huella": [
+        1,
+        26,
+        102875.398,
+        21213.097
+      ]
+    }
+  ],
+  "error_carpeta": "04_agujero_tangente",
+  "pieza": "soporte"
+}

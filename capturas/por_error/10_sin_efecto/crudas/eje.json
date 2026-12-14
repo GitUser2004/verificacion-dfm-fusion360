@@ -1,0 +1,76 @@
+{
+  "clave": "10_sin_efecto/eje",
+  "titulo": "Eje: chavetero que no corta nada",
+  "explicacion": "Con profundidad negativa el plano del chavetero queda fuera del eje y la operación no corta nada. En esta pieza Fusion sí avisa (\"No target body\"): no es silencioso.",
+  "parametro": "chavetero_prof",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "eje_antes.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "eje_despues.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "-2 mm"
+      },
+      "operaciones": 9,
+      "fusion": [
+        "Chavetero Warning: No target body!Compute FailedChavetero"
+      ],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        12,
+        84355.225,
+        14678.223
+      ]
+    }
+  ],
+  "error_carpeta": "10_sin_efecto",
+  "pieza": "eje"
+}

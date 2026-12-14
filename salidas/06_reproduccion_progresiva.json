@@ -1,0 +1,532 @@
+{
+  "id": "20261203_212447_41b68e",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Diseño: Untitled   pasos: 14",
+      "  paso  1 BocetoBloque       todavía no hay cuerpo",
+      "  paso  2 Bloque             caras   6  violaciones  0 (+0 -0)  mover 49.07 ms  revisar 0.6 ms  trazar 0.49 ms",
+      "  paso  3 BocetoCajaA        caras   6  violaciones  0 (+0 -0)  mover 3.59 ms  revisar 0.5 ms  trazar 0.49 ms",
+      "  paso  4 CajaA              caras  11  violaciones  4 (+4 -0)  mover 3.52 ms  revisar 3.76 ms  trazar 0.69 ms",
+      "  paso  5 BocetoCajaD        caras  11  violaciones  4 (+0 -0)  mover 4.18 ms  revisar 4.01 ms  trazar 0.81 ms",
+      "  paso  6 CajaD              caras  16  violaciones  8 (+4 -0)  mover 5.38 ms  revisar 8.1 ms  trazar 0.86 ms",
+      "  paso  7 BocetoCajaB        caras  16  violaciones  8 (+0 -0)  mover 5.22 ms  revisar 8.27 ms  trazar 0.91 ms",
+      "  paso  8 CajaB              caras  21  violaciones 12 (+4 -0)  mover 3.78 ms  revisar 13.45 ms  trazar 1.09 ms",
+      "  paso  9 RedondeoCajaB      caras  25  violaciones 12 (+4 -4)  mover 5.53 ms  revisar 19.02 ms  trazar 1.22 ms",
+      "  paso 10 BocetoRanuraC      caras  25  violaciones 12 (+0 -0)  mover 3.6 ms  revisar 18.13 ms  trazar 1.3 ms",
+      "  paso 11 RanuraC            caras  30  violaciones 17 (+5 -0)  mover 3.8 ms  revisar 26.05 ms  trazar 1.48 ms",
+      "  paso 12 AgujeroProfundo    caras  32  violaciones 18 (+1 -0)  mover 3.9 ms  revisar 32.77 ms  trazar 1.7 ms",
+      "  paso 13 BocetoSocavadoE    caras  32  violaciones 18 (+0 -0)  mover 5.6 ms  revisar 29.98 ms  trazar 1.66 ms",
+      "  paso 14 SocavadoE          caras  37  violaciones 20 (+2 -0)  mover 69.21 ms  revisar 40.11 ms  trazar 2.4 ms",
+      "Costo por paso: revisar máx 40.11 ms, trazar máx 2.4 ms",
+      "Violaciones distintas: 24.  El paso en que aparecen coincide con el origen por caras en 24 de 24.",
+      "  aparece con CajaA: 4 x radio_interno_minimo   (origen por caras: CajaA)",
+      "  aparece con CajaD: 4 x radio_interno_minimo   (origen por caras: CajaD)",
+      "  aparece con CajaB: 4 x radio_interno_minimo   (origen por caras: CajaB)",
+      "  aparece con RedondeoCajaB: 4 x radio_interno_minimo   (origen por caras: RedondeoCajaB)",
+      "  aparece con RanuraC: 4 x radio_interno_minimo   (origen por caras: RanuraC)",
+      "  aparece con RanuraC: 1 x relacion_aspecto_cavidad   (origen por caras: RanuraC)",
+      "  aparece con AgujeroProfundo: 1 x relacion_agujero   (origen por caras: AgujeroProfundo)",
+      "  aparece con SocavadoE: 2 x radio_interno_minimo   (origen por caras: SocavadoE)"
+    ],
+    "pasos": [
+      {
+        "paso": 1,
+        "operacion": "BocetoBloque",
+        "salud": "Healthy",
+        "ms_mover_marcador": 14.46,
+        "nota": "todavía no hay cuerpo"
+      },
+      {
+        "paso": 2,
+        "operacion": "Bloque",
+        "salud": "Healthy",
+        "ms_mover_marcador": 49.07,
+        "caras": 6,
+        "violaciones": 0,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 0.6,
+        "ms_trazar": 0.49,
+        "detalle_ms": {
+          "esquinas_vivas": 0.097,
+          "cilindros": 0.079,
+          "cavidades_por_operacion": 0.339
+        }
+      },
+      {
+        "paso": 3,
+        "operacion": "BocetoCajaA",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.59,
+        "caras": 6,
+        "violaciones": 0,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 0.5,
+        "ms_trazar": 0.49,
+        "detalle_ms": {
+          "esquinas_vivas": 0.084,
+          "cilindros": 0.065,
+          "cavidades_por_operacion": 0.314
+        }
+      },
+      {
+        "paso": 4,
+        "operacion": "CajaA",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.52,
+        "caras": 11,
+        "violaciones": 4,
+        "nuevas": 4,
+        "resueltas": 0,
+        "ms_revisar": 3.76,
+        "ms_trazar": 0.69,
+        "detalle_ms": {
+          "esquinas_vivas": 1.267,
+          "cilindros": 0.074,
+          "cavidades_por_operacion": 2.379
+        }
+      },
+      {
+        "paso": 5,
+        "operacion": "BocetoCajaD",
+        "salud": "Healthy",
+        "ms_mover_marcador": 4.18,
+        "caras": 11,
+        "violaciones": 4,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 4.01,
+        "ms_trazar": 0.81,
+        "detalle_ms": {
+          "esquinas_vivas": 1.293,
+          "cilindros": 0.074,
+          "cavidades_por_operacion": 2.593
+        }
+      },
+      {
+        "paso": 6,
+        "operacion": "CajaD",
+        "salud": "Healthy",
+        "ms_mover_marcador": 5.38,
+        "caras": 16,
+        "violaciones": 8,
+        "nuevas": 4,
+        "resueltas": 0,
+        "ms_revisar": 8.1,
+        "ms_trazar": 0.86,
+        "detalle_ms": {
+          "esquinas_vivas": 3.586,
+          "cilindros": 0.113,
+          "cavidades_por_operacion": 4.346
+        }
+      },
+      {
+        "paso": 7,
+        "operacion": "BocetoCajaB",
+        "salud": "Healthy",
+        "ms_mover_marcador": 5.22,
+        "caras": 16,
+        "violaciones": 8,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 8.27,
+        "ms_trazar": 0.91,
+        "detalle_ms": {
+          "esquinas_vivas": 3.684,
+          "cilindros": 0.114,
+          "cavidades_por_operacion": 4.423
+        }
+      },
+      {
+        "paso": 8,
+        "operacion": "CajaB",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.78,
+        "caras": 21,
+        "violaciones": 12,
+        "nuevas": 4,
+        "resueltas": 0,
+        "ms_revisar": 13.45,
+        "ms_trazar": 1.09,
+        "detalle_ms": {
+          "esquinas_vivas": 7.037,
+          "cilindros": 0.146,
+          "cavidades_por_operacion": 6.215
+        }
+      },
+      {
+        "paso": 9,
+        "operacion": "RedondeoCajaB",
+        "salud": "Healthy",
+        "ms_mover_marcador": 5.53,
+        "caras": 25,
+        "violaciones": 12,
+        "nuevas": 4,
+        "resueltas": 4,
+        "ms_revisar": 19.02,
+        "ms_trazar": 1.22,
+        "detalle_ms": {
+          "esquinas_vivas": 7.705,
+          "cilindros": 4.374,
+          "cavidades_por_operacion": 6.89
+        }
+      },
+      {
+        "paso": 10,
+        "operacion": "BocetoRanuraC",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.6,
+        "caras": 25,
+        "violaciones": 12,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 18.13,
+        "ms_trazar": 1.3,
+        "detalle_ms": {
+          "esquinas_vivas": 7.877,
+          "cilindros": 3.928,
+          "cavidades_por_operacion": 6.266
+        }
+      },
+      {
+        "paso": 11,
+        "operacion": "RanuraC",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.8,
+        "caras": 30,
+        "violaciones": 17,
+        "nuevas": 5,
+        "resueltas": 0,
+        "ms_revisar": 26.05,
+        "ms_trazar": 1.48,
+        "detalle_ms": {
+          "esquinas_vivas": 13.117,
+          "cilindros": 4.298,
+          "cavidades_por_operacion": 8.579
+        }
+      },
+      {
+        "paso": 12,
+        "operacion": "AgujeroProfundo",
+        "salud": "Healthy",
+        "ms_mover_marcador": 3.9,
+        "caras": 32,
+        "violaciones": 18,
+        "nuevas": 1,
+        "resueltas": 0,
+        "ms_revisar": 32.77,
+        "ms_trazar": 1.7,
+        "detalle_ms": {
+          "esquinas_vivas": 14.278,
+          "cilindros": 6.915,
+          "cavidades_por_operacion": 11.509
+        }
+      },
+      {
+        "paso": 13,
+        "operacion": "BocetoSocavadoE",
+        "salud": "Healthy",
+        "ms_mover_marcador": 5.6,
+        "caras": 32,
+        "violaciones": 18,
+        "nuevas": 0,
+        "resueltas": 0,
+        "ms_revisar": 29.98,
+        "ms_trazar": 1.66,
+        "detalle_ms": {
+          "esquinas_vivas": 14.929,
+          "cilindros": 5.741,
+          "cavidades_por_operacion": 9.245
+        }
+      },
+      {
+        "paso": 14,
+        "operacion": "SocavadoE",
+        "salud": "Healthy",
+        "ms_mover_marcador": 69.21,
+        "caras": 37,
+        "violaciones": 20,
+        "nuevas": 2,
+        "resueltas": 0,
+        "ms_revisar": 40.11,
+        "ms_trazar": 2.4,
+        "detalle_ms": {
+          "esquinas_vivas": 22.424,
+          "cilindros": 5.876,
+          "cavidades_por_operacion": 11.729
+        }
+      }
+    ],
+    "apariciones": [
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 4,
+        "operacion_del_paso": "CajaA",
+        "origen_por_caras": [
+          "CajaA"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 4,
+        "operacion_del_paso": "CajaA",
+        "origen_por_caras": [
+          "CajaA"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 4,
+        "operacion_del_paso": "CajaA",
+        "origen_por_caras": [
+          "CajaA"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 4,
+        "operacion_del_paso": "CajaA",
+        "origen_por_caras": [
+          "CajaA"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 6,
+        "operacion_del_paso": "CajaD",
+        "origen_por_caras": [
+          "CajaD"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 6,
+        "operacion_del_paso": "CajaD",
+        "origen_por_caras": [
+          "CajaD"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 6,
+        "operacion_del_paso": "CajaD",
+        "origen_por_caras": [
+          "CajaD"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 6,
+        "operacion_del_paso": "CajaD",
+        "origen_por_caras": [
+          "CajaD"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 8,
+        "operacion_del_paso": "CajaB",
+        "origen_por_caras": [
+          "CajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 8,
+        "operacion_del_paso": "CajaB",
+        "origen_por_caras": [
+          "CajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 8,
+        "operacion_del_paso": "CajaB",
+        "origen_por_caras": [
+          "CajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 8,
+        "operacion_del_paso": "CajaB",
+        "origen_por_caras": [
+          "CajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "aparece_en_paso": 9,
+        "operacion_del_paso": "RedondeoCajaB",
+        "origen_por_caras": [
+          "RedondeoCajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "aparece_en_paso": 9,
+        "operacion_del_paso": "RedondeoCajaB",
+        "origen_por_caras": [
+          "RedondeoCajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "aparece_en_paso": 9,
+        "operacion_del_paso": "RedondeoCajaB",
+        "origen_por_caras": [
+          "RedondeoCajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "redondeo interno menor que el mínimo",
+        "medido": 1.0,
+        "aparece_en_paso": 9,
+        "operacion_del_paso": "RedondeoCajaB",
+        "origen_por_caras": [
+          "RedondeoCajaB"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 11,
+        "operacion_del_paso": "RanuraC",
+        "origen_por_caras": [
+          "RanuraC"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 11,
+        "operacion_del_paso": "RanuraC",
+        "origen_por_caras": [
+          "RanuraC"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 11,
+        "operacion_del_paso": "RanuraC",
+        "origen_por_caras": [
+          "RanuraC"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 11,
+        "operacion_del_paso": "RanuraC",
+        "origen_por_caras": [
+          "RanuraC"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "relacion_aspecto_cavidad",
+        "detalle": "cavidad 26.0 x 4.0 mm (prof x ancho)",
+        "medido": 6.5,
+        "aparece_en_paso": 11,
+        "operacion_del_paso": "RanuraC",
+        "origen_por_caras": [
+          "RanuraC"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "relacion_agujero",
+        "detalle": "agujero D3.0 x 28.0 mm",
+        "medido": 9.33,
+        "aparece_en_paso": 12,
+        "operacion_del_paso": "AgujeroProfundo",
+        "origen_por_caras": [
+          "AgujeroProfundo"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 14,
+        "operacion_del_paso": "SocavadoE",
+        "origen_por_caras": [
+          "SocavadoE"
+        ],
+        "coinciden": true
+      },
+      {
+        "regla": "radio_interno_minimo",
+        "detalle": "esquina interna viva (sin radio)",
+        "medido": 0.0,
+        "aparece_en_paso": 14,
+        "operacion_del_paso": "SocavadoE",
+        "origen_por_caras": [
+          "SocavadoE"
+        ],
+        "coinciden": true
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 428.487
+}

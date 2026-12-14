@@ -1,0 +1,67 @@
+{
+  "clave": "10_sin_efecto/soporte",
+  "titulo": "Soporte: caja que no corta nada",
+  "explicacion": "Con profundidad negativa la caja se extruye hacia arriba, fuera de la placa. Fusion sí avisa: \"No target body\" en la caja y aristas perdidas en su redondeo.",
+  "parametro": "caja_prof",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "-5 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [
+        "Caja Warning: No target body!Compute FailedCaja",
+        "RedondeoCaja Error: Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing 4 Reference Failures The edge reference is lost and this featur"
+      ],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        10,
+        117738.053,
+        19681.77
+      ]
+    }
+  ],
+  "error_carpeta": "10_sin_efecto",
+  "pieza": "soporte"
+}

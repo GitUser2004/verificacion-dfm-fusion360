@@ -1,0 +1,256 @@
+{
+  "id": "20261203_212450_f7b3fc",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "Diseño: Untitled",
+      "Elementos del historial: 8  salud: {'Healthy': 6, 'Warning': 1, 'Error': 1}",
+      "Primer elemento con problema: #4",
+      "  #4 Ranura (ExtrudeFeature) Warning: No target body!Compute FailedRanura",
+      "      bocetos de origen: ['BocetoRanura']   parámetros propios: d19=-ranura_prof, d20=0.0 deg",
+      "  #5 RedondeoRanura (FilletFeature) Error: Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing<b>4 Reference Failures</b><br/>The edge reference is lost and this feature is using cached geometry.<br/>Edit this feature and select new edge references.No fillet edge found.Compute FailedRedondeoRanura",
+      "      bocetos de origen: -   parámetros propios: d21=1, d22=r_ranura",
+      "Bocetos sin restringir del todo: BocetoSuelto (1 de 1 curvas)",
+      "Elementos sin entidad en la API: ninguno",
+      "Validez básica del cuerpo: {'es_solido': True, 'bultos': 1, 'cascaras': 1, 'cascaras_abiertas': 0, 'vacios_internos': 0, 'volumen_mm3': 47807.788, 'caras': 12, 'aristas': 26, 'aristas_degeneradas': 0, 'aristas_tolerantes': 0, 'aristas_menores_0.01mm': 0, 'caras_menores_0.01mm2': 0}",
+      "Tiempos (ms): {'recorrer_historial': 0.545, 'parametros': 0.563, 'contexto_de_errores': 2.288, 'bocetos': 7.546, 'validez_basica': 1.071}"
+    ],
+    "historial": [
+      {
+        "indice": 0,
+        "nombre": "BocetoBase",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 1,
+        "nombre": "Base",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 2,
+        "nombre": "RedondeoExterior",
+        "tipo": "FilletFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 3,
+        "nombre": "BocetoRanura",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 4,
+        "nombre": "Ranura",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Warning",
+        "mensaje": "No target body!Compute FailedRanura",
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 5,
+        "nombre": "RedondeoRanura",
+        "tipo": "FilletFeature",
+        "tiene_entidad_api": true,
+        "salud": "Error",
+        "mensaje": "Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing<b>4 Reference Failures</b><br/>The edge reference is lost and this feature is using cached geometry.<br/>Edit this feature and select new edge references.No fillet edge found.Compute FailedRedondeoRanura",
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 6,
+        "nombre": "BocetoSuelto",
+        "tipo": "Sketch",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      },
+      {
+        "indice": 7,
+        "nombre": "AgujeroSuelto",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Healthy",
+        "mensaje": null,
+        "suprimido": false,
+        "revertido": false
+      }
+    ],
+    "no_sanos": [
+      {
+        "indice": 4,
+        "nombre": "Ranura",
+        "tipo": "ExtrudeFeature",
+        "tiene_entidad_api": true,
+        "salud": "Warning",
+        "mensaje": "No target body!Compute FailedRanura",
+        "suprimido": false,
+        "revertido": false,
+        "bocetos_de_origen": [
+          "BocetoRanura"
+        ],
+        "parametros_propios": [
+          {
+            "nombre": "d19",
+            "rol": "AlongDistance",
+            "expresion": "-ranura_prof",
+            "valor": "-8.00 mm",
+            "depende_de": [
+              "ranura_prof"
+            ]
+          },
+          {
+            "nombre": "d20",
+            "rol": "TaperAngle",
+            "expresion": "0.0 deg",
+            "valor": "0.0 deg",
+            "depende_de": []
+          }
+        ],
+        "parametros_de_bocetos": {
+          "BocetoRanura": [
+            {
+              "nombre": "d15",
+              "rol": "Linear Dimension-2",
+              "expresion": "ranura_ancho",
+              "valor": "8.00 mm",
+              "depende_de": [
+                "ranura_ancho"
+              ]
+            },
+            {
+              "nombre": "d16",
+              "rol": "Linear Dimension-3",
+              "expresion": "20 mm",
+              "valor": "20.00 mm",
+              "depende_de": []
+            },
+            {
+              "nombre": "d17",
+              "rol": "Linear Dimension-4",
+              "expresion": "ranura_x",
+              "valor": "100.00 mm",
+              "depende_de": [
+                "ranura_x"
+              ]
+            },
+            {
+              "nombre": "d18",
+              "rol": "Linear Dimension-5",
+              "expresion": "10 mm",
+              "valor": "10.00 mm",
+              "depende_de": []
+            }
+          ]
+        }
+      },
+      {
+        "indice": 5,
+        "nombre": "RedondeoRanura",
+        "tipo": "FilletFeature",
+        "tiene_entidad_api": true,
+        "salud": "Error",
+        "mensaje": "Edge 1 missingEdge 2 missingEdge 3 missingEdge 4 missing<b>4 Reference Failures</b><br/>The edge reference is lost and this feature is using cached geometry.<br/>Edit this feature and select new edge references.No fillet edge found.Compute FailedRedondeoRanura",
+        "suprimido": false,
+        "revertido": false,
+        "bocetos_de_origen": [],
+        "parametros_propios": [
+          {
+            "nombre": "d21",
+            "rol": "TangencyWeight",
+            "expresion": "1",
+            "valor": "1",
+            "depende_de": []
+          },
+          {
+            "nombre": "d22",
+            "rol": "Radius",
+            "expresion": "r_ranura",
+            "valor": "2.00 mm",
+            "depende_de": [
+              "r_ranura"
+            ]
+          }
+        ],
+        "parametros_de_bocetos": {}
+      }
+    ],
+    "bocetos": [
+      {
+        "nombre": "BocetoBase",
+        "totalmente_restringido": true,
+        "curvas": 4,
+        "curvas_sin_restringir": 0,
+        "cotas": 2,
+        "perfiles": 1,
+        "salud": "Healthy",
+        "mensaje": null
+      },
+      {
+        "nombre": "BocetoRanura",
+        "totalmente_restringido": true,
+        "curvas": 4,
+        "curvas_sin_restringir": 0,
+        "cotas": 4,
+        "perfiles": 1,
+        "salud": "Healthy",
+        "mensaje": null
+      },
+      {
+        "nombre": "BocetoSuelto",
+        "totalmente_restringido": false,
+        "curvas": 1,
+        "curvas_sin_restringir": 1,
+        "cotas": 0,
+        "perfiles": 1,
+        "salud": "Healthy",
+        "mensaje": null
+      }
+    ],
+    "validez": {
+      "es_solido": true,
+      "bultos": 1,
+      "cascaras": 1,
+      "cascaras_abiertas": 0,
+      "vacios_internos": 0,
+      "volumen_mm3": 47807.788,
+      "caras": 12,
+      "aristas": 26,
+      "aristas_degeneradas": 0,
+      "aristas_tolerantes": 0,
+      "aristas_menores_0.01mm": 0,
+      "caras_menores_0.01mm2": 0
+    },
+    "tiempos_ms": {
+      "recorrer_historial": 0.545,
+      "parametros": 0.563,
+      "contexto_de_errores": 2.288,
+      "bocetos": 7.546,
+      "validez_basica": 1.071
+    }
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 40.936
+}

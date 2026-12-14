@@ -1,0 +1,50 @@
+{"evento": "sonda_iniciada", "salida": "C:\\taller\\secondv\\salidas\\eventos.jsonl", "t": "21:41:23.367"}
+{"evento": "commandStarting", "comando": "FusionFilletEdgesCommand", "t": "21:41:33.773"}
+{"evento": "commandCreated", "comando": "FusionFilletEdgesCommand", "t": "21:41:33.797"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "PreEmpted", "ms_foto": 0.56, "cambios": [], "historial": 8, "marcador": 8, "salud": {"Healthy": 8}, "editando": "Component", "t": "21:41:33.799"}
+{"evento": "commandStarting", "comando": "CommitCommand", "t": "21:41:40.726"}
+{"evento": "commandCreated", "comando": "CommitCommand", "t": "21:41:40.727"}
+{"evento": "commandTerminated", "comando": "FusionFilletEdgesCommand", "razon": "Completed", "ms_foto": 0.55, "cambios": ["historial", "marcador", "salud", "parametros", "cuerpos (modificado)"], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:40.753"}
+{"evento": "commandTerminated", "comando": "CommitCommand", "razon": "Completed", "ms_foto": 0.47, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:40.780"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:41:40.781"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:41:40.788"}
+{"evento": "commandStarting", "comando": "CommitCommand", "t": "21:41:40.789"}
+{"evento": "commandCreated", "comando": "CommitCommand", "t": "21:41:40.790"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "Completed", "ms_foto": 0.56, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:40.791"}
+{"evento": "commandTerminated", "comando": "CommitCommand", "razon": "Completed", "ms_foto": 0.33, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:40.792"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:41:40.793"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:41:40.798"}
+{"evento": "commandStarting", "comando": "UndoCommand", "t": "21:41:42.807"}
+{"evento": "commandCreated", "comando": "UndoCommand", "t": "21:41:42.818"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "PreEmpted", "ms_foto": 0.51, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:42.820"}
+{"evento": "commandStarting", "comando": "ActivateEnvironmentCommand", "t": "21:41:42.828"}
+{"evento": "commandCreated", "comando": "ActivateEnvironmentCommand", "t": "21:41:42.829"}
+{"evento": "commandTerminated", "comando": "ActivateEnvironmentCommand", "razon": "Completed", "ms_foto": 0.4, "cambios": ["historial", "marcador", "salud", "parametros", "cuerpos (modificado)"], "historial": 8, "marcador": 8, "salud": {"Healthy": 8}, "editando": "Component", "t": "21:41:42.830"}
+{"evento": "commandTerminated", "comando": "UndoCommand", "razon": "Completed", "ms_foto": 0.36, "cambios": [], "historial": 8, "marcador": 8, "salud": {"Healthy": 8}, "editando": "Component", "t": "21:41:42.832"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:41:42.833"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:41:42.839"}
+{"evento": "commandStarting", "comando": "RedoCommand", "t": "21:41:44.896"}
+{"evento": "commandCreated", "comando": "RedoCommand", "t": "21:41:44.897"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "PreEmpted", "ms_foto": 0.42, "cambios": [], "historial": 8, "marcador": 8, "salud": {"Healthy": 8}, "editando": "Component", "t": "21:41:44.898"}
+{"evento": "commandStarting", "comando": "ActivateEnvironmentCommand", "t": "21:41:44.916"}
+{"evento": "commandCreated", "comando": "ActivateEnvironmentCommand", "t": "21:41:44.917"}
+{"evento": "commandTerminated", "comando": "ActivateEnvironmentCommand", "razon": "Completed", "ms_foto": 0.38, "cambios": ["historial", "marcador", "salud", "parametros", "cuerpos (modificado)"], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:44.918"}
+{"evento": "commandTerminated", "comando": "RedoCommand", "razon": "Completed", "ms_foto": 0.37, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:41:44.919"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:41:44.920"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:41:44.927"}
+{"evento": "commandStarting", "comando": "FusionDcFilletEditCommand", "t": "21:42:00.674"}
+{"evento": "commandCreated", "comando": "FusionDcFilletEditCommand", "t": "21:42:00.677"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "PreEmpted", "ms_foto": 0.64, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:42:00.679"}
+{"evento": "commandStarting", "comando": "CommitCommand", "t": "21:42:09.509"}
+{"evento": "commandCreated", "comando": "CommitCommand", "t": "21:42:09.510"}
+{"evento": "commandTerminated", "comando": "FusionDcFilletEditCommand", "razon": "Completed", "ms_foto": 0.41, "cambios": ["cuerpos (modificado)"], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:42:09.532"}
+{"evento": "commandTerminated", "comando": "CommitCommand", "razon": "Completed", "ms_foto": 0.65, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:42:09.558"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:42:09.559"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:42:09.565"}
+{"evento": "commandStarting", "comando": "CommitCommand", "t": "21:42:09.565"}
+{"evento": "commandCreated", "comando": "CommitCommand", "t": "21:42:09.566"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "Completed", "ms_foto": 0.45, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:42:09.567"}
+{"evento": "commandTerminated", "comando": "CommitCommand", "razon": "Completed", "ms_foto": 0.35, "cambios": [], "historial": 9, "marcador": 9, "salud": {"Healthy": 9}, "editando": "Component", "t": "21:42:09.568"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "21:42:09.569"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "21:42:09.576"}
+{"evento": "sonda_detenida", "t": "21:42:27.176"}

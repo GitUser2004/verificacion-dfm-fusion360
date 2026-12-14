@@ -1,0 +1,11 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "addin",
+	"author": "Dylan",
+	"description": {
+		"": "Registra los eventos de comando de Fusion y si cada uno cambió el modelo. Escribe en salidas/eventos.jsonl del proyecto."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true,
+	"runOnStartup": false
+}

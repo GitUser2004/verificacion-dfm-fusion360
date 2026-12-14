@@ -1,0 +1,10 @@
+# Configuración de Ruff (el otro analizador que usa Zed para Python).
+target-version = "py314"
+extend-exclude = ["demos/referencias", "salidas"]
+
+[lint.per-file-ignores]
+# Las demos importan con * (solo bajo TYPE_CHECKING) el espacio de nombres que
+# puente.py arma dentro de Fusion; ver demos/entorno_fusion.pyi. basedpyright
+# sí sigue esos imports y avisa de nombres mal escritos.
+"demos/*.py" = ["F403", "F405"]
+"demos/*.pyi" = ["F403", "F401"]

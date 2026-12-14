@@ -1,0 +1,66 @@
+{
+  "clave": "08_filo/soporte",
+  "titulo": "Soporte: agujero que rompe el borde y deja un filo",
+  "explicacion": "Los agujeros de la derecha cortan la cara exterior y dejan filos de material de unos 21°.",
+  "parametro": "paso_x",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "soporte_antes.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "80 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "soporte_despues.png",
+      "guardada": true,
+      "parametros": {
+        "caja_x": "50 mm",
+        "caja_y": "30 mm",
+        "caja_prof": "10 mm",
+        "r_caja": "4 mm",
+        "d_agujero": "6 mm",
+        "margen_agujero": "10 mm",
+        "paso_x": "87.2 mm",
+        "paso_y": "40 mm"
+      },
+      "operaciones": 8,
+      "fusion": [],
+      "resaltado": "filo de 21.0°",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "filo de 21.04°"
+      ],
+      "huella": [
+        1,
+        21,
+        102886.966,
+        21039.961
+      ]
+    }
+  ],
+  "error_carpeta": "08_filo",
+  "pieza": "soporte"
+}

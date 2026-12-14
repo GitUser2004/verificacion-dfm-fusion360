@@ -1,0 +1,68 @@
+{
+  "clave": "04_agujero_tangente/impreso",
+  "titulo": "Impreso: agujero vertical tangente al borde",
+  "explicacion": "Con 12 mm de diámetro el agujero toca la cara exterior en una línea (tubo rojo).",
+  "parametro": "d_pin",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "impreso_antes.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "3 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "impreso_despues.png",
+      "guardada": true,
+      "parametros": {
+        "base_esp": "4 mm",
+        "pared_alto": "40 mm",
+        "pared_esp": "4 mm",
+        "ventana_ancho": "4 mm",
+        "ventana_alto": "10 mm",
+        "nervio_esp": "1.6 mm",
+        "ang_voladizo": "30 deg",
+        "d_pin": "12 mm",
+        "d_horizontal": "6 mm"
+      },
+      "operaciones": 14,
+      "fusion": [],
+      "resaltado": "1 aristas no variedad",
+      "caras_rojas": 0,
+      "aristas_rojas": 1,
+      "alertas": [
+        "1 aristas no variedad"
+      ],
+      "huella": [
+        1,
+        24,
+        24458.896,
+        13134.261
+      ]
+    }
+  ],
+  "error_carpeta": "04_agujero_tangente",
+  "pieza": "impreso"
+}

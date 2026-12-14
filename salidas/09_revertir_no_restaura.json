@@ -1,0 +1,199 @@
+{
+  "id": "20261203_212339_2863bb",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== ida a ranura_prof = 14.999 mm y vuelta a 1.5 mm: la pieza vuelve a ser la misma",
+      "   original               1.5 mm     huella (1, 17, 83743.981, 14875.661)  rectángulo en y = [13.5, 16.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: -; reglas: -",
+      "   ida                    14.999 mm  huella (1, 17, 82026.315, 15766.321)  rectángulo en y = [0.001, 16.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: arista de 0.00628 mm; reglas: diametro_minimo",
+      "   vuelta                 1.5 mm     huella (1, 17, 83743.981, 14875.661)  rectángulo en y = [13.5, 16.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: -; reglas: -",
+      "== ida a ranura_prof = 15 mm y vuelta a 1.5 mm: LA PIEZA NO VUELVE A SER LA MISMA",
+      "   original               1.5 mm     huella (1, 17, 83743.981, 14875.661)  rectángulo en y = [13.5, 16.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: -; reglas: -",
+      "   ida                    15 mm      huella (2, 16, 82026.315, 15766.302)  rectángulo en y = [0.0, 16.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: 2 cuerpos sólidos; reglas: pieza_partida",
+      "   vuelta                 1.5 mm     huella (1, 19, 83569.622, 15481.988)  rectángulo en y = [-13.5, -11.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: vacío interno cerrado; reglas: radio_interno_torneado",
+      "   tras recalcular todo   1.5 mm     huella (1, 19, 83569.622, 15481.988)  rectángulo en y = [-13.5, -11.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: vacío interno cerrado; reglas: radio_interno_torneado",
+      "   tras pasar por 1 mm    1.5 mm     huella (1, 19, 83569.622, 15481.988)  rectángulo en y = [-13.5, -11.0]",
+      "                          Fusion: sano; boceto restringido: True; geometría: vacío interno cerrado; reglas: radio_interno_torneado"
+    ],
+    "casos": {
+      "14.999 mm": [
+        {
+          "paso": "original",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            17,
+            83743.981,
+            14875.661
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            13.5,
+            16.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [],
+          "reglas": []
+        },
+        {
+          "paso": "ida",
+          "ranura_prof": "14.999 mm",
+          "huella": [
+            1,
+            17,
+            82026.315,
+            15766.321
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            0.001,
+            16.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [
+            "arista de 0.00628 mm"
+          ],
+          "reglas": [
+            "diametro_minimo"
+          ]
+        },
+        {
+          "paso": "vuelta",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            17,
+            83743.981,
+            14875.661
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            13.5,
+            16.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [],
+          "reglas": []
+        }
+      ],
+      "15 mm": [
+        {
+          "paso": "original",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            17,
+            83743.981,
+            14875.661
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            13.5,
+            16.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [],
+          "reglas": []
+        },
+        {
+          "paso": "ida",
+          "ranura_prof": "15 mm",
+          "huella": [
+            2,
+            16,
+            82026.315,
+            15766.302
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            0.0,
+            16.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [
+            "2 cuerpos sólidos"
+          ],
+          "reglas": [
+            "pieza_partida"
+          ]
+        },
+        {
+          "paso": "vuelta",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            19,
+            83569.622,
+            15481.988
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            -13.5,
+            -11.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [
+            "vacío interno cerrado"
+          ],
+          "reglas": [
+            "radio_interno_torneado"
+          ]
+        },
+        {
+          "paso": "tras recalcular todo",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            19,
+            83569.622,
+            15481.988
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            -13.5,
+            -11.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [
+            "vacío interno cerrado"
+          ],
+          "reglas": [
+            "radio_interno_torneado"
+          ]
+        },
+        {
+          "paso": "tras pasar por 1 mm",
+          "ranura_prof": "1.5 mm",
+          "huella": [
+            1,
+            19,
+            83569.622,
+            15481.988
+          ],
+          "rectangulo_de_la_ranura_y_mm": [
+            -13.5,
+            -11.0
+          ],
+          "boceto_totalmente_restringido": true,
+          "fusion": [],
+          "alertas": [
+            "vacío interno cerrado"
+          ],
+          "reglas": [
+            "radio_interno_torneado"
+          ]
+        }
+      ]
+    }
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 15557.768
+}

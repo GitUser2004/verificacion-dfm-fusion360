@@ -1,0 +1,76 @@
+{
+  "clave": "01_pared_micra/eje",
+  "titulo": "Eje: pared de 0.001 mm alrededor del agujero axial",
+  "explicacion": "Vista en corte. El agujero axial de 19.998 mm en el extremo de 20 mm deja una pared de una micra.",
+  "parametro": "d_agujero",
+  "imagenes": [
+    {
+      "etiqueta": "antes",
+      "archivo": "eje_antes.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "10 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": null,
+      "caras_rojas": 0,
+      "aristas_rojas": 0,
+      "alertas": [],
+      "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+      ]
+    },
+    {
+      "etiqueta": "despues",
+      "archivo": "eje_despues.png",
+      "guardada": true,
+      "parametros": {
+        "d1": "30 mm",
+        "l1": "30 mm",
+        "d2": "40 mm",
+        "l2": "40 mm",
+        "d3": "20 mm",
+        "l3": "50 mm",
+        "r_hombro": "1 mm",
+        "ranura_ancho": "3 mm",
+        "ranura_prof": "1.5 mm",
+        "d_agujero": "19.998 mm",
+        "prof_agujero": "30 mm",
+        "chavetero_ancho": "8 mm",
+        "chavetero_prof": "4 mm"
+      },
+      "operaciones": 9,
+      "fusion": [],
+      "resaltado": "pared de 0.001 mm",
+      "caras_rojas": 2,
+      "aristas_rojas": 0,
+      "alertas": [
+        "pared de 0.001 mm"
+      ],
+      "huella": [
+        1,
+        17,
+        76126.904,
+        15857.201
+      ]
+    }
+  ],
+  "error_carpeta": "01_pared_micra",
+  "pieza": "eje"
+}

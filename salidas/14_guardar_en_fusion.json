@@ -1,0 +1,340 @@
+{
+  "id": "20261206_194153_194bff",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "01_pared_micra - bloque                       ya existía",
+      "01_pared_micra - eje torneado                 guardado",
+      "01_pared_micra - soporte fresado              guardado",
+      "01_pared_micra - soporte impreso              guardado",
+      "02_suelo_micra - bloque                       guardado",
+      "02_suelo_micra - soporte fresado              guardado",
+      "02_suelo_micra - soporte impreso              guardado",
+      "03_rendija_micra - bloque                     guardado",
+      "03_rendija_micra - eje torneado               guardado",
+      "03_rendija_micra - soporte impreso            guardado",
+      "04_agujero_tangente - bloque                  guardado",
+      "04_agujero_tangente - soporte fresado         guardado",
+      "04_agujero_tangente - soporte impreso         guardado",
+      "05_agujeros_tangentes - bloque                guardado",
+      "05_agujeros_tangentes - soporte fresado       guardado",
+      "06_tapa_en_el_borde - bloque                  guardado",
+      "07_vacio_interno - bloque                     guardado",
+      "08_filo - bloque                              guardado",
+      "08_filo - soporte fresado                     guardado",
+      "08_filo - soporte impreso                     guardado",
+      "09_pieza_partida - bloque                     guardado",
+      "09_pieza_partida - eje torneado               guardado",
+      "09_pieza_partida - soporte fresado            guardado",
+      "10_sin_efecto - bloque                        guardado",
+      "10_sin_efecto - eje torneado                  guardado",
+      "10_sin_efecto - soporte fresado               guardado",
+      "11_pared_desaparece - bloque                  guardado",
+      "11_pared_desaparece - eje torneado            guardado",
+      "11_pared_desaparece - soporte fresado         guardado",
+      "11_pared_desaparece - soporte impreso         guardado",
+      "12_cota_negativa - bloque                     guardado",
+      "12_cota_negativa - eje torneado               guardado",
+      "12_cota_negativa - soporte fresado            guardado",
+      "12_cota_negativa - soporte impreso            guardado",
+      "13_redondeo_excesivo - bloque                 guardado",
+      "13_redondeo_excesivo - eje torneado           guardado",
+      "13_redondeo_excesivo - soporte fresado        guardado",
+      "14_boceto_espejo - bloque                     guardado",
+      "14_boceto_espejo - eje torneado               guardado",
+      "14_boceto_espejo - soporte fresado            guardado",
+      "Destino: fusion360 / Taller / Errores silenciosos. 40 casos en 252 s."
+    ],
+    "guardados": [
+      {
+        "error": "01_pared_micra",
+        "pieza": "bloque",
+        "nombre": "01_pared_micra - bloque",
+        "estado": "ya existía"
+      },
+      {
+        "error": "01_pared_micra",
+        "pieza": "eje",
+        "nombre": "01_pared_micra - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "01_pared_micra",
+        "pieza": "soporte",
+        "nombre": "01_pared_micra - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "01_pared_micra",
+        "pieza": "impreso",
+        "nombre": "01_pared_micra - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "02_suelo_micra",
+        "pieza": "bloque",
+        "nombre": "02_suelo_micra - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "02_suelo_micra",
+        "pieza": "soporte",
+        "nombre": "02_suelo_micra - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "02_suelo_micra",
+        "pieza": "impreso",
+        "nombre": "02_suelo_micra - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "03_rendija_micra",
+        "pieza": "bloque",
+        "nombre": "03_rendija_micra - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "03_rendija_micra",
+        "pieza": "eje",
+        "nombre": "03_rendija_micra - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "03_rendija_micra",
+        "pieza": "impreso",
+        "nombre": "03_rendija_micra - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "04_agujero_tangente",
+        "pieza": "bloque",
+        "nombre": "04_agujero_tangente - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "04_agujero_tangente",
+        "pieza": "soporte",
+        "nombre": "04_agujero_tangente - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "04_agujero_tangente",
+        "pieza": "impreso",
+        "nombre": "04_agujero_tangente - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "05_agujeros_tangentes",
+        "pieza": "bloque",
+        "nombre": "05_agujeros_tangentes - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "05_agujeros_tangentes",
+        "pieza": "soporte",
+        "nombre": "05_agujeros_tangentes - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "06_tapa_en_el_borde",
+        "pieza": "bloque",
+        "nombre": "06_tapa_en_el_borde - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "07_vacio_interno",
+        "pieza": "bloque",
+        "nombre": "07_vacio_interno - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "08_filo",
+        "pieza": "bloque",
+        "nombre": "08_filo - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "08_filo",
+        "pieza": "soporte",
+        "nombre": "08_filo - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "08_filo",
+        "pieza": "impreso",
+        "nombre": "08_filo - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "09_pieza_partida",
+        "pieza": "bloque",
+        "nombre": "09_pieza_partida - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "09_pieza_partida",
+        "pieza": "eje",
+        "nombre": "09_pieza_partida - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "09_pieza_partida",
+        "pieza": "soporte",
+        "nombre": "09_pieza_partida - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "10_sin_efecto",
+        "pieza": "bloque",
+        "nombre": "10_sin_efecto - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "10_sin_efecto",
+        "pieza": "eje",
+        "nombre": "10_sin_efecto - eje torneado",
+        "estado": "guardado",
+        "fusion": [
+          "Chavetero"
+        ]
+      },
+      {
+        "error": "10_sin_efecto",
+        "pieza": "soporte",
+        "nombre": "10_sin_efecto - soporte fresado",
+        "estado": "guardado",
+        "fusion": [
+          "Caja",
+          "RedondeoCaja"
+        ]
+      },
+      {
+        "error": "11_pared_desaparece",
+        "pieza": "bloque",
+        "nombre": "11_pared_desaparece - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "11_pared_desaparece",
+        "pieza": "eje",
+        "nombre": "11_pared_desaparece - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "11_pared_desaparece",
+        "pieza": "soporte",
+        "nombre": "11_pared_desaparece - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "11_pared_desaparece",
+        "pieza": "impreso",
+        "nombre": "11_pared_desaparece - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "12_cota_negativa",
+        "pieza": "bloque",
+        "nombre": "12_cota_negativa - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "12_cota_negativa",
+        "pieza": "eje",
+        "nombre": "12_cota_negativa - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "12_cota_negativa",
+        "pieza": "soporte",
+        "nombre": "12_cota_negativa - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "12_cota_negativa",
+        "pieza": "impreso",
+        "nombre": "12_cota_negativa - soporte impreso",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "13_redondeo_excesivo",
+        "pieza": "bloque",
+        "nombre": "13_redondeo_excesivo - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "13_redondeo_excesivo",
+        "pieza": "eje",
+        "nombre": "13_redondeo_excesivo - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "13_redondeo_excesivo",
+        "pieza": "soporte",
+        "nombre": "13_redondeo_excesivo - soporte fresado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "14_boceto_espejo",
+        "pieza": "bloque",
+        "nombre": "14_boceto_espejo - bloque",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "14_boceto_espejo",
+        "pieza": "eje",
+        "nombre": "14_boceto_espejo - eje torneado",
+        "estado": "guardado",
+        "fusion": []
+      },
+      {
+        "error": "14_boceto_espejo",
+        "pieza": "soporte",
+        "nombre": "14_boceto_espejo - soporte fresado",
+        "estado": "guardado",
+        "fusion": [
+          "RedondeoCaja"
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 252530.167
+}

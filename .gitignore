@@ -1,0 +1,9 @@
+# Cachés locales
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# El zip de NIST ya está descomprimido en demos/referencias/nist/step
+*.zip
+
+# Los manuales de Haas (PDF) no se publican: ver docs/manuales/.gitignore

@@ -1,0 +1,82 @@
+[
+  {
+    "error": "02_suelo_micra",
+    "pieza": "eje",
+    "motivo": "el único agujero ciego (el axial) termina en punta cónica, no en un suelo plano"
+  },
+  {
+    "error": "03_rendija_micra",
+    "pieza": "soporte",
+    "motivo": "la caja tiene esquinas redondeadas de 4 mm: un ancho menor que 8 mm hace fallar el redondeo"
+  },
+  {
+    "error": "04_agujero_tangente",
+    "pieza": "eje",
+    "motivo": "no hay agujeros cerca de una cara exterior"
+  },
+  {
+    "error": "05_agujeros_tangentes",
+    "pieza": "eje",
+    "motivo": "tiene un solo agujero"
+  },
+  {
+    "error": "05_agujeros_tangentes",
+    "pieza": "impreso",
+    "motivo": "sus dos agujeros son perpendiculares y están lejos"
+  },
+  {
+    "error": "06_tapa_en_el_borde",
+    "pieza": "eje",
+    "motivo": "no hay una tapa sobre una caja"
+  },
+  {
+    "error": "06_tapa_en_el_borde",
+    "pieza": "soporte",
+    "motivo": "no hay una tapa sobre una caja"
+  },
+  {
+    "error": "06_tapa_en_el_borde",
+    "pieza": "impreso",
+    "motivo": "no hay una tapa sobre una caja"
+  },
+  {
+    "error": "07_vacio_interno",
+    "pieza": "eje",
+    "motivo": "solo aparece por el salto del boceto (ver 14)"
+  },
+  {
+    "error": "07_vacio_interno",
+    "pieza": "soporte",
+    "motivo": "ninguna operación cierra la caja"
+  },
+  {
+    "error": "07_vacio_interno",
+    "pieza": "impreso",
+    "motivo": "ninguna operación encierra un hueco"
+  },
+  {
+    "error": "08_filo",
+    "pieza": "eje",
+    "motivo": "el único caso sería un plano en el eje, que es un rasgo normal de torneado, no un defecto"
+  },
+  {
+    "error": "09_pieza_partida",
+    "pieza": "impreso",
+    "motivo": "los cortes tienen posición fija y siempre queda unido por la base"
+  },
+  {
+    "error": "10_sin_efecto",
+    "pieza": "impreso",
+    "motivo": "sus uniones no tienen un parámetro de altura que se pueda invertir"
+  },
+  {
+    "error": "13_redondeo_excesivo",
+    "pieza": "impreso",
+    "motivo": "no tiene redondeos"
+  },
+  {
+    "error": "14_boceto_espejo",
+    "pieza": "impreso",
+    "motivo": "ninguna cota de posición depende de un parámetro que pueda pasar por cero"
+  }
+]
