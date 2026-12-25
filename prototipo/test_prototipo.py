@@ -26,7 +26,7 @@ def con(**cambios):
 
 
 def ids(res):
-    return sorted((v.regla.id, v.regla.nivel) for v in res.violaciones)
+    return sorted((v.regla.id, v.nivel) for v in res.violaciones)
 
 
 def test_pieza_sana():
@@ -85,6 +85,27 @@ def test_agujero():
     assert f(12) == []
     assert f(28) == [('relacion_agujero_recomendada', 'aviso')]
     assert f(31) == [('relacion_agujero', 'violacion')]
+
+
+def test_lo_que_quiza_falta_terminar_es_pendiente_hasta_la_revision_final():
+    viva = {'radio_mm': 0.0, 'profundidad_mm': 10}
+    sin_redondear, no_cupo = (con(radios_internos=[dict(viva, sin_redondear=x)]) for x in (True, False))
+    assert ids(evaluar(sin_redondear, REGLAS, U)) == [('radio_herramienta', 'pendiente')]
+    assert ids(evaluar(no_cupo, REGLAS, U)) == [('radio_herramienta', 'violacion')]     # error silencioso 15
+    vacio, en_componente = (con(topologia={'cuerpos': 0, 'vacios': 0, 'no_variedad': 0, 'vacio': x}) for x in (True, False))
+    assert ids(evaluar(vacio, REGLAS, U)) == [('topologia', 'pendiente')]
+    assert ids(evaluar(en_componente, REGLAS, U)) == [('topologia', 'violacion')]       # hay pieza y no se está revisando
+    for ctx, regla in ((sin_redondear, 'radio_herramienta'), (vacio, 'topologia')):
+        assert ids(evaluar(ctx, REGLAS, U, terminada=True)) == [(regla, 'violacion')]
+
+
+def test_los_cuerpos_sin_unir_no_frenan_el_resto_de_la_revision():
+    ctx = con(topologia={'cuerpos': 2, 'vacios': 0, 'no_variedad': 0, 'sin_unir': True},
+              radios_internos=[{'radio_mm': 1.0, 'profundidad_mm': 20}])
+    res = evaluar(ctx, REGLAS, U)
+    assert ids(res) == [('radio_herramienta', 'violacion'), ('topologia', 'pendiente')] and not res.omitidas
+    final = evaluar(ctx, REGLAS, U, terminada=True)
+    assert ids(final) == [('radio_herramienta', 'violacion'), ('topologia', 'violacion')] and not final.omitidas
 
 
 def test_topologia_bloquea_el_resto():
@@ -177,19 +198,21 @@ def pieza_falsa(**cambios):
 COMUN = N(vector_unitario=tuple, mm=lambda x: round(x * 10, 4), punto_mm=list, info_cilindro=lambda f, e: f.cil,
           revisar_esquinas_vivas=lambda b, e, cfg: (
               [{'arista': 50, 'caras': [5, 6], 'ubicacion_mm': [1, 1, 1]}], {}),
-          revisar_cavidades_por_operacion=lambda d, e, cfg: ([], {'cavidades': [
+          caras_de_terminacion=lambda d: ({2, 3}, False), falta_unir=lambda d, cuerpos: True,
+          revisar_cavidades_por_operacion=lambda d, e, cfg, cuerpo: ([], {'cavidades': [
               {'operacion': 'Ranura', 'caras': [5, 6], 'profundidad_mm': 26.0, 'ancho_mm': 4.0},
               {'operacion': 'Taladro', 'caras': [2, 3], 'profundidad_mm': 28.0, 'ancho_mm': 3.0},
               {'operacion': 'Socavado', 'caras': [9], 'nota': 'corte lateral', 'lateral': True}]}))
 
 
-def diseno(*cuerpos):
-    return N(rootComponent=N(bRepBodies=list(cuerpos)))
+def diseno(*cuerpos, en_componentes=()):
+    raiz = N(bRepBodies=list(cuerpos))
+    return N(rootComponent=raiz, allComponents=[raiz, N(bRepBodies=list(en_componentes))])
 
 
 def test_extractor():
     ctx = extraer(diseno(N(isSolid=False), pieza_falsa()), COMUN)
-    assert ctx['topologia'] == {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}
+    assert ctx['topologia'] == {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0, 'sin_unir': False, 'vacio': False}
     assert [(r['radio_mm'], r['profundidad_mm']) for r in ctx['radios_internos']] == [(0.0, 10.0), (1.0, 12.0)]
     agujero, = ctx['agujeros']
     assert (agujero['diametro_mm'], agujero['profundidad_mm'], agujero['caras']) == (3.0, 28.0, [2, 3])
@@ -199,9 +222,28 @@ def test_extractor():
     assert not res.fallos and {'radio_herramienta', 'ancho_ranura', 'relacion_agujero_recomendada'} <= set(dict(ids(res)))
 
 
+def test_una_esquina_viva_falta_redondearla_salvo_que_la_haya_dejado_un_redondeo():
+    def sin_redondear(terminadas, fallo):   # la esquina viva de la pieza falsa está entre las caras 5 y 6
+        c = N(**dict(vars(COMUN), caras_de_terminacion=lambda d: (terminadas, fallo)))
+        return extraer(diseno(pieza_falsa()), c)['radios_internos'][0]['sin_redondear']
+    assert sin_redondear({1, 2}, False)       # hay redondeos, pero en otro lado
+    assert not sin_redondear({6, 7}, False)   # los radios no caben y se cortan entre sí: Fusion lo da por sano
+    assert not sin_redondear(set(), True)     # un redondeo falló
+
+
+def test_con_cuerpos_sin_unir_los_cortes_se_miden_solo_en_el_que_se_revisa():
+    pedidos, primero = [], pieza_falsa()
+
+    def cavidades(d, e, cfg, cuerpo):
+        pedidos.append(cuerpo)
+        return [], {'cavidades': []}
+    ctx = extraer(diseno(primero, pieza_falsa()), N(**dict(vars(COMUN), revisar_cavidades_por_operacion=cavidades)))
+    assert ctx['topologia']['sin_unir'] and len(pedidos) == 1 and pedidos[0] is primero
+
+
 def test_la_ubicacion_no_depende_del_orden_de_las_caras():
     def donde(caras):
-        c = N(**dict(vars(COMUN), revisar_cavidades_por_operacion=lambda d, e, cfg: ([], {'cavidades': [
+        c = N(**dict(vars(COMUN), revisar_cavidades_por_operacion=lambda d, e, cfg, cuerpo: ([], {'cavidades': [
             {'operacion': 'Ranura', 'caras': caras, 'profundidad_mm': 26.0, 'ancho_mm': 4.0}]})))
         return extraer(diseno(pieza_falsa()), c)['cavidades'][0]['donde']
     assert donde([5, 6]) == donde([6, 5]) == [50.0, 15.0, -13.0]
@@ -210,10 +252,14 @@ def test_la_ubicacion_no_depende_del_orden_de_las_caras():
 def test_extractor_topologia():
     roto = pieza_falsa(shells=[N(isVoid=False), N(isVoid=True)],
                        edges=[N(isDegenerate=False, coEdges=N(count=4))])
-    ctx = extraer(diseno(roto, pieza_falsa()), COMUN)
-    assert ctx['topologia'] == {'cuerpos': 2, 'vacios': 1, 'no_variedad': 1}
-    vacia, = evaluar(extraer(diseno(), COMUN), REGLAS, U).violaciones
-    assert vacia.hallazgo.extra['tipo'] == 'sin_cuerpo'
+    ctx = extraer(diseno(roto, pieza_falsa()), N(**dict(vars(COMUN), falta_unir=lambda d, cuerpos: len(cuerpos) != 2)))
+    assert ctx['topologia'] == {'cuerpos': 2, 'vacios': 1, 'no_variedad': 1, 'sin_unir': False, 'vacio': False}
+
+    def tipo(d):
+        v, = evaluar(extraer(d, COMUN), REGLAS, U).violaciones
+        return v.hallazgo.extra['tipo'], v.nivel
+    assert tipo(diseno()) == tipo(diseno(N(isSolid=False))) == ('vacio', 'pendiente')
+    assert tipo(diseno(en_componentes=[pieza_falsa()])) == ('sin_cuerpo', 'violacion')
 
 
 def dos(primero):

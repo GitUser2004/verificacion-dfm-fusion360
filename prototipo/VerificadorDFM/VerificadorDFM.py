@@ -169,7 +169,7 @@ def desde_html(args):
     datos = json.loads(mensaje.data) if mensaje.data else {}
     if mensaje.action == 'senalar':
         senalar(_verificador.tokens(**datos))
-    elif mensaje.action in ('revisar', 'automatico', 'aconsejar', 'aplicar', 'revertir', 'configurar',
+    elif mensaje.action in ('revisar', 'revision_final', 'automatico', 'aconsejar', 'aplicar', 'revertir', 'configurar',
                             'aceptar_umbrales', 'descartar_umbrales', 'restablecer_umbrales'):
         _verificador.encolar(mensaje.action, **datos)
 

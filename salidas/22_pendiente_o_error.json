@@ -1,0 +1,615 @@
+{
+  "id": "20261225_141137_fbbb28",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "ok  nada       caja redondeada: sin avisos  [Fusion: sano]",
+      "ok  pendiente  documento vacío: Todavía no hay un sólido que revisar  [Fusion: sano]",
+      "ok  pendiente  caja recién cortada: Esquina interna sin redondear: una fresa siempre deja radio  [Fusion: sano]",
+      "ok  pendiente  dos esquinas redondeadas, faltan dos: Esquina interna sin redondear: una fresa siempre deja radio  [Fusion: sano]",
+      "ok  pendiente  torre aparte: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "ok  pendiente  torre aparte y un agujero que atraviesa los dos cuerpos: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "ok  pendiente  patrón de un cuerpo: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "ok  pendiente  media pieza reflejada: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "ok  pendiente  media pieza reflejada y después taladrada: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "ok  violacion  el redondeo no cabe y Fusion lo da por sano (error 15): Esquina interna viva: una fresa siempre deja radio; Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil  [Fusion: sano]",
+      "ok  violacion  el redondeo no cabe y Fusion avisa: Esquina interna viva: una fresa siempre deja radio; Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil",
+      "ok  violacion  redondeo de 16 mm en una caja de 30: Esquina interna viva: una fresa siempre deja radio  [Fusion: sano]",
+      "ok  violacion  un corte parte la pieza (error 9): La pieza quedó en más de un cuerpo  [Fusion: sano]",
+      "ok  violacion  una unión que no llega a tocar: La pieza quedó en más de un cuerpo  [Fusion: sano]",
+      "ok  violacion  bloque partido y, además, una torre aparte: La pieza quedó en más de un cuerpo  [Fusion: sano]",
+      "ok  violacion  patrón de un corte que parte la pieza: La pieza quedó en más de un cuerpo  [Fusion: sano]",
+      "ok  violacion  reflejo de un corte que parte la pieza: La pieza quedó en más de un cuerpo  [Fusion: sano]",
+      "ok  violacion  el sólido está dentro de otro componente: No hay un cuerpo sólido en el componente raíz  [Fusion: sano]",
+      "MAL pendiente  saliente reflejado que cae fuera de la pieza: Hay cuerpos sin unir: por ahora reviso solo el primero  [Fusion: sano]",
+      "18 de 18 como se espera. El último es una limitación conocida."
+    ],
+    "casos": [
+      {
+        "caso": "caja redondeada",
+        "esperado": "nada",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada",
+          "nivel": "nada",
+          "items": []
+        },
+        "final": {
+          "mensaje": "Revisión final. Ninguna regla violada",
+          "nivel": "nada",
+          "items": []
+        },
+        "bien": true
+      },
+      {
+        "caso": "documento vacío",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Todavía no hay un sólido que revisar",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Todavía no hay un sólido que revisar",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "caja recién cortada",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 4 pendientes",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Esquina interna sin redondear: una fresa siempre deja radio",
+              4,
+              "Caja"
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 4 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna sin redondear: una fresa siempre deja radio",
+              4,
+              "Caja"
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "dos esquinas redondeadas, faltan dos",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 2 pendientes",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Esquina interna sin redondear: una fresa siempre deja radio",
+              2,
+              "Caja"
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 2 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna sin redondear: una fresa siempre deja radio",
+              2,
+              "Caja"
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "torre aparte",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "torre aparte y un agujero que atraviesa los dos cuerpos",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "patrón de un cuerpo",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "media pieza reflejada",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "media pieza reflejada y después taladrada",
+        "esperado": "pendiente",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "el redondeo no cabe y Fusion lo da por sano (error 15)",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "3 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              2,
+              "Redondeo"
+            ],
+            [
+              "violacion",
+              "Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil",
+              1,
+              "Caja"
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 3 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              2,
+              "Redondeo"
+            ],
+            [
+              "violacion",
+              "Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil",
+              1,
+              "Caja"
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "el redondeo no cabe y Fusion avisa",
+        "esperado": "violacion",
+        "fusion": [
+          "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+        ],
+        "modelando": {
+          "mensaje": "5 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              4,
+              "Caja"
+            ],
+            [
+              "violacion",
+              "Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil",
+              1,
+              "Caja"
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 5 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              4,
+              "Caja"
+            ],
+            [
+              "violacion",
+              "Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil",
+              1,
+              "Caja"
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "redondeo de 16 mm en una caja de 30",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "2 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              2,
+              "Redondeo"
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 2 violaciones, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Esquina interna viva: una fresa siempre deja radio",
+              2,
+              "Redondeo"
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "un corte parte la pieza (error 9)",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "una unión que no llega a tocar",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "bloque partido y, además, una torre aparte",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "patrón de un corte que parte la pieza",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "reflejo de un corte que parte la pieza",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "La pieza quedó en más de un cuerpo",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "el sólido está dentro de otro componente",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "No hay un cuerpo sólido en el componente raíz",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos. Corrige la topología para revisar el resto",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "No hay un cuerpo sólido en el componente raíz",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": true
+      },
+      {
+        "caso": "saliente reflejado que cae fuera de la pieza",
+        "esperado": "violacion",
+        "fusion": [],
+        "modelando": {
+          "mensaje": "Ninguna regla violada, 1 pendiente",
+          "nivel": "pendiente",
+          "items": [
+            [
+              "pendiente",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "final": {
+          "mensaje": "Revisión final. 1 violación, 0 avisos",
+          "nivel": "violacion",
+          "items": [
+            [
+              "violacion",
+              "Hay cuerpos sin unir: por ahora reviso solo el primero",
+              1,
+              null
+            ]
+          ]
+        },
+        "bien": false
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 29736.578
+}

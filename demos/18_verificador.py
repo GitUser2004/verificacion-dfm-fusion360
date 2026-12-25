@@ -6,8 +6,8 @@ paso=ciclo (por defecto): en el soporte fresado rompe un parámetro y recorre
 paso=abrir: deja abierto un soporte con una ranura honda y angosta (dos
   parámetros culpables: consulta al modelo) y arranca el add-in.
 paso=pedir tarea=aconsejar i=0: le pide algo al add-in, por el mismo evento
-  que usa el panel (tareas: revisar, aconsejar, aplicar, revertir, configurar,
-  aceptar_umbrales, descartar_umbrales, restablecer_umbrales).
+  que usa el panel (tareas: revisar, revision_final, aconsejar, aplicar, revertir,
+  configurar, aceptar_umbrales, descartar_umbrales, restablecer_umbrales).
 paso=pedir tarea=configurar texto="uso una fresa de 4 mm con 12 mm de alcance"
 paso=estado: lo que muestra el panel, los parámetros y la huella de la pieza.
 paso=deshacer: un Ctrl+Z.

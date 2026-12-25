@@ -12,7 +12,7 @@ CERCA_MM = 5.0   # de la esquina viva al redondeo que la reemplaza hay 0.41 x R:
 def aviso(v):
     """Una violación del motor, con lo que hace falta para reconocerla en el paso siguiente."""
     h = v.hallazgo
-    return {'regla': v.regla.id, 'nivel': v.regla.nivel, 'medido': round(h.medido, 3), 'umbral': round(v.limite, 3),
+    return {'regla': v.regla.id, 'nivel': v.nivel, 'medido': round(h.medido, 3), 'umbral': round(v.limite, 3),
             'medida': v.regla.medir.__name__, 'clave': h.extra.get('operacion') or h.extra.get('tipo'), 'donde': h.donde}
 
 

@@ -13,12 +13,16 @@ Para aconsejar hay que mover parámetros y medir. Eso se hace en un 'ensayo':
 el add-in lo corre en una transacción de Fusion que se descarta, así la pieza
 vuelve exacta y no quedan pasos en Ctrl+Z (demo 19). Como es diferido, cada
 ensayo tiene un 'después', y mientras dura no se atiende nada más.
+
+Lo que quizá solo falta terminar (una esquina sin redondear, cuerpos sin unir, un
+documento vacío) sale como 'pendiente'. Solo la revisión final, que pide el
+diseñador, lo cuenta como violación; al siguiente cambio vuelve a ser pendiente.
 """
 import math
 import os
 import re
 import time
-from collections import deque
+from collections import Counter, deque
 from types import ModuleType, SimpleNamespace
 
 from agente.asesor import asesorar
@@ -52,7 +56,11 @@ CONSEJOS = {   # cuando no hay un parámetro que mover
     'relacion_agujero_recomendada': 'Agranda el agujero o reduce su fondo.',
 }
 TOPOLOGIA = {
-    'sin_cuerpo': ('No hay un cuerpo sólido en el componente raíz', 'El verificador revisa un solo cuerpo, en la raíz.'),
+    'vacio': ('Todavía no hay un sólido que revisar', 'Modela la pieza en el componente raíz: es donde revisa el verificador.'),
+    'sin_cuerpo': ('No hay un cuerpo sólido en el componente raíz',
+                   'La pieza está dentro de otro componente. El verificador revisa un solo cuerpo, en la raíz.'),
+    'cuerpos_sin_unir': ('Hay cuerpos sin unir: por ahora reviso solo el primero',
+                         'Únelos con Combinar cuando termines de modelarlos.'),
     'cuerpos_de_mas': ('La pieza quedó en más de un cuerpo', 'Revisa el último corte o la última unión: algo la separó.'),
     'vacios_internos': ('Hay un vacío cerrado dentro de la pieza', 'Ninguna herramienta llega ahí. Ábrelo o elimínalo.'),
     'aristas_no_variedad': ('Hay aristas donde la pieza se toca sin espesor',
@@ -60,6 +68,7 @@ TOPOLOGIA = {
 }
 
 
+GRAVEDAD = ('violacion', 'aviso', 'pendiente')
 TODOS = 12   # con más parámetros directos que estos, primero se prueban los de la operación de origen
 
 
@@ -107,9 +116,9 @@ def firma(diseno):
 def agrupar(violaciones):
     """Junta las que dicen lo mismo (las cuatro esquinas de una caja): [[violación, ...], ...], graves primero."""
     grupos = {}
-    for v in sorted(violaciones, key=lambda v: v.regla.nivel != 'violacion'):
+    for v in sorted(violaciones, key=lambda v: GRAVEDAD.index(v.nivel)):
         x = v.hallazgo.extra
-        clave = (v.regla.id, round(v.hallazgo.medido, 4), round(v.limite, 4), x.get('operacion'), x.get('tipo'))
+        clave = (v.nivel, v.regla.id, round(v.hallazgo.medido, 4), round(v.limite, 4), x.get('operacion'), x.get('tipo'))
         grupos.setdefault(clave, []).append(v)
     return list(grupos.values())
 
@@ -118,11 +127,11 @@ def contar(n, uno, varios):
     return '{} {}'.format(n, uno if n == 1 else varios)
 
 
-def cuenta(res):
-    graves = sum(v.regla.nivel == 'violacion' for v in res.violaciones)
-    return '{}, {}'.format(contar(graves, 'violación', 'violaciones'),
-                           contar(len(res.violaciones) - graves, 'aviso', 'avisos')) \
-        if res.violaciones else 'Ninguna regla violada'
+def cuenta(violaciones):
+    n = Counter(v.nivel for v in violaciones)
+    texto = '{}, {}'.format(contar(n['violacion'], 'violación', 'violaciones'), contar(n['aviso'], 'aviso', 'avisos')) \
+        if n['violacion'] or n['aviso'] else 'Ninguna regla violada'
+    return texto + (', ' + contar(n['pendiente'], 'pendiente', 'pendientes') if n['pendiente'] else '')
 
 
 class Verificador:
@@ -190,9 +199,9 @@ class Verificador:
 
     # ------------------------------------------------------------- revisión
 
-    def _evaluar(self, diseno):
+    def _evaluar(self, diseno, final=False):
         ctx = self.extraer(diseno, self.c, self.eje)
-        return ctx, evaluar(ctx, self.reglas, self.umbrales)
+        return ctx, evaluar(ctx, self.reglas, self.umbrales, terminada=final)
 
     def _medir(self, diseno, base=None):
         return [self._plana(v, base) for v in self._evaluar(diseno)[1].violaciones]
@@ -202,14 +211,19 @@ class Verificador:
 
         'base' es el límite al empezar a probar. Se compara la distancia al límite, no la medida: así cuenta
         igual subir el radio que bajar el fondo que lo exige, y la relación sigue siendo recta (como
-        cociente, la secante se pasaba y pedía mucho más de lo necesario)."""
+        cociente, la secante se pasaba y pedía mucho más de lo necesario).
+
+        El nivel es el de la regla, sin pendientes: una corrección no puede dejar una esquina viva."""
         limite = self._objetivo(v)
         base = limite if base is None else base
         return {'regla': v.regla.id, 'nivel': v.regla.nivel, 'sentido': v.regla.sentido,
                 'medido': v.hallazgo.medido - limite + base, 'umbral': base, 'unidad': v.regla.unidad,
                 'ubicacion_mm': list(v.hallazgo.donde or (0, 0, 0)), 'caras': list(v.hallazgo.caras)}
 
-    def _revisar(self, conservar_consejo=False):
+    def _revision_final(self):
+        self._revisar(final=True)
+
+    def _revisar(self, conservar_consejo=False, final=False):
         if not conservar_consejo:
             self.asesor.cancelar()   # la pieza cambió: ese consejo ya no vale
             self._pedido = None
@@ -229,7 +243,7 @@ class Verificador:
                 self._reversible = e['reversible'] = None
         inicio = time.perf_counter()
         self._firma = firma(d)   # antes de medir: si algo falla, no se reintenta en bucle
-        ctx, res = self._evaluar(d)
+        ctx, res = self._evaluar(d, final)
         grupos = agrupar(res.violaciones)
         self._violaciones = [g[0] for g in grupos]   # una por grupo; las demás se corrigen igual
         tokens = {f.tempId: f.entityToken for b in d.rootComponent.bRepBodies for f in b.faces} \
@@ -246,7 +260,7 @@ class Verificador:
             item['operacion'] = item['operacion'] or ', '.join(dict.fromkeys(nombres)) or None
             items.append(item)
         ms = round((time.perf_counter() - inicio) * 1000)
-        mensaje = cuenta(res)
+        mensaje = ('Revisión final. ' if final else '') + cuenta(res.violaciones)
         if res.fallos:
             mensaje += '. No corrieron: ' + ', '.join(r for r, _ in res.fallos)
         if res.omitidas:
@@ -262,12 +276,13 @@ class Verificador:
         if v.regla.id == 'topologia':
             texto = TOPOLOGIA[r['tipo']][0]
         elif v.hallazgo.medido == 0:
-            texto = 'Esquina interna viva: una fresa siempre deja radio'
+            texto = 'Esquina interna {}: una fresa siempre deja radio'.format(
+                'sin redondear' if v.hallazgo.sin_terminar else 'viva')
         else:
             texto = TEXTOS[v.regla.id].format(**r)
         detalle = '' if v.regla.id == 'topologia' else 'Mide {:g}, se pide {} {:.4g} {}'.format(
             r['medido'], 'al menos' if v.regla.sentido == 'min' else 'como máximo', self._objetivo(v), v.regla.unidad)
-        return {'regla': v.regla.id, 'nivel': v.regla.nivel, 'texto': texto, 'detalle': detalle,
+        return {'regla': v.regla.id, 'nivel': v.nivel, 'texto': texto, 'detalle': detalle,
                 'operacion': r.get('operacion')}
 
     def _objetivo(self, v):
@@ -309,7 +324,8 @@ class Verificador:
         if self._propuestos and d:
             ctx, antes = self._evaluar(d)
             despues = evaluar(ctx, self.reglas, con_ajustes(self.umbrales, self._propuestos))
-            a, b = ('ninguna alerta' if not r.violaciones else cuenta(r).replace(', ', ' y ') for r in (antes, despues))
+            a, b = ('ninguna alerta' if not vs else cuenta(vs).replace(', ', ' y ')
+                    for vs in ([v for v in r.violaciones if v.nivel != 'pendiente'] for r in (antes, despues)))
             config['efecto'] = 'En esta pieza no cambia nada.' if a == b else 'En esta pieza: de {} a {}.'.format(a, b)
 
     def _aceptar_umbrales(self):

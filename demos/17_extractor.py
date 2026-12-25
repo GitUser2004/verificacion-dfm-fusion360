@@ -33,7 +33,8 @@ from motor.nucleo import evaluar
 # comun.py ya está cargado en este espacio de nombres
 _COMUN = SimpleNamespace(vector_unitario=vector_unitario, info_cilindro=info_cilindro, mm=mm, punto_mm=punto_mm,
                          revisar_esquinas_vivas=revisar_esquinas_vivas,
-                         revisar_cavidades_por_operacion=revisar_cavidades_por_operacion)
+                         revisar_cavidades_por_operacion=revisar_cavidades_por_operacion,
+                         caras_de_terminacion=caras_de_terminacion, falta_unir=falta_unir)
 
 
 def construir_cavidad_25(diseno):

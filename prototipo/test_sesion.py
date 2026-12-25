@@ -164,6 +164,43 @@ def test_ciclo_completo():
     b.v.cerrar()
 
 
+def con_esquinas(*sin_redondear):
+    """Una caja con esquinas vivas: True si quizá falta redondearla, False si el redondeo no cupo."""
+    return lambda v: dict(caja(dict(v, radio=0)), radios_internos=[
+        {'radio_mm': 0.0, 'profundidad_mm': v['fondo'], 'caras': [i], 'donde': [i * 20, 0, 0], 'sin_redondear': s}
+        for i, s in enumerate(sin_redondear)])
+
+
+def vistos(b):
+    return [(i['nivel'], i['veces']) for i in b.e['items']]
+
+
+def test_lo_pendiente_se_ve_aparte_y_solo_la_revision_final_lo_cuenta():
+    b = probar(Diseno(con_esquinas(True, False, True), fondo=10.0, ancho=30.0))
+    assert vistos(b) == [('violacion', 1), ('pendiente', 2)]   # miden lo mismo, pero no son lo mismo
+    assert b.e['mensaje'] == '1 violación, 0 avisos, 2 pendientes'
+    b.hacer('revision_final')
+    assert vistos(b) == [('violacion', 3)] and b.e['mensaje'] == 'Revisión final. 3 violaciones, 0 avisos'
+    b.diseno.recalcular()   # siguió modelando: ya no es la final
+    b.v.quiza_cambio()
+    b.atender()
+    assert vistos(b) == [('violacion', 1), ('pendiente', 2)]
+    b.v.cerrar()
+    b = probar(Diseno(con_esquinas(True), fondo=10.0, ancho=30.0))
+    assert b.e['mensaje'] == 'Ninguna regla violada, 1 pendiente'
+    b.v.cerrar()
+
+
+def test_una_correccion_no_deja_esquinas_vivas_aunque_salgan_como_pendientes():
+    def medidas(v):   # desde 6 mm de ancho se pierden los redondeos
+        return con_esquinas(True, True)(v) if v['ancho'] >= 6 else caja(v)
+    b = probar(Diseno(medidas, radio=4.0, fondo=10.0, ancho=5.0))
+    assert [i['regla'] for i in b.e['items']] == ['ancho_ranura']
+    b.aconsejar()
+    assert 'romper otra regla' in b.esperar('sin_parametro', 'propuesta')['texto']
+    b.v.cerrar()
+
+
 def test_corrige_hasta_el_limite_mas_exigente():
     b = probar(Diseno(caja, radio=1.0, fondo=19.0, ancho=30.0))   # la fresa pide 3; un sexto del fondo, 3.17
     b.aconsejar()
@@ -424,9 +461,13 @@ def test_textos_de_todas_las_reglas():
     assert vistas == set(TEXTOS) == set(CONSEJOS)
     b.diseno.medidas = lambda v: dict(ctx, topologia={'cuerpos': 2, 'vacios': 1, 'no_variedad': 1})
     b.hacer('revisar')
-    assert len(b.e['items']) == 3 and 'Corrige la topología' in b.e['mensaje'] and len(TOPOLOGIA) == 4
+    assert len(b.e['items']) == 3 and 'Corrige la topología' in b.e['mensaje'] and len(TOPOLOGIA) == 6
     b.aconsejar()
     assert b.e['consejo']['fase'] == 'sin_parametro'
+    b.diseno.medidas = lambda v: dict(ctx, topologia={'cuerpos': 3, 'vacios': 0, 'no_variedad': 0, 'sin_unir': True})
+    b.hacer('revisar')
+    *resto, ultimo = b.e['items']   # lo pendiente va al final y no impide revisar el resto
+    assert resto and ultimo['nivel'] == 'pendiente' and 'sin unir' in ultimo['texto'] and 'Corrige' not in b.e['mensaje']
     b.v.cerrar()
 
 
@@ -469,6 +510,13 @@ def test_configurar_no_cambia_nada_hasta_aceptar():
     assert [f['clave'] for f in b.e['umbrales'] if f['cambiado']] == ['fresas']
     b.hacer('restablecer_umbrales')
     assert b.e['items'] == antes and guardados[-1] == {} and not any(f['cambiado'] for f in b.e['umbrales'])
+    b.v.cerrar()
+
+
+def test_el_efecto_de_un_umbral_no_cuenta_lo_pendiente():
+    b = probar(Diseno(con_esquinas(True), fondo=19.0, ancho=6.5), modelo=Traduce([('cavidad_aviso', '2')]))
+    c = configurar(b, 'cavidades hasta 2', 'propuesta')
+    assert c['efecto'] == 'En esta pieza: de ninguna alerta a 0 violaciones y 1 aviso.'
     b.v.cerrar()
 
 
@@ -576,10 +624,11 @@ def test_el_addin_arranca_atiende_y_se_detiene():
         assert not ui.messageBox.called, ui.messageBox.call_args
         ui.palettes.itemById.return_value = panel
         manejadores['comando'].notify(None)
-        for accion, datos in (('revisar', ''), ('automatico', '{"activo": true}'), ('senalar', '{"revision": 9, "i": 0}'),
+        for accion, datos in (('revisar', ''), ('revision_final', ''), ('automatico', '{"activo": true}'),
+                              ('senalar', '{"revision": 9, "i": 0}'),
                               ('aconsejar', '{"revision": 9, "i": 0}'), ('aplicar', '{"revision": 9}'), ('revertir', '{}')):
             manejadores['html'].notify(N(action=accion, data=datos))
-        assert app.fireCustomEvent.call_count == 5   # señalar no cambia el modelo: va directo
+        assert app.fireCustomEvent.call_count == 6   # señalar no cambia el modelo: va directo
         manejadores['tarea'].notify(N(additionalInfo=''))
         assert panel.sendInfoToHTML.call_args[0][0] == 'estado'
         assert 'Abre un' in panel.sendInfoToHTML.call_args[0][1]
@@ -624,11 +673,54 @@ def test_el_addin_arranca_atiende_y_se_detiene():
         carpeta.cleanup()
 
 
+def historial(*items):
+    return N(count=len(items), item=lambda i: items[i])
+
+
+def test_falta_unir_solo_si_los_cuerpos_nacieron_aparte():
+    """Como en Fusion: cada operación lista los cuerpos que creó o que modificó."""
+    c, bloque, otro = cargar_comun(DEMOS), 'bloque', 'otro'
+    op, copia = c.adsk.fusion.FeatureOperations, c.adsk.fusion.PatternEntityTypes
+
+    def falta(*operaciones):   # (cuerpos, operación) o (cuerpos, entidad)
+        return c.falta_unir(N(timeline=historial(*(
+            N(name='x', isGroup=False, isRolledBack=False, entity=N(**dict(
+                dict(objectType='adsk::fusion::ExtrudeFeature', operation=tipo) if not isinstance(tipo, dict) else tipo, bodies=cuerpos)))
+            for cuerpos, tipo in operaciones))), [bloque, otro])
+    base, aparte = ([bloque], op.NewBodyFeatureOperation), ([otro], op.NewBodyFeatureOperation)
+    corte, union = (([bloque, otro], t) for t in (op.CutFeatureOperation, op.JoinFeatureOperation))
+    assert falta(base, aparte) and falta(base, aparte, corte)   # un agujero que atraviesa los dos no los crea
+    assert falta(([bloque, otro], op.NewBodyFeatureOperation))  # dos perfiles en una sola extrusión
+    assert not falta(base, corte)                               # el corte partió la pieza (error silencioso 9)
+    assert not falta(base, union)                               # la unión no llegó a tocar
+    assert not falta(base)                                      # no se sabe de dónde salió: no se da por pendiente
+    # Copias: de un cuerpo, falta unirlas; de un corte, partieron la pieza.
+    for tipo, pendiente in ((copia.BodiesPatternType, True), (copia.FeaturesPatternType, False)):
+        patron = dict(objectType='adsk::fusion::CircularPatternFeature', patternEntityType=tipo)
+        assert falta(base, ([otro, bloque], patron)) is pendiente
+    for caras, pendiente in (([otro, otro], True), ([otro, bloque], False)):   # la simetría no dice qué copió
+        simetria = dict(objectType='adsk::fusion::MirrorFeature', faces=[N(body=b) for b in caras])
+        assert falta(base, ([otro, bloque], simetria)) is pendiente
+
+
+def test_caras_de_terminacion():
+    c = cargar_comun(DEMOS)
+    salud = c.adsk.fusion.FeatureHealthStates
+
+    def terminadas(*operaciones):
+        return c.caras_de_terminacion(N(timeline=historial(*(
+            N(name='x', isGroup=False, isRolledBack=False, healthState=estado,
+              entity=N(objectType='adsk::fusion::' + tipo, faces=[N(tempId=i) for i in caras]))
+            for tipo, caras, estado in operaciones))))
+    sana, error = salud.HealthyFeatureHealthState, salud.ErrorFeatureHealthState
+    corte, redondeo, chaflan = ('ExtrudeFeature', [1, 2], sana), ('FilletFeature', [3], sana), ('ChamferFeature', [4], sana)
+    assert terminadas(corte, redondeo, chaflan) == ({3, 4}, False)
+    assert terminadas(redondeo, ('FilletFeature', [], error)) == ({3}, True)
+    assert terminadas(('ExtrudeFeature', [1], error)) == (set(), False)   # falló otra cosa: no dice nada de las esquinas
+
+
 def test_un_grupo_cerrado_del_historial_no_oculta_lo_que_tiene_dentro():
     """Fusion lo entrega como un solo elemento sin entidad: el verificador dejaba de ver los cortes de adentro."""
-    def historial(*items):
-        return N(count=len(items), item=lambda i: items[i])
-
     def operacion(nombre):
         return N(name=nombre, isGroup=False, isRolledBack=False, entity=N(name=nombre, objectType='x'))
     grupo = N(name='Grupo', isGroup=True, isRolledBack=False, entity=None,

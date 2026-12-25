@@ -17,6 +17,7 @@ class Hallazgo:
     caras: tuple = ()
     donde: tuple = None            # mm; para resaltar y reconocer la misma violación tras recalcular
     extra: dict = field(default_factory=dict)
+    sin_terminar: bool = False     # quizá el diseñador todavía no llegó a hacerlo: es pendiente hasta la revisión final
 
     def __post_init__(self):
         self.caras = tuple(self.caras)
@@ -41,17 +42,18 @@ class Violacion:
     regla: Regla
     hallazgo: Hallazgo
     limite: float
+    nivel: str                     # el de la regla, o 'pendiente'
 
     def texto(self):
         r, h = self.regla, self.hallazgo
         pide = '>=' if r.sentido == 'min' else '<='
         tipo = ' [{}]'.format(h.extra['tipo']) if 'tipo' in h.extra else ''
-        return '{} {}{}: {:g} {} (se pide {} {:.4g})'.format(r.nivel, r.id, tipo, h.medido, r.unidad, pide, self.limite)
+        return '{} {}{}: {:g} {} (se pide {} {:.4g})'.format(self.nivel, r.id, tipo, h.medido, r.unidad, pide, self.limite)
 
     def resumen(self):
         """Lo que ven el diseñador y el modelo de lenguaje."""
         r, h = self.regla, self.hallazgo
-        return {'regla': r.id, 'nivel': r.nivel, 'respuesta': r.respuesta, 'sentido': r.sentido,
+        return {'regla': r.id, 'nivel': self.nivel, 'respuesta': r.respuesta, 'sentido': r.sentido,
                 'medido': round(h.medido, 4), 'umbral': round(self.limite, 4), 'unidad': r.unidad,
                 'caras': list(h.caras), 'donde': h.donde, **h.extra}
 
@@ -68,12 +70,13 @@ def aplicables(reglas, operacion=None):
     return [r for r in reglas if not operacion or not r.activa_con or operacion in r.activa_con]
 
 
-def evaluar(contexto, reglas, perfil, operacion=None):
+def evaluar(contexto, reglas, perfil, operacion=None, terminada=False):
+    """Con terminada=True (la revisión final), lo que quizá faltaba terminar ya cuenta como violación."""
     res, memo = Resultado(), {}
     # Las reglas que bloquean (topología) corren primero: si la pieza está rota,
-    # el resto de las mediciones puede engañar.
+    # el resto de las mediciones puede engañar. Una sin terminar no está rota.
     for r in sorted(aplicables(reglas, operacion), key=lambda r: not r.bloquea):
-        if not r.bloquea and any(v.regla.bloquea for v in res.violaciones):
+        if not r.bloquea and any(v.regla.bloquea and not v.hallazgo.sin_terminar for v in res.violaciones):
             res.omitidas.append(r.id)
             continue
         try:
@@ -83,7 +86,8 @@ def evaluar(contexto, reglas, perfil, operacion=None):
                 lim = r.limite(perfil, h)
                 falta = lim - h.medido if r.sentido == 'min' else h.medido - lim
                 if falta > TOL:
-                    res.violaciones.append(Violacion(r, h, lim))
+                    nivel = 'pendiente' if h.sin_terminar and not terminada else r.nivel
+                    res.violaciones.append(Violacion(r, h, lim, nivel))
         except Exception as e:                      # una regla rota no detiene a las demás
             res.fallos.append((r.id, repr(e)))
     res.violaciones = _una_por_lugar(res.violaciones)

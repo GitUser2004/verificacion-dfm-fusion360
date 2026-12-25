@@ -15,6 +15,8 @@ def extraer(diseno, c, eje=(0, 0, 1)):
     ctx = {'radios_internos': [], 'agujeros': [], 'cavidades': [], 'no_medido': [],
            'topologia': {
                'cuerpos': len(solidos),
+               'sin_unir': len(solidos) > 1 and c.falta_unir(diseno, solidos),
+               'vacio': not solidos and not any(b.isSolid for k in diseno.allComponents for b in k.bRepBodies),
                'vacios': sum(1 for b in solidos for s in b.shells if s.isVoid),
                # la punta de un cono es una arista degenerada legítima
                'no_variedad': sum(1 for b in solidos for a in b.edges
@@ -22,18 +24,21 @@ def extraer(diseno, c, eje=(0, 0, 1)):
     if not solidos:
         return ctx
     cuerpo, arriba = solidos[0], c.vector_unitario(eje)
-    _esquinas_vivas(ctx, cuerpo, arriba, c)
+    _esquinas_vivas(ctx, diseno, cuerpo, arriba, c)
     _cilindros(ctx, cuerpo, arriba, c)
     _cavidades(ctx, diseno, cuerpo, arriba, c)
     return ctx
 
 
-def _esquinas_vivas(ctx, cuerpo, arriba, c):
+def _esquinas_vivas(ctx, diseno, cuerpo, arriba, c):
     largo = {a.tempId: a.length for a in cuerpo.concaveEdges}
     vivas, _ = c.revisar_esquinas_vivas(cuerpo, arriba, {'radio_herr_mm': 0})   # devuelve todas
+    terminadas, fallo = c.caras_de_terminacion(diseno) if vivas else (set(), False)
     for v in vivas:
+        # Entre caras de un corte, quizá falta el redondeo. Si las hizo un redondeo, no cupo (error silencioso 15).
         ctx['radios_internos'].append({'radio_mm': 0.0, 'profundidad_mm': c.mm(largo[v['arista']]),
-                                       'caras': v['caras'], 'donde': v['ubicacion_mm']})
+                                       'caras': v['caras'], 'donde': v['ubicacion_mm'],
+                                       'sin_redondear': not fallo and terminadas.isdisjoint(v['caras'])})
 
 
 def _cilindros(ctx, cuerpo, arriba, c):
@@ -63,7 +68,7 @@ def _centro(caras, c):
 def _cavidades(ctx, diseno, cuerpo, arriba, c):
     cara = {f.tempId: f for f in cuerpo.faces}
     de_agujero = {i for a in ctx['agujeros'] for i in a['caras']}
-    _, datos = c.revisar_cavidades_por_operacion(diseno, arriba, {'relacion_max': float('inf')})
+    _, datos = c.revisar_cavidades_por_operacion(diseno, arriba, {'relacion_max': float('inf')}, cuerpo)
     for fila in datos['cavidades']:
         if fila.get('nota') or not fila.get('ancho_mm'):
             ctx['no_medido'].append({'operacion': fila['operacion'], 'motivo': fila.get('nota') or 'ancho cero'})

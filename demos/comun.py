@@ -194,6 +194,44 @@ def entidades_del_historial(diseno):
     return salida
 
 
+def hace_cuerpos_aparte(entidad, nacen):
+    """¿La operación que creó estos cuerpos los quería aparte? Sí, si es un
+    «Nuevo cuerpo» o si copió cuerpos. No, si es un corte, una unión o su copia."""
+    tipo = tipo_corto(entidad)
+    if tipo == 'MirrorFeature':
+        # [CALCULO] No dice qué copió. Si dejó caras en un cuerpo que ya estaba, copió un corte.
+        return all(c.body in nacen for c in entidad.faces)                               # [FUSION]
+    if tipo.endswith('PatternFeature'):
+        return entidad.patternEntityType == adsk.fusion.PatternEntityTypes.BodiesPatternType  # [FUSION]
+    return seguro(lambda: entidad.operation) == adsk.fusion.FeatureOperations.NewBodyFeatureOperation
+
+
+def falta_unir(diseno, cuerpos):
+    """True si todos los cuerpos se hicieron aparte a propósito: quizá solo
+    falta unirlos. Si no, un corte partió la pieza o una unión no llegó a tocar."""
+    # [CALCULO] Lo creó la primera operación que lo lista en Feature.bodies [FUSION].
+    faltan = list(cuerpos)
+    for _, _, entidad in entidades_del_historial(diseno):
+        suyos = seguro(lambda: list(entidad.bodies), [])
+        nacen = [c for c in faltan if c in suyos]
+        if nacen and not hace_cuerpos_aparte(entidad, nacen):
+            return False
+        faltan = [c for c in faltan if c not in nacen]
+    return not faltan
+
+
+def caras_de_terminacion(diseno):
+    """(tempId de las caras que hicieron los redondeos y chaflanes, si alguno falló)."""
+    caras, fallo = set(), False
+    estados = adsk.fusion.FeatureHealthStates
+    for _, item, entidad in entidades_del_historial(diseno):
+        if tipo_corto(entidad) in ('FilletFeature', 'ChamferFeature'):
+            caras.update(seguro(lambda: [c.tempId for c in entidad.faces], []))               # [FUSION]
+            fallo = fallo or item.healthState in (estados.WarningFeatureHealthState,          # [FUSION]
+                                                  estados.ErrorFeatureHealthState)
+    return caras, fallo
+
+
 # ----------------------------------------------------------- trazabilidad
 
 def origen_de_caras(diseno):
@@ -480,9 +518,10 @@ def revisar_cilindros(cuerpo, arriba, cfg):
     return violaciones, datos
 
 
-def revisar_cavidades_por_operacion(diseno, arriba, cfg):
+def revisar_cavidades_por_operacion(diseno, arriba, cfg, cuerpo=None):
     """Relación de aspecto usando el árbol de operaciones: cada extrusión de
-    corte ya ES una cavidad, no hay que reconocerla sobre la B-Rep."""
+    corte ya ES una cavidad, no hay que reconocerla sobre la B-Rep. Con
+    'cuerpo', mide solo lo que cada corte dejó en él."""
     violaciones = []
     cavidades = []
     k = indice_eje(arriba)
@@ -495,6 +534,11 @@ def revisar_cavidades_por_operacion(diseno, arriba, cfg):
         if not laterales:
             cavidades.append({'operacion': item.name, 'nota': 'sin caras laterales legibles'})
             continue
+        if cuerpo:
+            laterales = [c for c in laterales if c.body == cuerpo]          # [FUSION] BRepFace.body
+            if not laterales:
+                cavidades.append({'operacion': item.name, 'nota': 'está en otro cuerpo'})
+                continue
         # [CALCULO] Caja que envuelve las paredes del corte.
         caja = laterales[0].boundingBox.copy()
         for cara in laterales[1:]:

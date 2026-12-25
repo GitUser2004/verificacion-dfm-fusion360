@@ -3,10 +3,13 @@
 Cada medición lee el contexto; ninguna importa Fusion. Forma del contexto
 (lo arma extractor.py desde Fusion, o los tests):
 
-  radios_internos: [{radio_mm, profundidad_mm, caras, donde}]   (esquina viva = radio 0)
+  radios_internos: [{radio_mm, profundidad_mm, caras, donde, sin_redondear}]   (esquina viva = radio 0)
   cavidades:       [{operacion, profundidad_mm, ancho_mm, caras, donde}]
   agujeros:        [{diametro_mm, profundidad_mm, caras, donde}]
-  topologia:       {cuerpos, vacios, no_variedad}
+  topologia:       {cuerpos, vacios, no_variedad, sin_unir, vacio}
+
+'sin_redondear', 'sin_unir' y 'vacio' separan lo que quizá solo falta terminar de lo que ya está mal: un redondeo
+que no cupo, un corte que partió la pieza, un sólido donde no se revisa. Si faltan, se supone lo segundo.
 
 Umbrales y fuentes: docs/validacion_reglas.md, sección 3. Donde las fuentes difieren
 hay dos niveles: aviso (recomendado) y violación (límite).
@@ -14,16 +17,21 @@ hay dos niveles: aviso (recomendado) y violación (límite).
 from .nucleo import Hallazgo, Regla
 
 
+SIN_TERMINAR = ('vacio', 'cuerpos_sin_unir')
+
+
 def topologia(ctx):
     t = ctx['topologia']
-    malos = {'sin_cuerpo': int(t['cuerpos'] == 0), 'cuerpos_de_mas': t['cuerpos'] - 1, 'vacios_internos': t['vacios'],
-             'aristas_no_variedad': t['no_variedad']}
-    return [Hallazgo(n, extra={'tipo': tipo}) for tipo, n in malos.items() if n > 0]
+    malos = {'vacio' if t.get('vacio') else 'sin_cuerpo': int(t['cuerpos'] == 0),
+             'cuerpos_sin_unir' if t.get('sin_unir') else 'cuerpos_de_mas': t['cuerpos'] - 1,
+             'vacios_internos': t['vacios'], 'aristas_no_variedad': t['no_variedad']}
+    return [Hallazgo(n, extra={'tipo': tipo}, sin_terminar=tipo in SIN_TERMINAR) for tipo, n in malos.items() if n > 0]
 
 
 def radios_internos(ctx):
     return [Hallazgo(r['radio_mm'], r.get('caras', ()), r.get('donde'),
-                     {'profundidad_mm': r['profundidad_mm']}) for r in ctx['radios_internos']]
+                     {'profundidad_mm': r['profundidad_mm']}, r.get('sin_redondear', False))
+            for r in ctx['radios_internos']]
 
 
 def cavidades(ctx):

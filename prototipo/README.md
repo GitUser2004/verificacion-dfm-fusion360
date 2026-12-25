@@ -3,8 +3,8 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 35 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
-python test_sesion.py         # 29 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 39 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
+python test_sesion.py         # 34 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
@@ -53,10 +53,17 @@ En Fusion: Shift+S > Add-Ins > "+" > elegir la carpeta `prototipo/VerificadorDFM
    Es un solo paso de Ctrl+Z.
 5. **Revertir.** Devuelve el valor y compara la huella de la pieza, porque en Fusion el mismo valor no
    garantiza la misma pieza (demo 09).
-
-6. **Umbrales.** El panel muestra cada umbral con su fuente. El diseñador escribe su herramienta o su criterio
+6. **Revisión final.** Mientras se modela, lo que quizá solo falta terminar sale como **pendiente**, en gris: una
+   esquina sin redondear, cuerpos sin unir o el documento vacío. Este botón, para cuando la pieza está lista, lo
+   cuenta como violación. Si después se cambia algo, vuelve a la revisión normal.
+7. **Umbrales.** El panel muestra cada umbral con su fuente. El diseñador escribe su herramienta o su criterio
    («uso una fresa de 4 mm con 12 mm de alcance y agujeros de hasta 8 diámetros»), ve el cambio propuesto y su
    efecto en la pieza, y lo aprueba. Queda en `VerificadorDFM/ajustes.json`, por perfil, y se puede volver atrás.
+
+Pendiente no es lo mismo que mal hecho. Siguen siendo violación, aunque se parezcan: la esquina viva que deja un
+redondeo que no cupo o falló, la pieza que un corte partió en dos, la unión que no llegó a tocar y el sólido que está
+dentro de otro componente, donde no se revisa. Se distinguen por la operación que hizo las caras o creó el cuerpo (demo 22).
+Y una corrección nunca puede dejar una esquina viva, ni siquiera como pendiente.
 
 Los parámetros con fórmula (`d1 / 2`) no se tocan. Una esquina viva no tiene parámetro: se aconseja el
 redondeo. En `VerificadorDFM/config.json` se eligen el perfil, el modelo (`respaldo`,
@@ -198,9 +205,12 @@ python demos/puente.py 18_verificador.py paso=abrir # una pieza de prueba con el
 
 Limitaciones encontradas:
 
-- **Avisa de lo que todavía no está terminado.** Una caja recién cortada sale como violación hasta que se redondea, y
-  un documento vacío también. Con los redondeos al final hubo algún aviso así a la vista en 17 de 30 pasos, y esperar una
-  operación no lo arregla: ver [Avisos pasajeros](../README.md#avisos-pasajeros).
+- **Una esquina olvidada se da por error recién en la revisión final.** Hasta entonces está a la vista como pendiente,
+  porque no hay cómo saber si se olvidó o si falta: ver [Avisos pasajeros](../README.md#avisos-pasajeros).
+- **Con cuerpos sin unir revisa solo el primero**, y lo dice.
+- **La copia reflejada de un saliente que cae fuera de la pieza** sale como cuerpo sin unir, y es un error: Fusion no dice
+  qué copió una simetría sin mover el marcador. La revisión final sí la cuenta como violación (demo 22).
+- **Sin historial (modelado directo) no revisa**: el panel muestra el error.
 - **Un solo eje de herramienta.** Lo que no entra por ese eje no se mide, así que "ninguna regla violada" no
   significa que la pieza esté bien. En una de NIST (493 caras) no salió nada por ese motivo o por otro sin
   revisar.
@@ -223,7 +233,6 @@ Frente al perfil del proyecto:
 
 Por hacer:
 
-- separar lo que quizá solo falta terminar (esquina viva, documento vacío, cuerpos sin unir) de lo que ya está mal;
 - las cotas que no se cumplen (error 16 del README principal), que ya tienen detector;
 - más casos con dos o más candidatos, para saber si el modelo aporta algo al elegir el parámetro;
 - que el motor trate como recomendación lo que se escribe con «sugiero», «lo ideal» o «preferiría»: hoy solo avisa de

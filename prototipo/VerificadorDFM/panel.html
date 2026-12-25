@@ -11,12 +11,14 @@
     outline: 2px solid #0a62c9; outline-offset: 1px; }
   button:disabled { opacity: .55; cursor: default; }
   button.principal { background: #0a62c9; border-color: #0a62c9; color: #fff; }
-  #barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   #mensaje { margin: 8px 0; font-weight: 600; }
   .item { border: 1px solid #ddd; border-left: 4px solid #b7791f; padding: 6px 8px; margin-bottom: 6px; }
   .item.violacion { border-left-color: #c81e1e; }
+  .item.pendiente { border-left-color: #8a8a8a; }
   .nivel { font-size: 11px; font-weight: 600; color: #8a5a10; }
   .violacion .nivel { color: #c81e1e; }
+  .pendiente .nivel { color: #5a5a5a; }
   .suave { color: #5a5a5a; font-size: 12px; }
   .botones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .consejo { margin: 6px 0; padding: 6px 8px; background: #f1f6fd; }
@@ -33,6 +35,7 @@
 <body>
 <div id="barra">
   <button id="revisar">Revisar ahora</button>
+  <button id="final" title="Cuenta lo pendiente como violación. Úsala cuando termines la pieza.">Revisión final</button>
   <label><input type="checkbox" id="auto"> Automático</label>
 </div>
 <div id="mensaje" role="status">Cargando…</div>
@@ -80,6 +83,7 @@ function pintarConsejo(e) {
 }
 
 const NIVEL = {violacion: 'límite', aviso: 'aviso'};
+const ETIQUETA = {violacion: 'Violación', aviso: 'Aviso', pendiente: 'Pendiente'};
 
 function pintarConfig(e) {
   const c = e.config, caja = nodo('div', 'consejo');
@@ -136,7 +140,7 @@ function pintar(e) {
   if (aplicada) $('general').append(pintarConsejo(e));
   e.items.forEach((v, i) => {
     const caja = nodo('div', 'item ' + v.nivel);
-    caja.append(nodo('div', 'nivel', v.nivel === 'violacion' ? 'Violación' : 'Aviso'), nodo('div', '', v.texto));
+    caja.append(nodo('div', 'nivel', ETIQUETA[v.nivel]), nodo('div', '', v.texto));
     const detalle = [v.detalle, v.operacion, v.veces > 1 && v.veces + ' lugares'].filter(Boolean).join(' · ');
     if (detalle) caja.append(nodo('div', 'suave', detalle));
     const fila = nodo('div', 'botones');
@@ -162,6 +166,7 @@ window.fusionJavaScriptHandler = {
 };
 
 $('revisar').onclick = () => enviar('revisar');
+$('final').onclick = () => enviar('revision_final');
 $('interpretar').onclick = () => { if ($('texto').value.trim()) enviar('configurar', {texto: $('texto').value}); };
 $('auto').onchange = ev => enviar('automatico', {activo: ev.target.checked});
 (function listo() {
