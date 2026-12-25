@@ -66,3 +66,9 @@ class Haiku(Modelo):
         if r.stop_reason != 'end_turn':
             raise RuntimeError('stop_reason ' + str(r.stop_reason))
         return json.loads(next(b.text for b in r.content if b.type == 'text'))
+
+
+def crear(nombre):
+    """'respaldo', 'haiku', 'ollama:<modelo>' o 'lmstudio:<modelo>'."""
+    clase, _, arg = nombre.partition(':')
+    return {'respaldo': Respaldo, 'ollama': Ollama, 'lmstudio': LMStudio, 'haiku': Haiku}[clase](*([arg] if arg else []))

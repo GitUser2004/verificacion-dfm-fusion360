@@ -1,0 +1,11 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "3b7e5c02-94d1-4f6a-8a2e-6c0d9f1b7e58",
+  "author": "",
+  "description": { "": "Verifica reglas de fresado de 3 ejes durante el modelado y aconseja correcciones" },
+  "version": "0.1",
+  "runOnStartup": false,
+  "supportedOS": "windows",
+  "editEnabled": true
+}

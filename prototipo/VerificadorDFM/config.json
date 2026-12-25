@@ -1,0 +1,6 @@
+{
+  "perfil": "haas_referencia",
+  "modelo": "respaldo",
+  "eje": [0, 0, 1],
+  "pausa_ms": 1500
+}

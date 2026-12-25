@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+  body { font: 13px/1.4 "Segoe UI", sans-serif; margin: 10px; background: #fff; color: #222; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid #bbb; border-radius: 3px; background: #f6f6f6; cursor: pointer; }
+  button:hover { background: #e8f0fe; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #0a62c9; outline-offset: 1px; }
+  button.principal { background: #0a62c9; border-color: #0a62c9; color: #fff; }
+  #barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #mensaje { margin: 8px 0; font-weight: 600; }
+  .item { border: 1px solid #ddd; border-left: 4px solid #b7791f; padding: 6px 8px; margin-bottom: 6px; }
+  .item.violacion { border-left-color: #c81e1e; }
+  .nivel { font-size: 11px; font-weight: 600; color: #8a5a10; }
+  .violacion .nivel { color: #c81e1e; }
+  .suave { color: #5a5a5a; font-size: 12px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .consejo { margin-top: 6px; padding: 6px 8px; background: #f1f6fd; }
+</style>
+</head>
+<body>
+<div id="barra">
+  <button id="revisar">Revisar ahora</button>
+  <label><input type="checkbox" id="auto"> Automático</label>
+</div>
+<div id="mensaje" role="status">Cargando…</div>
+<div id="general"></div>
+<div id="lista"></div>
+<div id="pie" class="suave"></div>
+<script>
+const $ = id => document.getElementById(id);
+const enviar = (accion, datos) => adsk.fusionSendData(accion, JSON.stringify(datos || {}));
+
+// Todo entra como texto: los nombres de operaciones y parámetros los escribe el usuario.
+function nodo(etiqueta, clase, texto) {
+  const n = document.createElement(etiqueta);
+  if (clase) n.className = clase;
+  if (texto) n.textContent = texto;
+  return n;
+}
+function boton(texto, accion, datos, clase) {
+  const b = nodo('button', clase, texto);
+  b.onclick = () => { b.disabled = true; enviar(accion, datos); setTimeout(() => { b.disabled = false; }, 800); };
+  return b;
+}
+
+function pintarConsejo(e) {
+  const c = e.consejo, caja = nodo('div', 'consejo');
+  caja.append(nodo('div', '', c.texto));
+  if (c.fase === 'propuesta') {
+    caja.append(nodo('div', 'suave', c.explicacion));
+    if (c.avisos.length) caja.append(nodo('div', 'suave', 'Deja avisos nuevos: ' + c.avisos.join(', ').replaceAll('_', ' ')));
+    caja.append(nodo('div', 'suave', 'Elegido por: ' + (c.fuente === 'respaldo' || c.fuente === 'Respaldo' ? 'motor' : c.fuente)));
+    const fila = nodo('div', 'botones');
+    fila.append(boton('Aplicar', 'aplicar', {revision: e.revision}, 'principal'));
+    caja.append(fila);
+  }
+  return caja;
+}
+
+function pintar(e) {
+  $('auto').checked = e.auto;
+  $('mensaje').textContent = e.mensaje;
+  $('general').replaceChildren();
+  $('lista').replaceChildren();
+  if (e.reversible) {
+    const fila = nodo('div', 'botones');
+    fila.append(boton('Revertir ' + e.reversible, 'revertir'));
+    $('general').append(fila, nodo('br'));
+  }
+  const aplicada = e.consejo && e.consejo.fase === 'aplicada';
+  if (aplicada) $('general').append(pintarConsejo(e));
+  e.items.forEach((v, i) => {
+    const caja = nodo('div', 'item ' + v.nivel);
+    caja.append(nodo('div', 'nivel', v.nivel === 'violacion' ? 'Violación' : 'Aviso'), nodo('div', '', v.texto));
+    const detalle = [v.detalle, v.operacion, v.veces > 1 && v.veces + ' lugares'].filter(Boolean).join(' · ');
+    if (detalle) caja.append(nodo('div', 'suave', detalle));
+    const fila = nodo('div', 'botones');
+    if (v.caras) fila.append(boton('Señalar', 'senalar', {revision: e.revision, i}));
+    const consejo = boton('Aconsejar', 'aconsejar', {revision: e.revision, i});
+    consejo.title = 'Prueba cambios pequeños en los parámetros y los devuelve a su valor';
+    fila.append(consejo);
+    caja.append(fila);
+    if (e.consejo && !aplicada && e.consejo.i === i) caja.append(pintarConsejo(e));
+    $('lista').append(caja);
+  });
+  const pie = [];
+  if (e.no_medido.length) pie.push('Sin medir: ' + e.no_medido.map(n => n.operacion + ' (' + n.motivo + ')').join('; '));
+  if (e.ms !== null) pie.push('Revisado en ' + e.ms + ' ms');
+  $('pie').textContent = pie.join(' · ');
+}
+
+window.fusionJavaScriptHandler = {
+  handle(accion, datos) {
+    if (accion === 'estado') pintar(JSON.parse(datos));
+    return 'OK';
+  }
+};
+
+$('revisar').onclick = () => enviar('revisar');
+$('auto').onchange = ev => enviar('automatico', {activo: ev.target.checked});
+(function listo() {
+  if (!window.adsk) { setTimeout(listo, 50); return; }
+  enviar('revisar');
+})();
+</script>
+</body>
+</html>

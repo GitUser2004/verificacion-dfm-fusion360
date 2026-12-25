@@ -16,7 +16,7 @@ import os
 import sys
 
 from agente.asesor import asesorar
-from agente.modelos import Haiku, LMStudio, Ollama, Respaldo
+from agente.modelos import crear
 
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'salidas', '08_procesos.json')
 
@@ -47,11 +47,6 @@ def resumen(filas):
     return {'casos': len(filas), 'aciertos': ok(filas),
             'con_eleccion': len(con_eleccion), 'aciertos_con_eleccion': ok(con_eleccion),
             'cayeron_en_respaldo': sum(f['fuente'] == 'respaldo' for f in filas)}
-
-
-def crear(nombre):
-    clase, _, arg = nombre.partition(':')
-    return {'respaldo': Respaldo, 'ollama': Ollama, 'lmstudio': LMStudio, 'haiku': Haiku}[clase](*([arg] if arg else []))
 
 
 if __name__ == '__main__':

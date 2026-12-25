@@ -1,5 +1,8 @@
 # Exploración de la API de Fusion 360
 
+> La primera versión del verificador (add-in, motor y asesor) está en [prototipo/](prototipo/README.md).
+> Este archivo documenta la exploración que la sustenta.
+
 Demos para responder, con código que corre dentro de Fusion, qué puede detectar
 la API durante el modelado paramétrico y qué no. Resultados medidos el
 16-nov-2026 con Fusion 2706.1.17 sobre las dos piezas semilla de este proyecto;

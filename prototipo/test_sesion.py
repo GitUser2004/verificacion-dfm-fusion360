@@ -1,0 +1,362 @@
+"""Pruebas de la sesión completa, sin Fusion:  python test_sesion.py
+
+La pieza es un doble paramétrico (una caja redondeada), pero el rastreo por
+sensibilidad y la corrección son los de demos/procesos.py, sin cambios.
+"""
+import os
+import sys
+import threading
+import time
+from types import SimpleNamespace as N
+from unittest.mock import MagicMock
+
+for _m in ('adsk', 'adsk.core', 'adsk.fusion'):   # demos/comun.py los importa al cargarse
+    sys.modules.setdefault(_m, MagicMock())
+
+from agente.modelos import Modelo, Respaldo
+from motor.catalogo import umbrales_fresado
+from sesion import Verificador, cargar_comun, es_directo
+
+DEMOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'demos')
+U = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}]}})
+
+
+class Parametro:
+    """Como en Fusion: value en cm, expression en texto, y asignar uno cambia el otro."""
+
+    def __init__(self, diseno, nombre, mm, comentario='', formula=None):
+        self.diseno, self.name, self.comment, self.unit = diseno, nombre, comentario, 'mm'
+        self._v, self._formula = mm / 10, formula
+
+    value = property(lambda s: s._v)
+
+    @value.setter
+    def value(self, cm):
+        self._v, self._formula = cm, None
+        self.diseno.recalcular()
+
+    @property
+    def expression(self):
+        return self._formula or '{:.6g} mm'.format(self._v * 10)
+
+    @expression.setter
+    def expression(self, texto):
+        self.value = float(texto.split()[0]) / 10
+
+
+class Lista(list):
+    def itemByName(self, nombre):
+        return next((p for p in self if p.name == nombre), None)
+
+
+class Diseno:
+    """Caja redondeada. 'medidas' convierte los parámetros (mm) en contexto del motor."""
+
+    def __init__(self, medidas, **parametros):
+        self.medidas, self.revision, self.memoria = medidas, 0, 0
+        self.userParameters = Lista(Parametro(self, n, v, 'comentario de ' + n) for n, v in parametros.items())
+        self.parentDocument, self.timeline = N(name='Pieza'), N(markerPosition=3)
+        self.unitsManager = N(formatInternalValue=lambda v, u, con: '{:.6g} {}'.format(v * 10, u))
+
+    def recalcular(self):
+        self.revision += 1
+
+    @property
+    def rootComponent(self):
+        return N(bRepBodies=[N(revisionId=self.revision,
+                               faces=[N(tempId=i, entityToken='cara{}'.format(i)) for i in range(4)])])
+
+    def valores(self):
+        return {p.name: p.value * 10 for p in self.userParameters}
+
+
+def caja(v):
+    radio, fondo, ancho = v['radio'], v['fondo'], v['ancho']
+    return {'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}, 'agujeros': [], 'no_medido': [],
+            'radios_internos': [{'radio_mm': radio, 'profundidad_mm': fondo, 'caras': [i], 'donde': [i * 20, 0, 0]}
+                                for i in range(4)],
+            'cavidades': [{'operacion': 'Caja', 'profundidad_mm': fondo, 'ancho_mm': ancho, 'caras': [0, 1],
+                           'donde': [0, 0, 0]}]}
+
+
+class Banco:
+    """Hace de add-in: 'despertar' marca el evento y 'correr' es el hilo principal."""
+
+    def __init__(self, diseno, modelo=None, cerca=(), **opciones):
+        self.diseno, self.pintados, self.ocupado, self.hay = diseno, 0, False, threading.Event()
+        c = cargar_comun(DEMOS)
+        c.rastrear_por_caras = lambda d, v: {'parametros_de_usuario': list(cerca)}
+        c.aviso_de_fusion = lambda d: []
+        c.huella_del_diseno = lambda d: (tuple(d.valores().values()), d.memoria)
+        self.v = Verificador(c, U, modelo or Respaldo(), lambda: self.diseno, self.pintar, self.hay.set,
+                             libre=lambda: not self.ocupado,
+                             extraer=lambda d, c, eje: d.medidas(d.valores()), **opciones)
+        self.hacer('revisar')
+
+    def pintar(self, estado):
+        import json
+        json.dumps(estado)   # el panel lo recibe como JSON
+        self.pintados += 1
+
+    def hacer(self, tarea, **datos):
+        self.v.encolar(tarea, **datos)
+        self.v.atender()
+
+    def aconsejar(self, i=0):
+        self.hacer('aconsejar', revision=self.e['revision'], i=i)
+
+    def esperar(self, *fases):
+        fin = time.time() + 5
+        while time.time() < fin:
+            self.v.atender()
+            if self.e['consejo'] and self.e['consejo']['fase'] in fases:
+                return self.e['consejo']
+            self.hay.wait(0.05)
+            self.hay.clear()
+        raise AssertionError('no llegó {}: {}'.format(fases, self.e['consejo']))
+
+    e = property(lambda s: s.v.estado)
+
+
+def probar(diseno=None, **kw):
+    return Banco(diseno or Diseno(caja, radio=1.0, fondo=15.0, ancho=30.0), **kw)
+
+
+def test_ciclo_completo():
+    b = probar()
+    d = b.diseno
+    item, = b.e['items']   # las cuatro esquinas iguales son una sola entrada
+    assert (item['regla'], item['veces'], b.e['mensaje']) == ('radio_herramienta', 4, '4 violaciones, 0 avisos')
+    assert b.v.tokens(b.e['revision'], 0) == ['cara0', 'cara1', 'cara2', 'cara3']
+    b.aconsejar()
+    c = b.esperar('propuesta')
+    assert c['parametro'] == 'radio' and c['de'] == '1 mm' and c['avisos'] == ['radio_recomendado']
+    assert d.valores() == {'radio': 1.0, 'fondo': 15.0, 'ancho': 30.0}   # proponer no deja nada cambiado
+    b.hacer('aplicar', revision=b.e['revision'])
+    assert b.e['consejo']['fase'] == 'aplicada' and d.valores()['radio'] >= 3
+    assert {i['nivel'] for i in b.e['items']} == {'aviso'} and b.e['reversible'] == 'radio a 1 mm'
+    b.hacer('revertir')
+    assert d.valores()['radio'] == 1.0 and b.e['mensaje'].startswith('Revertido') and not b.e['reversible']
+    b.v.cerrar()
+
+
+def test_corrige_hasta_el_limite_mas_exigente():
+    b = probar(Diseno(caja, radio=1.0, fondo=19.0, ancho=30.0))   # la fresa pide 3; un sexto del fondo, 3.17
+    b.aconsejar()
+    assert float(b.esperar('propuesta')['a'].split()[0]) > 19 / 6
+    b.v.cerrar()
+
+
+class Elige(Modelo):
+    def __init__(self, nombre):
+        self.nombre, self.pedidos = nombre, []
+
+    def pedir(self, sistema, pedido, esquema):
+        self.pedidos.append(pedido)
+        return {'parametro': self.nombre, 'explicacion': 'porque sí'}
+
+
+def test_el_motor_descarta_la_eleccion_que_rompe_otra_regla():
+    def medidas(v):   # bajar el fondo por debajo de 24 parte la pieza
+        return dict(caja(v), topologia={'cuerpos': 1 if v['fondo'] >= 24 else 2, 'vacios': 0, 'no_variedad': 0})
+    modelo = Elige('fondo')
+    b = probar(Diseno(medidas, radio=4.0, fondo=26.0, ancho=5.9), modelo=modelo)
+    i = next(i for i, x in enumerate(b.e['items']) if x['regla'] == 'radio_limite')
+    b.v._sensibilidad = lambda d, v, f=b.v._sensibilidad: f(d, v) + [
+        {'parametro': 'fondo', 'efecto': 'mueve', 'cambio': -1.0, 'delta_interno': 1.0, 'por_1pct': -0.1}]
+    b.aconsejar(i)
+    c = b.esperar('propuesta')
+    assert c['parametro'] == 'radio' and c['fuente'] == 'motor' and 'fondo' in c['explicacion']
+    assert modelo.pedidos[0]['candidatos'][0]['comentario'] == 'comentario de radio'
+    b.v.cerrar()
+
+
+def test_eleccion_del_modelo_valida():
+    b = probar(Diseno(lambda v: dict(caja(v), radios_internos=[]), radio=5.0, fondo=19.0, ancho=4.0),
+               modelo=Elige('ancho'))
+    assert [i['regla'] for i in b.e['items']] == ['ancho_ranura', 'relacion_cavidad']
+    b.aconsejar(1)   # dos culpables igual de válidos: fondo y ancho
+    c = b.esperar('propuesta')
+    assert sorted(c['candidatos']) == ['ancho', 'fondo'] and c['parametro'] == 'ancho' and c['fuente'] == 'Elige'
+    b.v.cerrar()
+
+
+def test_consejo_viejo_se_descarta_si_la_pieza_cambia():
+    suelta = threading.Event()
+
+    class Espera(Modelo):
+        def pedir(self, *a):
+            suelta.wait(5)
+            return {'parametro': 'radio', 'explicacion': ''}
+    b = probar(modelo=Espera())
+    b.aconsejar()
+    assert b.e['consejo']['fase'] == 'pensando'
+    b.diseno.userParameters.itemByName('radio').expression = '2 mm'   # el diseñador sigue trabajando
+    b.v.quiza_cambio()
+    b.v.atender()
+    suelta.set()
+    time.sleep(0.1)
+    b.v.atender()
+    assert b.e['consejo'] is None and b.diseno.valores()['radio'] == 2.0
+    b.v.cerrar()
+
+
+def test_boton_viejo_no_hace_nada():
+    b = probar()
+    vieja = b.e['revision']
+    b.hacer('revisar')
+    b.hacer('aconsejar', revision=vieja, i=0)
+    assert b.e['consejo'] is None and b.v.tokens(vieja, 0) == [] and b.v.tokens(b.e['revision'], 99) == []
+    b.v.cerrar()
+
+
+def test_con_un_comando_activo_no_toca_la_pieza():
+    b = probar()
+    antes, b.ocupado = b.diseno.revision, True
+    b.aconsejar()
+    assert b.diseno.revision == antes and 'comando activo' in b.e['mensaje']
+    b.v.cerrar()
+
+
+def test_avisa_si_la_pieza_no_vuelve():
+    b = probar()
+
+    def recalcular(d=b.diseno):   # como en la demo 09: el boceto salta y no regresa
+        d.revision += 1
+        d.memoria = 1
+    b.diseno.recalcular = recalcular
+    b.aconsejar()
+    assert b.e['mensaje'].startswith('ATENCIÓN') and b.e['consejo'] is None
+    b.v.cerrar()
+
+
+def test_no_revierte_lo_que_el_usuario_cambio_despues():
+    b = probar()
+    b.aconsejar()
+    b.esperar('propuesta')
+    b.hacer('aplicar', revision=b.e['revision'])
+    b.diseno.userParameters.itemByName('radio').expression = '5 mm'
+    b.hacer('revertir')
+    assert b.diseno.valores()['radio'] == 5.0 and 'No revertí' in b.e['mensaje']
+    b.v.cerrar()
+
+
+def test_al_aplicar_si_fusion_avisa_se_deshace():
+    b = probar()
+    b.aconsejar()
+    b.esperar('propuesta')
+    b.v.c.aviso_de_fusion = lambda d: ['Redondeo Error']
+    b.hacer('aplicar', revision=b.e['revision'])
+    assert b.e['consejo']['fase'] == 'error' and b.diseno.valores()['radio'] == 1.0 and not b.e['reversible']
+    b.v.cerrar()
+
+
+def test_formulas_y_esquinas_vivas():
+    assert es_directo('3 mm') and es_directo('45 deg') and es_directo('-2,5') and es_directo('10')
+    assert not es_directo('d1 / 2') and not es_directo('fondo') and not es_directo('3 mm + 1 mm')
+    d = Diseno(caja, radio=1.0, fondo=15.0, ancho=30.0)
+    d.userParameters.itemByName('radio')._formula = 'fondo / 15'
+    b = probar(d)
+    b.aconsejar()
+    assert b.e['consejo']['fase'] == 'sin_parametro' and d.revision > 0
+    assert d.userParameters.itemByName('radio').expression == 'fondo / 15'
+    b.v.cerrar()
+    b = probar(Diseno(caja, radio=0.0, fondo=15.0, ancho=30.0))
+    b.aconsejar()
+    assert 'redondeo de al menos R3' in b.e['consejo']['texto'] and b.diseno.revision == 0
+    b.v.cerrar()
+
+
+def test_automatico_se_pausa_si_tarda_y_sin_diseno():
+    b = probar(pausa_ms=-1)
+    assert b.e['auto'] is False and 'revisión manual' in b.e['mensaje']
+    b.diseno.recalcular()
+    b.v.quiza_cambio()
+    assert not b.v._cola
+    b.diseno = None
+    b.hacer('revisar')
+    assert b.e['items'] == [] and 'Abre un diseño' in b.e['mensaje']
+    b.v.cerrar()
+
+
+def test_solo_revisa_si_algo_cambio_y_un_fallo_no_lo_mata():
+    b = probar()
+    b.v.quiza_cambio()
+    assert not b.v._cola
+    b.diseno.medidas = lambda v: 1 / 0
+    b.diseno.recalcular()
+    b.v.quiza_cambio()
+    b.v.atender()
+    assert 'Error en revisar' in b.e['mensaje']
+    b.diseno.medidas = caja
+    b.hacer('revisar')
+    assert len(b.e['items']) == 1
+    b.v.cerrar()
+
+
+def test_textos_de_todas_las_reglas():
+    ctx = {'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}, 'no_medido': [],
+           'radios_internos': [{'radio_mm': r, 'profundidad_mm': f} for r, f in ((0, 9), (1, 9), (4, 25), (4, 20))],
+           'agujeros': [{'diametro_mm': 3, 'profundidad_mm': f} for f in (28, 31)],
+           'cavidades': [{'operacion': 'R', 'profundidad_mm': 26, 'ancho_mm': a} for a in (4, 6)]}
+    b = probar(Diseno(lambda v: ctx))
+    vistas = {i['regla'] for i in b.e['items']}
+    from sesion import TEXTOS, TOPOLOGIA
+    assert vistas == set(TEXTOS)
+    b.diseno.medidas = lambda v: dict(ctx, topologia={'cuerpos': 2, 'vacios': 1, 'no_variedad': 1})
+    b.hacer('revisar')
+    assert len(b.e['items']) == 3 and 'Corrige la topología' in b.e['mensaje'] and len(TOPOLOGIA) == 4
+    b.aconsejar()
+    assert b.e['consejo']['fase'] == 'sin_parametro'
+    b.v.cerrar()
+
+
+def test_el_addin_arranca_atiende_y_se_detiene():
+    """Con un Fusion simulado: atrapa errores de conexión, no reemplaza probarlo en Fusion."""
+    import importlib.util
+    core = sys.modules['adsk'].core = sys.modules['adsk.core']
+    for n in ('HTMLEventHandler', 'CommandEventHandler', 'CustomEventHandler', 'CommandCreatedEventHandler',
+              'ApplicationCommandEventHandler', 'DocumentEventHandler'):
+        setattr(core, n, type(n, (), {}))
+    for n in ('HTMLEventArgs', 'CommandCreatedEventArgs'):
+        getattr(core, n).cast = lambda a: a
+    app = core.Application.get.return_value
+    app.reset_mock()
+    app.activeDocument = None
+    ui, manejadores = app.userInterface, {}
+    ui.palettes.itemById.return_value = None
+    panel = ui.palettes.add.return_value
+    app.registerCustomEvent.return_value.add = lambda h: manejadores.update(tarea=h)
+    panel.incomingFromHTML.add = lambda h: manejadores.update(html=h)
+    ui.commandTerminated.add = lambda h: manejadores.update(comando=h)
+
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'VerificadorDFM', 'VerificadorDFM.py')
+    spec = importlib.util.spec_from_file_location('addin_de_prueba', ruta)
+    addin = importlib.util.module_from_spec(spec)
+    previos = {m: sys.modules[m] for m in list(sys.modules) if m.split('.')[0] in ('motor', 'agente', 'extractor', 'sesion')}
+    try:
+        spec.loader.exec_module(addin)
+        addin.run(None)
+        assert not ui.messageBox.called, ui.messageBox.call_args
+        ui.palettes.itemById.return_value = panel
+        manejadores['comando'].notify(None)
+        for accion, datos in (('revisar', ''), ('automatico', '{"activo": true}'), ('senalar', '{"revision": 9, "i": 0}'),
+                              ('aconsejar', '{"revision": 9, "i": 0}'), ('aplicar', '{"revision": 9}'), ('revertir', '{}')):
+            manejadores['html'].notify(N(action=accion, data=datos))
+        assert app.fireCustomEvent.call_count == 5   # señalar no cambia el modelo: va directo
+        manejadores['tarea'].notify(None)
+        assert panel.sendInfoToHTML.call_args[0][0] == 'estado'
+        assert 'Abre un' in panel.sendInfoToHTML.call_args[0][1]
+        addin.stop(None)
+        assert not app.log.called, app.log.call_args
+    finally:
+        sys.modules.update(previos)
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    pruebas = [n for n in list(globals()) if n.startswith('test_')]
+    for n in pruebas:
+        globals()[n]()
+        print('ok', n)
+    print(len(pruebas), 'pruebas')
