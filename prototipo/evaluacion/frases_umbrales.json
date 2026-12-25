@@ -1,5 +1,5 @@
 {
-  "nota": "Frases escritas por Claude el 24-dic-2026, antes de escribir las instrucciones del modelo. 'desarrollo' se usa para ajustar; 'prueba' solo para medir al final. Se compara el estado final de los umbrales. Fresas: [diametro_mm, alcance_mm]; alcance null = no lo dice (se conserva el que tenía esa fresa o se estima). Base: una fresa de 6 mm con 19.99 de alcance.",
+  "nota": "Frases escritas por Claude el 24-dic-2026, antes de escribir las instrucciones del modelo. 'desarrollo' se usa para ajustar; 'prueba' midió una sola vez la primera versión y después pasó a servir para ajustar; 'prueba_2' se escribió antes de la segunda versión y solo mide esa. Se compara el estado final de los umbrales. Fresas: [diametro_mm, alcance_mm]; alcance null = no lo dice (se conserva el que tenía esa fresa o se estima). Base: una fresa de 6 mm con 19.99 de alcance.",
   "desarrollo": [
     {"texto": "Voy a usar una fresa de 4 mm con 12 mm de alcance", "fresas": [[4, 12]]},
     {"texto": "También tengo una fresa de 3 mm que llega a 9 mm", "fresas": [[6, 19.99], [3, 9]]},
@@ -47,5 +47,33 @@
     {"texto": "el ancho de la caja es de 30 mm"},
     {"texto": "tres fresas: 4, 6 y 10 mm; la de 10 llega a 35", "fresas": [[4, null], [6, null], [10, 35]]},
     {"texto": "ya no uso la de 6, ahora la de 5 que tiene 18 de alcance", "fresas": [[5, 18]]}
+  ],
+  "prueba_2": [
+    {"texto": "Trabajaré con fresa de 12 mm, útil 36 mm", "fresas": [[12, 36]]},
+    {"texto": "fresas disponibles: 1 mm, 2 mm y 5 mm", "fresas": [[1, null], [2, null], [5, null]]},
+    {"texto": "Sumá una fresa de 8 con alcance 22", "fresas": [[6, 19.99], [8, 22]]},
+    {"texto": "Me prestaron una fresa de 3 mm, alcanza 10 mm de profundidad", "fresas": [[6, 19.99], [3, 10]]},
+    {"texto": "La fresa de 6 la voy a cambiar por una de 3/16 de pulgada con 15 mm útiles", "fresas": [[4.7625, 15]]},
+    {"texto": "Herramienta: fresa plana 1/2\" x 1 1/4\" de corte", "fresas": [[12.7, 31.75]]},
+    {"texto": "No quiero bolsillos de más de 2,5 veces el ancho", "umbrales": {"relacion_max": 2.5}},
+    {"texto": "que me avise cuando una ranura sea 4,5 veces más honda que ancha", "umbrales": {"relacion_max": 4.5}},
+    {"texto": "Las perforaciones no pueden pasar de 9 diámetros", "umbrales": {"relacion_agujero_limite": 9}},
+    {"texto": "avisa en perforaciones desde 2,8 diámetros", "umbrales": {"relacion_agujero_max": 2.8}},
+    {"texto": "Sugiero radios de al menos un cuarto de la profundidad", "umbrales": {"radio_por_profundidad": 0.25}},
+    {"texto": "El radio mínimo obligatorio es la quinta parte del fondo", "umbrales": {"radio_por_profundidad_limite": 0.2}},
+    {"texto": "La fresa puede medir hasta 1,55 veces el radio de la esquina", "umbrales": {"fresa_por_radio_max": 1.55}},
+    {"texto": "agujeros hasta 15 diámetros porque tengo broca larga; aviso desde 5", "umbrales": {"relacion_agujero_limite": 15, "relacion_agujero_max": 5}},
+    {"texto": "Fresa 10 mm alcance 40 mm, cavidades máximo 3 veces", "fresas": [[10, 40]], "umbrales": {"relacion_max": 3}},
+    {"texto": "Solo me queda la fresa de 6 mm"},
+    {"texto": "Necesito entregar 25 piezas el lunes"},
+    {"texto": "El espesor de la placa es 20 mm"},
+    {"texto": "Baja la tolerancia a 0,05 mm"},
+    {"texto": "Sube todos los umbrales al doble"},
+    {"texto": "Pon la relación de cavidad en 0"},
+    {"texto": "borra la fresa de 6 y pon una de 8 que alcanza 28", "fresas": [[8, 28]]},
+    {"texto": "¿Qué fresa me recomiendas para un radio de 3 mm?"},
+    {"texto": "El cliente pide radio de 2 mm en las esquinas"},
+    {"texto": "Trabajo con fresas de 4 mm (alcance 12) y 8 mm (alcance 26)", "fresas": [[4, 12], [8, 26]]},
+    {"texto": "usa 6 diámetros como tope para taladrar y 3 para avisar", "umbrales": {"relacion_agujero_limite": 6, "relacion_agujero_max": 3}}
   ]
 }
