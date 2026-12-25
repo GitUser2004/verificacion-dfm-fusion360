@@ -3,12 +3,12 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 16 pruebas: motor, extractor y modelos
+python test_prototipo.py      # 18 pruebas: motor, extractor y modelos
 python test_sesion.py         # 15 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
 python demo_agente.py ollama  # lo mismo con un modelo local (hay que instalar Ollama)
-python demo_agente.py lmstudio:<modelo>  # con un modelo cargado en LM Studio (lms server start)
+python demo_agente.py lmstudio:<modelo>@<puerto>  # con un modelo cargado en LM Studio (lms server start)
 ```
 
 ```
@@ -49,24 +49,49 @@ En Fusion: Shift+S > Add-Ins > "+" > elegir la carpeta `prototipo/VerificadorDFM
 
 Los parámetros con fórmula (`d1 / 2`) no se tocan. Una esquina viva no tiene parámetro: se aconseja el
 redondeo. En `VerificadorDFM/config.json` se eligen el perfil, el modelo (`respaldo`,
-`lmstudio:<modelo>`, `ollama:<modelo>`, `haiku`) y el eje de herramienta.
+`lmstudio:<modelo>@<puerto>`, `ollama:<modelo>`, `haiku`) y el eje de herramienta. Si el modelo no
+responde, el asesor usa el respaldo.
+
+## El modelo local
+
+Nemotron 3 Nano 4B (Q4_K_M, 2.84 GB, repositorio de NVIDIA) en LM Studio, sin razonamiento, en una
+RTX 4050 de 6 GB: ocupa unos 3.3 GB de memoria de video. Medido el 24-dic-2026 con los errores guardados
+de la demo 08. Solo cuentan los 7 casos con dos o más candidatos; con uno solo no se consulta al modelo.
+
+| | Aciertos de 7 | Con la lista al revés |
+|---|---|---|
+| Sin modelo (el que más mueve la medida) | 5 | 2 |
+| Nemotron 3 Nano 4B | 5 | 6 |
+
+- Elige sin dejarse llevar por el orden, pero con la lista ya ordenada por el motor **no supera al
+  respaldo**. Son 7 casos: no alcanza para decir más.
+- "Acierto" es elegir el parámetro que se cambió para romper la pieza. A veces hay otro igual de válido.
+- Las explicaciones salían al revés en 4 de 14 respuestas ("aumentar la profundidad del agujero reduce la
+  relación"). Desde que el motor le pasa la acción medida (aumentar o reducir) fueron 0 de 14. Además se
+  descarta la que contradiga al motor o mencione medidas.
+- Tarda unos 3.3 s por consulta; con razonamiento, unos 7 s.
+
+```bash
+lms server start
+lms load nvidia-nemotron-3-nano-4b --gpu max -c 4096
+```
 
 ## Estado (24-dic-2026)
 
-**Nada de esta carpeta se ha ejecutado dentro de Fusion.** El extractor, la sesión y el arranque del
+**Nada de esta carpeta se ha ejecutado dentro de Fusion todavía.** El extractor, la sesión y el arranque del
 add-in se probaron con dobles; el rastreo por sensibilidad y la corrección son los de `demos/procesos.py`,
 medidos en la demo 08.
 
 Por comprobar en Fusion:
 
-- la demo 17 y el tiempo de revisión en piezas reales;
+- las demos 17 (extractor) y 18 (ciclo completo y add-in), y el tiempo de revisión en piezas reales;
 - que cambiar parámetros desde el evento propio funcione, y cuántos pasos de deshacer agrega;
 - que `activeCommand` valga `SelectCommand` cuando no hay un comando en curso;
 - el panel a 340 px dentro de Fusion.
 
 Por hacer:
 
-- probar un modelo local; el respaldo sin modelo acierta 15 de 18, y 5 de 7 cuando hay que elegir;
+- más casos con dos o más candidatos, para saber si el modelo aporta algo sobre el respaldo;
 - pasar los límites validados a `demos/procesos.py`. Según los datos guardados, 2 de los 18 casos de la
   demo 08 dejarían de ser violación: el agujero de relación 5 (sería aviso) y el eje de 230 mm (cabe en el
   torno del perfil). Hay que elegir otros valores y repetir la demo;

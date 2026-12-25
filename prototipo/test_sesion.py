@@ -168,6 +168,7 @@ def test_el_motor_descarta_la_eleccion_que_rompe_otra_regla():
     c = b.esperar('propuesta')
     assert c['parametro'] == 'radio' and c['fuente'] == 'motor' and 'fondo' in c['explicacion']
     assert modelo.pedidos[0]['candidatos'][0]['comentario'] == 'comentario de radio'
+    assert modelo.pedidos[0]['candidatos'][0]['accion'] == 'aumentar'
     b.v.cerrar()
 
 
@@ -187,9 +188,9 @@ def test_consejo_viejo_se_descarta_si_la_pieza_cambia():
     class Espera(Modelo):
         def pedir(self, *a):
             suelta.wait(5)
-            return {'parametro': 'radio', 'explicacion': ''}
-    b = probar(modelo=Espera())
-    b.aconsejar()
+            return {'parametro': 'ancho', 'explicacion': ''}
+    b = probar(Diseno(lambda v: dict(caja(v), radios_internos=[]), radio=1.0, fondo=19.0, ancho=4.0), modelo=Espera())
+    b.aconsejar(1)
     assert b.e['consejo']['fase'] == 'pensando'
     b.diseno.userParameters.itemByName('radio').expression = '2 mm'   # el diseñador sigue trabajando
     b.v.quiza_cambio()

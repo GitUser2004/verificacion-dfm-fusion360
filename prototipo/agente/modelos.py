@@ -34,10 +34,11 @@ class Ollama(Modelo):
 
 
 class LMStudio(Modelo):
-    """Modelo local servido por LM Studio (lms server start). Probado solo contra un servidor falso."""
+    """Modelo local servido por LM Studio (lms server start). Se nombra 'modelo' o 'modelo@puerto'."""
 
-    def __init__(self, modelo='nvidia-nemotron-3-nano-4b', url='http://localhost:1234'):
-        self.modelo, self.url = modelo, url
+    def __init__(self, modelo='nvidia-nemotron-3-nano-4b', url=None, razonar=False):
+        self.modelo, _, puerto = modelo.partition('@')
+        self.url, self.razonar = url or 'http://localhost:' + (puerto or '1234'), razonar
 
     def pedir(self, sistema, pedido, esquema):
         cuerpo = {'model': self.modelo, 'temperature': 0, 'max_tokens': 2000,
@@ -45,6 +46,8 @@ class LMStudio(Modelo):
                                {'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}],
                   'response_format': {'type': 'json_schema',
                                       'json_schema': {'name': 'consejo', 'strict': True, 'schema': esquema}}}
+        if not self.razonar:   # tarda el triple y no hace falta: el motor ya hizo el análisis
+            cuerpo['reasoning_effort'] = 'none'
         req = urllib.request.Request(self.url + '/v1/chat/completions', json.dumps(cuerpo).encode('utf-8'),
                                      {'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -69,6 +72,6 @@ class Haiku(Modelo):
 
 
 def crear(nombre):
-    """'respaldo', 'haiku', 'ollama:<modelo>' o 'lmstudio:<modelo>'."""
+    """'respaldo', 'haiku', 'ollama:<modelo>' o 'lmstudio:<modelo>[@puerto]'."""
     clase, _, arg = nombre.partition(':')
     return {'respaldo': Respaldo, 'ollama': Ollama, 'lmstudio': LMStudio, 'haiku': Haiku}[clase](*([arg] if arg else []))

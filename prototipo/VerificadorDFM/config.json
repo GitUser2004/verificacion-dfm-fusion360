@@ -1,6 +1,6 @@
 {
   "perfil": "haas_referencia",
-  "modelo": "respaldo",
+  "modelo": "lmstudio:nvidia-nemotron-3-nano-4b@1235",
   "eje": [0, 0, 1],
   "pausa_ms": 1500
 }

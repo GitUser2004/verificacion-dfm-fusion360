@@ -252,7 +252,9 @@ class Verificador:
         candidatos = []
         for f in self._filas:
             p = d.userParameters.itemByName(f['parametro'])
-            candidatos.append({'parametro': p.name, 'valor': p.expression, 'comentario': p.comment,
+            sube = (f['cambio'] / f['delta_interno'] > 0) == (v.regla.sentido == 'min')
+            candidatos.append({'parametro': p.name, 'accion': 'aumentar' if sube else 'reducir',
+                               'valor': p.expression, 'comentario': p.comment,
                                'cambio_por_1pct': f['por_1pct']})
         consejo.update(fase='pensando', candidatos=[c['parametro'] for c in candidatos],
                        texto='Eligiendo entre: ' + ', '.join(c['parametro'] for c in candidatos))

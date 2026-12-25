@@ -107,6 +107,23 @@ def test_asesor():
     assert asesorar(Respaldo(), {}, [])['parametro'] is None
 
 
+def test_un_solo_candidato_no_consulta_al_modelo():
+    r = asesorar(Fijo(AssertionError('no debía consultarse')), {}, CANDIDATOS[:1])
+    assert r['parametro'] == 'a' and r['fuente'] == 'motor' and 'error' not in r
+
+
+def test_descarta_la_explicacion_que_contradice_al_motor():
+    def explicar(texto, accion):
+        return asesorar(Fijo({'parametro': 'b', 'explicacion': texto}), {},
+                        [{'parametro': 'a'}, {'parametro': 'b', 'accion': accion}])['explicacion']
+    mala = 'Aumentar la profundidad del agujero reduce la relación'   # la dijo Nemotron 3 Nano 4B
+    assert explicar(mala, 'reducir') == '' and explicar(mala, 'aumentar') == mala
+    buena = 'Reduce el agujero para aumentar la pared'
+    assert explicar(buena, 'reducir') == buena and explicar(buena, 'aumentar') == ''
+    assert explicar('Afecta menos al resto de la pieza', 'reducir') and explicar('Reducir l3 acorta el eje', 'reducir')
+    assert explicar('Reducir el margen para que quede a 0.2 mm del borde', 'reducir') == ''
+
+
 def test_respaldo_reproduce_la_demo_08():
     # La sensibilidad sola puso al culpable primero en 15 de 18 (README, demo 08).
     assert resumen(evaluar_modelo(Respaldo()))['aciertos'] == 15
@@ -163,6 +180,11 @@ def test_extractor_topologia():
     assert vacia.hallazgo.extra['tipo'] == 'sin_cuerpo'
 
 
+def dos(primero):
+    """Con un solo candidato no se consulta al modelo."""
+    return [{'parametro': primero}, {'parametro': 'otro'}]
+
+
 class Lento(Modelo):
     """Se queda esperando hasta que la prueba lo suelta."""
 
@@ -179,10 +201,10 @@ def test_segundo_plano_no_bloquea_y_descarta_lo_viejo():
     modelo, llego, avisos = Lento(), threading.Event(), []
     a = AsesorEnSegundoPlano(modelo, lambda v, r: (avisos.append((v, r['parametro'])), llego.set()))
     inicio = time.perf_counter()
-    a.pedir({}, [{'parametro': 'viejo'}])
+    a.pedir({}, dos('viejo'))
     assert modelo.empezo.wait(5)
-    a.pedir({}, [{'parametro': 'medio'}])
-    ultima = a.pedir({}, [{'parametro': 'nuevo'}])
+    a.pedir({}, dos('medio'))
+    ultima = a.pedir({}, dos('nuevo'))
     assert time.perf_counter() - inicio < 1 and not avisos   # el modelo sigue ocupado y nadie esperó
     modelo.soltar.set()
     assert llego.wait(5)
@@ -199,15 +221,15 @@ def test_segundo_plano_cancelar_y_aviso_que_falla():
             raise RuntimeError('panel cerrado')
         llego.set()
     a = AsesorEnSegundoPlano(modelo, avisar)
-    a.pedir({}, [{'parametro': 'cancelado'}])
+    a.pedir({}, dos('cancelado'))
     assert modelo.empezo.wait(5)
     a.cancelar()
     modelo.soltar.set()
-    a.pedir({}, [{'parametro': 'x'}])
+    a.pedir({}, dos('x'))
     fin = time.time() + 5
     while not avisos and time.time() < fin:
         time.sleep(0.01)
-    a.pedir({}, [{'parametro': 'y'}])
+    a.pedir({}, dos('y'))
     assert llego.wait(5)
     a.cerrar()
     assert avisos == ['x', 'y']
