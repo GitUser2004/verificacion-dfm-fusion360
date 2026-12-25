@@ -76,15 +76,14 @@ def sin_proteccion(lectura, frase):
 
 
 def medir(leer, casos):
-    filas = []
+    """De a una, para ver el avance y no perder lo medido si se corta."""
     for c in casos:
         inicio = time.perf_counter()
         r = leer(c['texto'])
         final = con_ajustes(BASE, r['ajustes'])
-        filas.append(dict(r, texto=c['texto'], nota=calificar(estado(final), esperado(c)),
-                          cruda=calificar(estado(sin_proteccion(r['lectura'], c['texto'])), esperado(c)),
-                          s=round(time.perf_counter() - inicio, 2)))
-    return filas
+        yield dict(r, texto=c['texto'], nota=calificar(estado(final), esperado(c)),
+                   cruda=calificar(estado(sin_proteccion(r['lectura'], c['texto'])), esperado(c)),
+                   s=round(time.perf_counter() - inicio, 2))
 
 
 def sin_modelo(t):
@@ -119,14 +118,15 @@ if __name__ == '__main__':
         leer = lambda t: configurar(modelo, t, BASE)
     else:
         leer = sin_modelo
-    filas = medir(leer, cargar(grupo))
-    for f in filas:
+    filas = []
+    for f in medir(leer, cargar(grupo)):
+        filas.append(f)
         print('{:10} {:5} {}'.format(f['nota'], f['s'], f['texto']), flush=True)
         if f['ajustes'] or f['rechazos'] or f['inventados'] or f['nota'] != 'exacta':
             print('                 -> {}{}{}'.format(
                 '; '.join('{} = {}'.format(k, texto(k, v)) for k, v in f['ajustes'].items()) or 'sin cambios',
                 '  | rechazado: ' + '; '.join(f['rechazos']) if f['rechazos'] else '',
-                '  | inventado: ' + '; '.join(f['inventados']) if f['inventados'] else ''))
+                '  | inventado: ' + '; '.join(f['inventados']) if f['inventados'] else ''), flush=True)
         for duda in f.get('dudas', ()):
             print('                 duda:', duda)
         if f.get('error'):

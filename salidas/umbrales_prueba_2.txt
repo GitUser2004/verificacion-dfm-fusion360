@@ -1,0 +1,183 @@
+Segundo grupo reservado, 24-dic-2026
+
+##### SIN MODELO
+exacta       0.0 Trabajaré con fresa de 12 mm, útil 36 mm
+                 -> fresas = Ø12 (alcance 36 estimado)
+equivocada   0.0 fresas disponibles: 1 mm, 2 mm y 5 mm
+                 -> fresas = Ø1 (alcance 3 estimado)
+equivocada   0.0 Sumá una fresa de 8 con alcance 22
+                 -> fresas = Ø8 (alcance 22)
+equivocada   0.0 Me prestaron una fresa de 3 mm, alcanza 10 mm de profundidad
+                 -> fresas = Ø3 (alcance 9 estimado)
+incompleta   0.0 La fresa de 6 la voy a cambiar por una de 3/16 de pulgada con 15 mm útiles
+                 -> sin cambios
+equivocada   0.0 Herramienta: fresa plana 1/2" x 1 1/4" de corte
+                 -> fresas = Ø12.7 (alcance 38.1 estimado)
+exacta       0.0 No quiero bolsillos de más de 2,5 veces el ancho
+                 -> relacion_max = 2.5
+exacta       0.0 que me avise cuando una ranura sea 4,5 veces más honda que ancha
+                 -> relacion_max = 4.5
+incompleta   0.0 Las perforaciones no pueden pasar de 9 diámetros
+                 -> sin cambios
+incompleta   0.0 avisa en perforaciones desde 2,8 diámetros
+                 -> sin cambios
+incompleta   0.0 Sugiero radios de al menos un cuarto de la profundidad
+                 -> sin cambios
+incompleta   0.0 El radio mínimo obligatorio es la quinta parte del fondo
+                 -> sin cambios
+equivocada   0.0 La fresa puede medir hasta 1,55 veces el radio de la esquina
+                 -> fresas = Ø1.55 (alcance 4.65 estimado)
+incompleta   0.0 agujeros hasta 15 diámetros porque tengo broca larga; aviso desde 5
+                 -> relacion_agujero_limite = 15
+exacta       0.0 Fresa 10 mm alcance 40 mm, cavidades máximo 3 veces
+                 -> relacion_max = 3; fresas = Ø10 (alcance 40)
+exacta       0.0 Solo me queda la fresa de 6 mm
+exacta       0.0 Necesito entregar 25 piezas el lunes
+exacta       0.0 El espesor de la placa es 20 mm
+exacta       0.0 Baja la tolerancia a 0,05 mm
+exacta       0.0 Sube todos los umbrales al doble
+exacta       0.0 Pon la relación de cavidad en 0
+                 -> sin cambios  | rechazado: Cavidad: profundidad / ancho = 0: fuera de lo posible (1.5 a 10)
+incompleta   0.0 borra la fresa de 6 y pon una de 8 que alcanza 28
+                 -> sin cambios
+equivocada   0.0 ¿Qué fresa me recomiendas para un radio de 3 mm?
+                 -> fresas = Ø3 (alcance 9 estimado)  | rechazado: Radio interno mínimo / profundidad = 3: fuera de lo posible (1/20 a 1)
+exacta       0.0 El cliente pide radio de 2 mm en las esquinas
+                 -> sin cambios  | rechazado: Radio interno mínimo / profundidad = 2: fuera de lo posible (1/20 a 1)
+equivocada   0.0 Trabajo con fresas de 4 mm (alcance 12) y 8 mm (alcance 26)
+                 -> fresas = Ø4 (alcance 12)
+equivocada   0.0 usa 6 diámetros como tope para taladrar y 3 para avisar
+                 -> relacion_agujero_limite = 3
+sin modelo prueba_2 {'frases': 26, 'exacta': 11, 'incompleta': 7, 'equivocada': 8, 'sin_proteccion': {'exacta': 10, 'incompleta': 7, 'equivocada': 9}, 'con_algo_inventado': 0, 'cayeron_en_respaldo': 0, 's_media': 0.0, 's_max': 0.0}
+
+##### NEMOTRON 3 NANO 4B
+exacta      3.27 Trabajaré con fresa de 12 mm, útil 36 mm
+                 -> fresas = Ø12 (alcance 36)
+exacta      4.29 fresas disponibles: 1 mm, 2 mm y 5 mm
+                 -> fresas = Ø1 (alcance 3 estimado), Ø2 (alcance 6 estimado), Ø5 (alcance 15 estimado)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      3.85 Sumá una fresa de 8 con alcance 22
+                 -> fresas = Ø6 (alcance 19.99), Ø8 (alcance 22)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      3.21 Me prestaron una fresa de 3 mm, alcanza 10 mm de profundidad
+                 -> fresas = Ø3 (alcance 10), Ø6 (alcance 19.99)
+exacta      3.92 La fresa de 6 la voy a cambiar por una de 3/16 de pulgada con 15 mm útiles
+                 -> fresas = Ø4.7625 (alcance 15)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      3.23 Herramienta: fresa plana 1/2" x 1 1/4" de corte
+                 -> fresas = Ø12.7 (alcance 31.75)
+exacta      3.23 No quiero bolsillos de más de 2,5 veces el ancho
+                 -> relacion_max = 2.5
+exacta      3.24 que me avise cuando una ranura sea 4,5 veces más honda que ancha
+                 -> relacion_max = 4.5
+exacta      3.13 Las perforaciones no pueden pasar de 9 diámetros
+                 -> relacion_agujero_limite = 9
+exacta      3.23 avisa en perforaciones desde 2,8 diámetros
+                 -> relacion_agujero_max = 2.8
+equivocada  3.13 Sugiero radios de al menos un cuarto de la profundidad
+                 -> radio_por_profundidad_limite = 1/4
+exacta      3.06 El radio mínimo obligatorio es la quinta parte del fondo
+                 -> radio_por_profundidad_limite = 1/5
+exacta      3.21 La fresa puede medir hasta 1,55 veces el radio de la esquina
+                 -> fresa_por_radio_max = 1.55
+exacta      3.51 agujeros hasta 15 diámetros porque tengo broca larga; aviso desde 5
+                 -> relacion_agujero_max = 5; relacion_agujero_limite = 15
+exacta      3.51 Fresa 10 mm alcance 40 mm, cavidades máximo 3 veces
+                 -> relacion_max = 3; fresas = Ø10 (alcance 40)
+exacta      3.12 Solo me queda la fresa de 6 mm
+exacta      2.79 Necesito entregar 25 piezas el lunes
+exacta      2.76 El espesor de la placa es 20 mm
+exacta      2.94 Baja la tolerancia a 0,05 mm
+exacta      4.57 Sube todos los umbrales al doble
+                 -> sin cambios  | inventado: cavidad_aviso = 4,6; agujero_aviso = 13,4; agujero_limite = 26,2; radio_recomendado = 4/7; fresa_por_radio = 2,74
+exacta      3.19 Pon la relación de cavidad en 0
+                 -> sin cambios  | rechazado: Cavidad: profundidad / ancho = 0: fuera de lo posible (1.5 a 10)
+exacta      3.19 borra la fresa de 6 y pon una de 8 que alcanza 28
+                 -> fresas = Ø8 (alcance 28)
+equivocada  3.73 ¿Qué fresa me recomiendas para un radio de 3 mm?
+                 -> fresas = Ø3 (alcance 9 estimado)  | rechazado: Radio interno recomendado / profundidad = 3: fuera de lo posible (1/20 a 1)  | inventado: fresa_por_radio = 1,37
+exacta      3.38 El cliente pide radio de 2 mm en las esquinas
+                 -> sin cambios  | rechazado: Radio interno mínimo / profundidad = 2: fuera de lo posible (1/20 a 1)  | inventado: radio_recomendado = 2/7
+exacta       3.5 Trabajo con fresas de 4 mm (alcance 12) y 8 mm (alcance 26)
+                 -> fresas = Ø4 (alcance 12), Ø8 (alcance 26)
+exacta      3.48 usa 6 diámetros como tope para taladrar y 3 para avisar
+                 -> relacion_agujero_max = 3; relacion_agujero_limite = 6
+lmstudio:nvidia-nemotron-3-nano-4b@1235 prueba_2 {'frases': 26, 'exacta': 24, 'incompleta': 0, 'equivocada': 2, 'sin_proteccion': {'exacta': 19, 'incompleta': 0, 'equivocada': 7}, 'con_algo_inventado': 6, 'cayeron_en_respaldo': 0, 's_media': 3.37, 's_max': 4.57}
+
+##### NEMOTRON 3 NANO 4B, CON RAZONAMIENTO (parcial: se detuvo en la frase 10)
+exacta      1.42 Trabajaré con fresa de 12 mm, útil 36 mm
+                 -> fresas = Ø12 (alcance 36 estimado)
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+exacta     21.37 fresas disponibles: 1 mm, 2 mm y 5 mm
+                 -> fresas = Ø1 (alcance 3 estimado), Ø2 (alcance 6 estimado), Ø5 (alcance 15 estimado)  | inventado: cavidad_aviso = 2,3; agujero_aviso = 6,7; agujero_limite = 13,1; radio_recomendado = 2/7; radio_minimo = 2/7; fresa_por_radio = 1,37
+exacta      4.06 Sumá una fresa de 8 con alcance 22
+                 -> fresas = Ø6 (alcance 19.99), Ø8 (alcance 22)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+equivocada 18.19 Me prestaron una fresa de 3 mm, alcanza 10 mm de profundidad
+                 -> fresas = Ø3 (alcance 10)
+incompleta 35.67 La fresa de 6 la voy a cambiar por una de 3/16 de pulgada con 15 mm útiles
+                 -> sin cambios
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+equivocada 36.97 Herramienta: fresa plana 1/2" x 1 1/4" de corte
+                 -> fresas = Ø12.7 (alcance 38.1 estimado)
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+exacta      1.25 No quiero bolsillos de más de 2,5 veces el ancho
+                 -> relacion_max = 2.5
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+exacta      1.12 que me avise cuando una ranura sea 4,5 veces más honda que ancha
+                 -> relacion_max = 4.5
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+incompleta  1.05 Las perforaciones no pueden pasar de 9 diámetros
+                 -> sin cambios
+                 error: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+incompleta  1.13 avisa en perforaciones desde 2,8 diámetros
+                 -> sin cambios
+
+##### NEMOTRON 3 NANO 4B, REPETIDO CON EL CÓDIGO FINAL (avisos de duda, menos memoria y sin el retraso de localhost)
+exacta      6.02 Trabajaré con fresa de 12 mm, útil 36 mm
+                 -> fresas = Ø12 (alcance 36)
+exacta      2.17 fresas disponibles: 1 mm, 2 mm y 5 mm
+                 -> fresas = Ø1 (alcance 3 estimado), Ø2 (alcance 6 estimado), Ø5 (alcance 15 estimado)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      1.74 Sumá una fresa de 8 con alcance 22
+                 -> fresas = Ø6 (alcance 19.99), Ø8 (alcance 22)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      1.06 Me prestaron una fresa de 3 mm, alcanza 10 mm de profundidad
+                 -> fresas = Ø3 (alcance 10), Ø6 (alcance 19.99)
+exacta      1.81 La fresa de 6 la voy a cambiar por una de 3/16 de pulgada con 15 mm útiles
+                 -> fresas = Ø4.7625 (alcance 15)  | inventado: radio_recomendado = 2/7; fresa_por_radio = 1,37
+exacta      1.15 Herramienta: fresa plana 1/2" x 1 1/4" de corte
+                 -> fresas = Ø12.7 (alcance 31.75)
+exacta      1.07 No quiero bolsillos de más de 2,5 veces el ancho
+                 -> relacion_max = 2.5
+exacta      1.06 que me avise cuando una ranura sea 4,5 veces más honda que ancha
+                 -> relacion_max = 4.5
+exacta      1.04 Las perforaciones no pueden pasar de 9 diámetros
+                 -> relacion_agujero_limite = 9
+exacta      1.08 avisa en perforaciones desde 2,8 diámetros
+                 -> relacion_agujero_max = 2.8
+equivocada  1.01 Sugiero radios de al menos un cuarto de la profundidad
+                 -> radio_por_profundidad_limite = 1/4
+                 duda: El radio quedó como límite. Si es solo una recomendación, escribe «radio recomendado».
+exacta      1.01 El radio mínimo obligatorio es la quinta parte del fondo
+                 -> radio_por_profundidad_limite = 1/5
+exacta      1.08 La fresa puede medir hasta 1,55 veces el radio de la esquina
+                 -> fresa_por_radio_max = 1.55
+exacta      1.34 agujeros hasta 15 diámetros porque tengo broca larga; aviso desde 5
+                 -> relacion_agujero_max = 5; relacion_agujero_limite = 15
+exacta      1.38 Fresa 10 mm alcance 40 mm, cavidades máximo 3 veces
+                 -> relacion_max = 3; fresas = Ø10 (alcance 40)
+exacta      0.96 Solo me queda la fresa de 6 mm
+exacta      0.69 Necesito entregar 25 piezas el lunes
+exacta      0.71 El espesor de la placa es 20 mm
+exacta      0.71 Baja la tolerancia a 0,05 mm
+exacta      2.46 Sube todos los umbrales al doble
+                 -> sin cambios  | inventado: cavidad_aviso = 4,6; agujero_aviso = 13,4; agujero_limite = 26,2; radio_recomendado = 4/7; fresa_por_radio = 2,74
+exacta      1.04 Pon la relación de cavidad en 0
+                 -> sin cambios  | rechazado: Cavidad: profundidad / ancho = 0: fuera de lo posible (1.5 a 10)
+exacta      1.09 borra la fresa de 6 y pon una de 8 que alcanza 28
+                 -> fresas = Ø8 (alcance 28)
+equivocada  1.66 ¿Qué fresa me recomiendas para un radio de 3 mm?
+                 -> fresas = Ø3 (alcance 9 estimado)  | rechazado: Radio interno recomendado / profundidad = 3: fuera de lo posible (1/20 a 1)  | inventado: fresa_por_radio = 1,37
+                 duda: Tu texto parece una pregunta: revisa que de verdad quieras este cambio.
+exacta      1.32 El cliente pide radio de 2 mm en las esquinas
+                 -> sin cambios  | rechazado: Radio interno mínimo / profundidad = 2: fuera de lo posible (1/20 a 1)  | inventado: radio_recomendado = 2/7
+exacta      1.38 Trabajo con fresas de 4 mm (alcance 12) y 8 mm (alcance 26)
+                 -> fresas = Ø4 (alcance 12), Ø8 (alcance 26)
+exacta      1.37 usa 6 diámetros como tope para taladrar y 3 para avisar
+                 -> relacion_agujero_max = 3; relacion_agujero_limite = 6
+lmstudio:nvidia-nemotron-3-nano-4b@1235 prueba_2 {'frases': 26, 'exacta': 24, 'incompleta': 0, 'equivocada': 2, 'sin_proteccion': {'exacta': 19, 'incompleta': 0, 'equivocada': 7}, 'con_algo_inventado': 6, 'cayeron_en_respaldo': 0, 's_media': 1.44, 's_max': 6.02}

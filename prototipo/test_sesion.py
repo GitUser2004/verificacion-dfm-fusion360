@@ -511,6 +511,12 @@ def test_descartar_mientras_piensa_y_nada_que_cambiar():
     b.v.modelo = Traduce([('cavidad_aviso', '1000')])
     assert 'fuera de lo posible' in configurar(b, 'cavidades hasta 1000', 'nada')['rechazos'][0]
     b.hacer('configurar', texto='   ')
+    import sesion
+    original, sesion.configurar = sesion.configurar, lambda *a: 1 / 0   # un error que nadie previó
+    try:
+        assert 'no pude leer' in configurar(b, 'cavidades hasta 3', 'nada')['rechazos'][0]
+    finally:
+        sesion.configurar = original
     b.v.cerrar()
 
 

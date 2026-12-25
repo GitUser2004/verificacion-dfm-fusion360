@@ -3,9 +3,10 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 20 pruebas: motor, extractor y modelos
-python test_sesion.py         # 23 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 28 pruebas: motor, extractor, umbrales y modelos
+python test_sesion.py         # 27 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
+python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
 python demo_agente.py ollama  # lo mismo con un modelo local (hay que instalar Ollama)
 python demo_agente.py lmstudio:<modelo>@<puerto>  # con un modelo cargado en LM Studio (lms server start)
@@ -15,13 +16,15 @@ python demo_agente.py lmstudio:<modelo>@<puerto>  # con un modelo cargado en LM 
 motor/
   nucleo.py    Regla, Hallazgo, Violacion, evaluar() y el selector por operación
   catalogo.py  topología, radio interno, cavidades y agujeros, con los límites de docs/validacion_reglas.md
+  umbrales.py  qué umbrales se pueden cambiar, entre qué valores y con qué fuentes
 extractor.py   lee la pieza abierta en Fusion y arma el contexto del motor
 sesion.py      une todo: revisa, rastrea, pide consejo, verifica, aplica y revierte
 VerificadorDFM/  el add-in de Fusion: eventos y panel, sin lógica propia
 agente/
   modelos.py   Respaldo (sin modelo), Ollama, LM Studio, Haiku
   asesor.py    una llamada: el modelo elige entre los candidatos del motor
-  segundo_plano.py  corre el asesor en un hilo y descarta los consejos viejos
+  configurador.py   convierte una frase del diseñador en cambios de umbrales
+  segundo_plano.py  corre las consultas en un hilo y descarta las respuestas viejas
 ```
 
 El motor es Python puro: recibe un contexto con las mediciones ya extraídas. Dentro de Fusion lo arma
@@ -49,6 +52,10 @@ En Fusion: Shift+S > Add-Ins > "+" > elegir la carpeta `prototipo/VerificadorDFM
 5. **Revertir.** Devuelve el valor y compara la huella de la pieza, porque en Fusion el mismo valor no
    garantiza la misma pieza (demo 09).
 
+6. **Umbrales.** El panel muestra cada umbral con su fuente. El diseñador escribe su herramienta o su criterio
+   («uso una fresa de 4 mm con 12 mm de alcance y agujeros de hasta 8 diámetros»), ve el cambio propuesto y su
+   efecto en la pieza, y lo aprueba. Queda en `VerificadorDFM/ajustes.json`, por perfil, y se puede volver atrás.
+
 Los parámetros con fórmula (`d1 / 2`) no se tocan. Una esquina viva no tiene parámetro: se aconseja el
 redondeo. En `VerificadorDFM/config.json` se eligen el perfil, el modelo (`respaldo`,
 `lmstudio:<modelo>@<puerto>`, `ollama:<modelo>`, `haiku`) y el eje de herramienta. Si el modelo no
@@ -57,7 +64,8 @@ responde, el asesor usa el respaldo.
 ## El modelo local
 
 Nemotron 3 Nano 4B (Q4_K_M, 2.84 GB, repositorio de NVIDIA) en LM Studio, sin razonamiento, en una
-RTX 4050 de 6 GB: ocupa unos 3.3 GB de memoria de video. Medido el 24-dic-2026 con los errores guardados
+RTX 4050 de 6 GB: ocupa unos 3 GB de memoria de video. El asesor pide un contexto de 4096; con el que LM Studio usa
+solo (más de 70 000) llenaba la memoria que también necesita Fusion. Medido el 24-dic-2026 con los errores guardados
 de la demo 08. Solo cuentan los 7 casos con dos o más candidatos; con uno solo no se consulta al modelo.
 
 | | Aciertos de 7 | Con la lista al revés |
@@ -71,11 +79,52 @@ de la demo 08. Solo cuentan los 7 casos con dos o más candidatos; con uno solo 
 - Las explicaciones salían al revés en 4 de 14 respuestas ("aumentar la profundidad del agujero reduce la
   relación"). Desde que el motor le pasa la acción medida (aumentar o reducir) fueron 0 de 14. Además se
   descarta la que contradiga al motor o mencione medidas.
-- Tarda unos 3.3 s por consulta; con razonamiento, unos 7 s.
+- Tarda de 1.0 a 1.3 s por consulta. Antes eran 3.3 s: dos se iban en resolver el nombre `localhost` en Windows, y ahora
+  se usa la dirección 127.0.0.1.
 
 ```bash
-lms server start   # el modelo se carga solo con la primera consulta (unos 5 s más)
+lms server start   # el modelo se carga solo con la primera consulta (unos 6 s más) y se descarga a los 30 min
 ```
+
+## Configurar umbrales con palabras
+
+El modelo solo **traduce**: dice qué umbral es y copia el número como está escrito. Todo lo demás es del motor
+(`agente/configurador.py`, `motor/umbrales.py`), sin modelo:
+
+- convierte fracciones, porcentajes, coma decimal y pulgadas;
+- descarta lo que no se apoye en el texto: ni el número ni el concepto pueden ser inventados;
+- rechaza lo que está fuera de lo posible y avisa si se sale de lo que dan las fuentes;
+- si no se dice el alcance de una fresa, lo estima en 3 × D (DIN 6527) y lo marca como estimado;
+- avisa si algo se puede entender de dos formas.
+
+Nada cambia hasta que el diseñador lo aprueba. Sin modelo hay una lectura simple por palabras clave.
+
+### Qué tan bien funciona
+
+Se compara el estado final de los umbrales con el esperado. «Equivocada» es proponer un cambio que no se pidió, lo
+que el diseñador tendría que notar. «Sin protección» es la misma respuesta del modelo aceptada tal cual.
+
+Hay un grupo de frases para ajustar y dos reservados, guardados en git antes de escribir la versión que medirían. Cada
+uno midió una sola vez; el primero, ya medido, pasó a servir para ajustar la versión 2.
+
+| Frases reservadas | Quién lee | Exactas | Incompletas | Equivocadas | Equivocadas sin protección |
+|---|---|---|---|---|---|
+| Primer grupo, 28 (versión 1) | Sin modelo | 18 | 3 | 7 | - |
+| | Nemotron 3 Nano 4B | 22 | 3 | 3 | - |
+| Segundo grupo, 26 (versión 2) | Sin modelo | 11 | 7 | 8 | 9 |
+| | Nemotron 3 Nano 4B | **24** | 0 | **2** | 7 |
+
+- **El modelo aporta aquí**, a diferencia de elegir el parámetro: entiende varias fresas, fracciones escritas con
+  palabras y dos criterios en una frase.
+- **Sin las validaciones del motor sería peligroso.** Inventa cosas en 6 de las 26 respuestas. Ante «sube todos los
+  umbrales al doble» duplicó los números *de los ejemplos* y propuso cinco cambios; no pasó ninguno.
+- Los dos errores que quedaron: tomó una recomendación («sugiero») como límite, y una pregunta como un pedido. Después
+  de medir se agregó un aviso para esos dos casos.
+- Tarda unos 1.3 s por frase con el modelo ya cargado. Con razonamiento se detuvo tras 10 frases: tardó hasta 37 s y en 6 no dio una respuesta
+  válida.
+- Son pocas frases y las escribió Claude, no diseñadores: falta probarlo con textos de otras personas.
+
+Detalle frase por frase en `salidas/umbrales_nemotron.txt` y `salidas/umbrales_prueba_2.txt`.
 
 ## Estado (24-dic-2026)
 
@@ -86,9 +135,10 @@ el add-in con su panel, sus eventos y el Nemotron. Lo que se midió:
 |---|---|
 | Cavidad de 25 mm con radios de 4 mm (demo 17) | Las 4 esquinas y el alcance de la fresa; nada en la pieza sana |
 | Cuatro parámetros rotos en el soporte (demo 18) | 4 de 4 detectados y corregidos; al revertir, la misma huella en los 4 |
+| Umbrales con una frase, en el add-in | Traducida, con su efecto, aceptada, recordada al reiniciar y devuelta al perfil |
 | Ctrl+Z después de aconsejar y aplicar, en el add-in | El primero quita la corrección; el segundo ya es el último cambio del diseñador |
 | Probar valores en el eje de la demo 09 (demo 19) | La pieza vuelve idéntica; cambiando y devolviendo el parámetro, no |
-| Revisar una pieza de unas 20 caras | 17 a 58 ms |
+| Revisar una pieza de unas 20 caras, con la operación de origen | 23 a 79 ms |
 | Saber si algo cambió, tras cada comando | 0.2 ms |
 | Aconsejar y calcular el valor con 8 parámetros, sin el modelo | 0.9 a 1.1 s |
 | Extraer en piezas de NIST de 247, 405 y 493 caras | 0.46, 0.85 y 2.5 s |
@@ -109,10 +159,25 @@ Limitaciones encontradas:
   revisar.
 - El aspecto del panel se revisó en un navegador, no en la ventana de Fusion.
 
+Frente al perfil del proyecto:
+
+| Compromiso | Estado |
+|---|---|
+| Catálogo con umbrales configurables y sus fuentes | Hecho: `motor/umbrales.py` y el panel |
+| Validez topológica, radio interno y aspecto de cavidades | Hecho, más agujeros y alcance de herramienta |
+| Reportar regla, entidades, valor medido, umbral y operación de origen | Hecho |
+| Rastrear hasta el parámetro de origen | Hecho para parámetros de usuario con valor directo |
+| Modelo de lenguaje para configurar umbrales y proponer correcciones | Hecho |
+| Aprobación del diseñador, verificación y reversión | Hecho |
+| Verificar tras cada operación, sin bloquear | Hecho tras cada comando; con más de 1.5 s pasa a manual |
+| Revisar solo las entidades afectadas, según el tipo de operación | **Falta**: se revisa la pieza completa. El motor ya sabe elegir reglas por operación, pero la sesión no lo usa |
+| Piezas de prueba con defectos conocidos | Parcial: el soporte, que es propio. Falta una pieza ajena con historial |
+| Latencia, detección por regla, robustez y momento de detección frente a Fusion | Parcial: latencia y detección |
+
 Por hacer:
 
-- más casos con dos o más candidatos, para saber si el modelo aporta algo sobre el respaldo;
+- las cotas que no se cumplen (error 16 del README principal), que ya tienen detector;
+- más casos con dos o más candidatos, para saber si el modelo aporta algo al elegir el parámetro;
 - las reglas validadas que aún no están en el código: altura/espesor de pared, agujero mínimo, largo y salida
   de rosca (ver `docs/validacion_reglas.md`, sección 8);
-- que el modelo ayude a configurar los umbrales, como dice el perfil del proyecto;
 - espesor de pared y accesibilidad (reglas deseables), que hoy solo están en las demos.

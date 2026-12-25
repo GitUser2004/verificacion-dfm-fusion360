@@ -6,12 +6,14 @@ paso=ciclo (por defecto): en el soporte fresado rompe un parámetro y recorre
 paso=abrir: deja abierto un soporte con una ranura honda y angosta (dos
   parámetros culpables: consulta al modelo) y arranca el add-in.
 paso=pedir tarea=aconsejar i=0: le pide algo al add-in, por el mismo evento
-  que usa el panel (tareas: revisar, aconsejar, aplicar, revertir).
+  que usa el panel (tareas: revisar, aconsejar, aplicar, revertir, configurar,
+  aceptar_umbrales, descartar_umbrales, restablecer_umbrales).
+paso=pedir tarea=configurar texto="uso una fresa de 4 mm con 12 mm de alcance"
 paso=estado: lo que muestra el panel, los parámetros y la huella de la pieza.
 paso=deshacer: un Ctrl+Z.
 paso=cerrar: detiene el add-in y cierra la pieza de paso=abrir sin guardar.
 
-ARGS: paso, tarea, i, modelo=respaldo, perfil=haas_referencia.
+ARGS: paso, tarea, i, texto, modelo=respaldo, perfil=haas_referencia.
 Escribe: documentos nuevos que cierra sin guardar.
 """
 
@@ -160,6 +162,8 @@ elif paso == 'pedir':
         _datos['revision'] = _v.estado['revision']
     if ARGS['tarea'] == 'aconsejar':
         _datos['i'] = ARGS.get('i', 0)
+    if ARGS['tarea'] == 'configurar':
+        _datos['texto'] = ARGS['texto']
     _v.encolar(ARGS['tarea'], **_datos)
     result = {'resumen': ['pedido: ' + ARGS['tarea']]}
 elif paso == 'estado':

@@ -1,0 +1,3228 @@
+{
+ "nota": "Demo 20 completa, 24-dic-2026, Fusion 2707.1.38. Cada parte es una corrida de demos/20_misma_receta.py.",
+ "caminos": {
+  "resumen": [
+   "directo 30 -> 5                    #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo 30 -> 5                    #2  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo 30 -> 5                    #3  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "por pasos 30 -> 12 -> 8 -> 5       #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "por pasos 30 -> 12 -> 8 -> 5       #2  4 vivas, 4 paredes, 0 radios, (1, 15, 115238.053, 20781.77)  Fusion: RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s",
+   "por pasos 30 -> 12 -> 8 -> 5       #3  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "desde abajo 30 -> 3 -> 5           #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "desde abajo 30 -> 3 -> 5           #2  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "desde abajo 30 -> 3 -> 5           #3  4 vivas, 4 paredes, 0 radios, (1, 15, 115238.053, 20781.77)  Fusion: RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s",
+   "radio al final                     #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "radio al final                     #2  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "radio al final                     #3  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "ida y vuelta 30 -> 5 -> 30 -> 5    #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "ida y vuelta 30 -> 5 -> 30 -> 5    #2  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "ida y vuelta 30 -> 5 -> 30 -> 5    #3  4 vivas, 4 paredes, 0 radios, (1, 15, 115238.053, 20781.77)  Fusion: RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s",
+   "directo, tras medir la pieza       #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo, tras medir la pieza       #2  4 vivas, 4 paredes, 0 radios, (1, 15, 115238.053, 20781.77)  Fusion: RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s",
+   "directo, tras medir la pieza       #3  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo, y recalcular todo         #1  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo, y recalcular todo         #2  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "directo, y recalcular todo         #3  2 vivas, 2 paredes, 4 radios, (1, 17, 115323.376, 20732.337)  Fusion: sano",
+   "2 geometrías distintas con los mismos parámetros: [(2, 2, (1, 17, 115323.376, 20732.337)), (4, 4, (1, 15, 115238.053, 20781.77))]"
+  ],
+  "filas": [
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo 30 -> 5",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo 30 -> 5",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo 30 -> 5",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "por pasos 30 -> 12 -> 8 -> 5",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     15,
+     115238.053,
+     20781.77
+    ],
+    "esquinas_vivas": 4,
+    "paredes_de_la_caja": 4,
+    "radios": 0,
+    "fusion": [
+     "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+    ],
+    "camino": "por pasos 30 -> 12 -> 8 -> 5",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "por pasos 30 -> 12 -> 8 -> 5",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "desde abajo 30 -> 3 -> 5",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "desde abajo 30 -> 3 -> 5",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     15,
+     115238.053,
+     20781.77
+    ],
+    "esquinas_vivas": 4,
+    "paredes_de_la_caja": 4,
+    "radios": 0,
+    "fusion": [
+     "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+    ],
+    "camino": "desde abajo 30 -> 3 -> 5",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "radio al final",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "radio al final",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "radio al final",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "ida y vuelta 30 -> 5 -> 30 -> 5",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "ida y vuelta 30 -> 5 -> 30 -> 5",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     15,
+     115238.053,
+     20781.77
+    ],
+    "esquinas_vivas": 4,
+    "paredes_de_la_caja": 4,
+    "radios": 0,
+    "fusion": [
+     "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+    ],
+    "camino": "ida y vuelta 30 -> 5 -> 30 -> 5",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo, tras medir la pieza",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     15,
+     115238.053,
+     20781.77
+    ],
+    "esquinas_vivas": 4,
+    "paredes_de_la_caja": 4,
+    "radios": 0,
+    "fusion": [
+     "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+    ],
+    "camino": "directo, tras medir la pieza",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo, tras medir la pieza",
+    "vez": 3
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo, y recalcular todo",
+    "vez": 1
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo, y recalcular todo",
+    "vez": 2
+   },
+   {
+    "huella": [
+     1,
+     17,
+     115323.376,
+     20732.337
+    ],
+    "esquinas_vivas": 2,
+    "paredes_de_la_caja": 2,
+    "radios": 4,
+    "fusion": [],
+    "camino": "directo, y recalcular todo",
+    "vez": 3
+   }
+  ]
+ },
+ "orden": [
+  {
+   "resumen": [
+    "0123 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "0132 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "0213 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0231 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0312 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0321 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1023 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "1032 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "1203 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1230 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1302 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1320 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2013 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2031 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2103 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2130 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2301 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "2310 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "3012 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3021 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3102 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3120 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3201 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "3210 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "8 de 24 fallan: 0123 0132 1023 1032 2301 2310 3201 3210"
+   ],
+   "filas": [
+    {
+     "orden": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    }
+   ]
+  },
+  {
+   "resumen": [
+    "0123 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "0132 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "0213 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0231 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0312 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "0321 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1023 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "1032 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "1203 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1230 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1302 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "1320 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2013 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2031 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2103 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2130 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "2301 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "2310 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "3012 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3021 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3102 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3120 #1  (1, 13, 117585.323, 19450.567)  Fusion: sano",
+    "3201 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "3210 #1  (1, 11, 117500.0, 19500.0)  Fusion: Redondeo Error: The fillet/chamfer could not be created at t",
+    "8 de 24 fallan: 0123 0132 1023 1032 2301 2310 3201 3210"
+   ],
+   "filas": [
+    {
+     "orden": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      2,
+      3,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      3,
+      1,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      0,
+      3,
+      2,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      2,
+      0,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      2,
+      3,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      3,
+      0,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      1,
+      3,
+      2,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      0,
+      3,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      1,
+      0,
+      3
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      1,
+      3,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      3,
+      0,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      2,
+      3,
+      1,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      0,
+      1,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      0,
+      2,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      1,
+      0,
+      2
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      1,
+      2,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      13,
+      117585.323,
+      19450.567
+     ],
+     "fusion": [],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    },
+    {
+     "orden": [
+      3,
+      2,
+      1,
+      0
+     ],
+     "antes": [
+      1,
+      15,
+      105137.345,
+      19931.327
+     ],
+     "huella": [
+      1,
+      11,
+      117500.0,
+      19500.0
+     ],
+     "fusion": [
+      "Redondeo Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+     ],
+     "vez": 1
+    }
+   ]
+  }
+ ],
+ "barrido": {
+  "soporte": {
+   "resumen": [
+    "21 cambios, 8 recálculos cada uno: 0 no repetibles; Fusion avisa en 2. Recalcular todo: 33.3 a 136.4 ms"
+   ],
+   "filas": [
+    {
+     "pieza": "soporte",
+     "parametro": "r_caja",
+     "valor": "1 mm",
+     "ms": [
+      36.5,
+      45.0,
+      63.7,
+      113.4,
+      62.2,
+      40.2,
+      67.0,
+      112.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        102746.637,
+        21264.602
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "r_caja",
+     "valor": "14.9 mm",
+     "ms": [
+      60.7,
+      46.6,
+      52.4,
+      108.1,
+      56.9,
+      38.5,
+      42.6,
+      61.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        104643.803,
+        21025.964
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "r_caja",
+     "valor": "15 mm",
+     "ms": [
+      52.2,
+      45.9,
+      47.5,
+      92.6,
+      49.8,
+      49.9,
+      55.5,
+      37.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        104669.47,
+        21024.248
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "r_caja",
+     "valor": "16 mm",
+     "ms": [
+      40.8,
+      63.7,
+      46.7,
+      111.3,
+      62.3,
+      66.7,
+      40.9,
+      106.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        102738.053,
+        21281.77
+       ],
+       "fusion": [
+        "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+       ],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_prof",
+     "valor": "19.5 mm",
+     "ms": [
+      44.6,
+      43.2,
+      50.0,
+      121.5,
+      67.7,
+      49.3,
+      33.3,
+      94.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        88755.876,
+        22667.858
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_prof",
+     "valor": "19.999 mm",
+     "ms": [
+      40.0,
+      45.0,
+      42.0,
+      35.7,
+      119.8,
+      58.9,
+      59.8,
+      48.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        88014.23,
+        22744.271
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_prof",
+     "valor": "20 mm",
+     "ms": [
+      61.1,
+      48.0,
+      53.3,
+      55.7,
+      125.3,
+      50.6,
+      68.2,
+      45.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        18,
+        88012.744,
+        19771.894
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "d_agujero",
+     "valor": "1.5 mm",
+     "ms": [
+      131.0,
+      62.1,
+      47.8,
+      50.7,
+      118.0,
+      52.7,
+      63.8,
+      39.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        104995.974,
+        20294.181
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "margen_agujero",
+     "valor": "3.2 mm",
+     "ms": [
+      39.5,
+      34.4,
+      46.6,
+      60.0,
+      122.7,
+      35.4,
+      60.4,
+      60.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "margen_agujero",
+     "valor": "3.01 mm",
+     "ms": [
+      50.7,
+      46.6,
+      38.6,
+      43.4,
+      107.3,
+      51.0,
+      38.3,
+      49.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "margen_agujero",
+     "valor": "3 mm",
+     "ms": [
+      117.7,
+      75.9,
+      66.3,
+      43.9,
+      103.8,
+      57.7,
+      44.4,
+      59.9
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        26,
+        102875.398,
+        21213.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "margen_agujero",
+     "valor": "2.5 mm",
+     "ms": [
+      61.1,
+      79.8,
+      66.9,
+      108.5,
+      78.6,
+      60.6,
+      75.8,
+      136.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        2,
+        26,
+        102965.43,
+        20675.641
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "paso_x",
+     "valor": "86.8 mm",
+     "ms": [
+      54.6,
+      53.6,
+      38.9,
+      35.4,
+      104.3,
+      53.6,
+      36.4,
+      42.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        102875.398,
+        21213.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "paso_x",
+     "valor": "87 mm",
+     "ms": [
+      48.8,
+      34.8,
+      46.4,
+      51.8,
+      101.1,
+      67.4,
+      44.0,
+      46.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        21,
+        102875.398,
+        21213.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "paso_x",
+     "valor": "90 mm",
+     "ms": [
+      57.8,
+      44.5,
+      42.3,
+      44.4,
+      112.6,
+      36.7,
+      36.3,
+      68.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        21,
+        103440.885,
+        20652.655
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_x",
+     "valor": "74 mm",
+     "ms": [
+      36.7,
+      44.2,
+      46.1,
+      100.3,
+      64.9,
+      51.7,
+      48.9,
+      115.6
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        95675.398,
+        21693.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_x",
+     "valor": "80 mm",
+     "ms": [
+      54.7,
+      48.0,
+      43.7,
+      119.5,
+      45.5,
+      34.7,
+      36.1,
+      43.9
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        19,
+        93875.398,
+        21813.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_x",
+     "valor": "7 mm",
+     "ms": [
+      45.5,
+      52.9,
+      65.1,
+      115.8,
+      58.2,
+      57.1,
+      42.9,
+      123.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        115638.053,
+        20421.77
+       ],
+       "fusion": [
+        "RedondeoCaja Error: The fillet/chamfer could not be created at the requested size. Try adjusting the size, deselecting s"
+       ],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_y",
+     "valor": "8 mm",
+     "ms": [
+      56.9,
+      48.7,
+      58.9,
+      123.7,
+      59.3,
+      45.6,
+      54.5,
+      107.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        113875.398,
+        20773.097
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_y",
+     "valor": "7 mm",
+     "ms": [
+      57.6,
+      63.1,
+      118.2,
+      44.1,
+      45.1,
+      40.2,
+      102.3,
+      43.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        114366.936,
+        20755.423
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "soporte",
+     "parametro": "caja_y",
+     "valor": "5 mm",
+     "ms": [
+      45.8,
+      35.8,
+      37.6,
+      107.4,
+      71.6,
+      67.9,
+      117.8,
+      51.6
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        115323.376,
+        20732.337
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    }
+   ]
+  },
+  "eje": {
+   "resumen": [
+    "eje d2 = 30 mm: 2 resultados distintos",
+    "     1 veces (1, 17, 83743.981, 14875.661)  Fusion: BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfi",
+    "     8 veces (1, 17, 83743.981, 14875.661)  Fusion: sano",
+    "eje l2 = 0 mm: 2 resultados distintos",
+    "     1 veces (1, 17, 83743.981, 14875.661)  Fusion: BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil",
+    "     8 veces (1, 17, 83743.981, 14875.661)  Fusion: sano",
+    "16 cambios, 8 recálculos cada uno: 2 no repetibles; Fusion avisa en 2. Recalcular todo: 28.7 a 115.4 ms"
+   ],
+   "filas": [
+    {
+     "pieza": "eje",
+     "parametro": "r_hombro",
+     "valor": "0.1 mm",
+     "ms": [
+      41.0,
+      112.3,
+      31.5,
+      31.7,
+      53.5,
+      44.2,
+      86.6,
+      37.9
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        83730.331,
+        14899.491
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "ranura_ancho",
+     "valor": "0.6 mm",
+     "ms": [
+      35.4,
+      43.0,
+      31.4,
+      28.7,
+      37.0,
+      100.7,
+      41.4,
+      41.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        84066.308,
+        14898.28
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d3",
+     "valor": "12 mm",
+     "ms": [
+      40.1,
+      31.9,
+      43.1,
+      44.9,
+      85.9,
+      29.0,
+      38.3,
+      43.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        73685.491,
+        13629.811
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d_agujero",
+     "valor": "19.4 mm",
+     "ms": [
+      39.5,
+      46.2,
+      53.4,
+      35.5,
+      29.9,
+      105.1,
+      47.7,
+      39.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        76736.782,
+        15797.758
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d_agujero",
+     "valor": "19.99 mm",
+     "ms": [
+      32.0,
+      55.9,
+      42.9,
+      49.7,
+      105.4,
+      47.0,
+      41.7,
+      41.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        76135.196,
+        15856.406
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d_agujero",
+     "valor": "20 mm",
+     "ms": [
+      29.8,
+      98.9,
+      60.1,
+      58.2,
+      44.3,
+      94.4,
+      35.1,
+      43.7
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        76124.83,
+        12087.489
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d_agujero",
+     "valor": "22 mm",
+     "ms": [
+      54.4,
+      46.8,
+      31.9,
+      42.5,
+      106.7,
+      42.6,
+      43.4,
+      59.3
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        15,
+        75936.064,
+        12049.736
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "prof_agujero",
+     "valor": "60 mm",
+     "ms": [
+      55.8,
+      45.9,
+      49.1,
+      48.7,
+      109.5,
+      35.3,
+      33.4,
+      47.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        81387.786,
+        15818.138
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "l3",
+     "valor": "700 mm",
+     "ms": [
+      42.2,
+      29.9,
+      30.0,
+      54.8,
+      94.4,
+      49.1,
+      54.1,
+      31.7
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        287947.503,
+        55716.365
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "ranura_prof",
+     "valor": "14.9 mm",
+     "ms": [
+      39.6,
+      103.2,
+      55.2,
+      46.6,
+      49.3,
+      95.3,
+      34.8,
+      47.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        82026.409,
+        15768.124
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "ranura_prof",
+     "valor": "14.999 mm",
+     "ms": [
+      52.1,
+      103.5,
+      40.0,
+      54.3,
+      44.8,
+      49.1,
+      113.5,
+      45.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        82026.315,
+        15766.321
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "ranura_prof",
+     "valor": "15 mm",
+     "ms": [
+      59.2,
+      40.3,
+      46.2,
+      47.0,
+      93.0,
+      36.4,
+      45.2,
+      58.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        2,
+        16,
+        82026.315,
+        15766.302
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d2",
+     "valor": "30 mm",
+     "ms": [
+      115.4,
+      52.7,
+      44.0,
+      34.6,
+      42.0,
+      110.8,
+      48.5,
+      37.3
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+       ],
+       "fusion": [
+        "BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfi"
+       ],
+       "veces": 1
+      },
+      {
+       "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+       ],
+       "fusion": [],
+       "veces": 8
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "d2",
+     "valor": "29 mm",
+     "ms": [
+      32.2,
+      36.3,
+      32.9,
+      82.6,
+      33.4,
+      55.2,
+      55.2,
+      31.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        59899.293,
+        12301.125
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "l2",
+     "valor": "0.001 mm",
+     "ms": [
+      30.6,
+      56.0,
+      32.3,
+      48.6,
+      110.3,
+      53.2,
+      52.2,
+      30.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        33479.755,
+        9849.238
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "eje",
+     "parametro": "l2",
+     "valor": "0 mm",
+     "ms": [
+      50.9,
+      54.7,
+      112.0,
+      34.4,
+      32.2,
+      42.0,
+      39.1,
+      106.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+       ],
+       "fusion": [
+        "BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil"
+       ],
+       "veces": 1
+      },
+      {
+       "huella": [
+        1,
+        17,
+        83743.981,
+        14875.661
+       ],
+       "fusion": [],
+       "veces": 8
+      }
+     ]
+    }
+   ]
+  },
+  "impreso": {
+   "resumen": [
+    "impreso nervio_esp = 0 mm: 2 resultados distintos",
+    "     1 veces (1, 23, 24883.011, 13233.222)  Fusion: BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoN",
+    "     8 veces (1, 23, 24883.011, 13233.222)  Fusion: sano",
+    "17 cambios, 8 recálculos cada uno: 1 no repetibles; Fusion avisa en 1. Recalcular todo: 50.1 a 158.9 ms"
+   ],
+   "filas": [
+    {
+     "pieza": "impreso",
+     "parametro": "ang_voladizo",
+     "valor": "60 deg",
+     "ms": [
+      54.2,
+      71.0,
+      133.8,
+      86.5,
+      80.2,
+      108.6,
+      85.9,
+      71.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        25,
+        34711.202,
+        16241.151
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ang_voladizo",
+     "valor": "89 deg",
+     "ms": [
+      62.0,
+      129.8,
+      68.6,
+      74.2,
+      150.0,
+      75.3,
+      66.6,
+      128.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        26,
+        7837529.092,
+        3874703.551
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ang_voladizo",
+     "valor": "0 deg",
+     "ms": [
+      56.7,
+      51.1,
+      130.5,
+      55.2,
+      72.5,
+      72.3,
+      128.9,
+      85.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        21778.628,
+        12346.412
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ang_voladizo",
+     "valor": "-30 deg",
+     "ms": [
+      70.6,
+      129.2,
+      65.9,
+      78.5,
+      144.6,
+      54.1,
+      71.5,
+      77.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        20153.357,
+        11959.348
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ventana_ancho",
+     "valor": "12 mm",
+     "ms": [
+      64.7,
+      129.5,
+      84.9,
+      50.4,
+      147.8,
+      57.6,
+      79.1,
+      140.6
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24563.011,
+        13137.222
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ventana_ancho",
+     "valor": "20 mm",
+     "ms": [
+      65.6,
+      68.0,
+      123.0,
+      55.4,
+      54.8,
+      81.3,
+      129.5,
+      55.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        24,
+        24271.285,
+        13025.309
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ventana_ancho",
+     "valor": "31.9 mm",
+     "ms": [
+      129.6,
+      87.0,
+      81.1,
+      143.3,
+      82.9,
+      84.9,
+      137.2,
+      69.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        25,
+        23823.559,
+        12877.797
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ventana_ancho",
+     "valor": "32 mm",
+     "ms": [
+      116.8,
+      95.0,
+      73.3,
+      128.4,
+      70.6,
+      67.9,
+      156.6,
+      69.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        26,
+        23819.559,
+        12796.597
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "ventana_ancho",
+     "valor": "40 mm",
+     "ms": [
+      51.3,
+      139.1,
+      84.4,
+      78.6,
+      147.3,
+      68.0,
+      96.3,
+      138.2
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        26,
+        23819.559,
+        12796.597
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "nervio_esp",
+     "valor": "0.3 mm",
+     "ms": [
+      66.4,
+      121.8,
+      75.8,
+      84.5,
+      158.9,
+      93.4,
+      93.8,
+      110.3
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24207.011,
+        13233.222
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "nervio_esp",
+     "valor": "0.001 mm",
+     "ms": [
+      50.1,
+      61.7,
+      153.9,
+      72.9,
+      67.9,
+      142.6,
+      90.6,
+      72.8
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24051.531,
+        13233.222
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "nervio_esp",
+     "valor": "0 mm",
+     "ms": [
+      87.3,
+      135.6,
+      82.6,
+      58.6,
+      149.1,
+      91.8,
+      57.7,
+      129.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+       ],
+       "fusion": [
+        "BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoN"
+       ],
+       "veces": 1
+      },
+      {
+       "huella": [
+        1,
+        23,
+        24883.011,
+        13233.222
+       ],
+       "fusion": [],
+       "veces": 8
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "d_pin",
+     "valor": "1 mm",
+     "ms": [
+      75.7,
+      68.6,
+      58.3,
+      135.8,
+      58.1,
+      64.9,
+      129.1,
+      76.5
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24908.143,
+        13220.655
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "d_horizontal",
+     "valor": "12 mm",
+     "ms": [
+      77.0,
+      153.6,
+      88.1,
+      77.7,
+      132.7,
+      73.6,
+      63.6,
+      129.4
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        24543.719,
+        13138.974
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "pared_alto",
+     "valor": "300 mm",
+     "ms": [
+      84.5,
+      136.1,
+      76.8,
+      73.6,
+      140.8,
+      64.2,
+      81.3,
+      116.1
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        87283.011,
+        46513.222
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "pared_esp",
+     "valor": "0.3 mm",
+     "ms": [
+      108.5,
+      62.0,
+      66.2,
+      130.5,
+      82.6,
+      55.5,
+      148.0,
+      56.9
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        16255.626,
+        12763.878
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    },
+    {
+     "pieza": "impreso",
+     "parametro": "pared_esp",
+     "valor": "0.001 mm",
+     "ms": [
+      104.8,
+      62.8,
+      76.2,
+      146.6,
+      59.6,
+      56.8,
+      106.8,
+      68.0
+     ],
+     "fotos": [
+      {
+       "huella": [
+        1,
+        23,
+        15558.44,
+        12725.95
+       ],
+       "fusion": [],
+       "veces": 9
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "aviso": {
+  "resumen": [
+   "== eje l2 ",
+   "   original, 40 mm          40 mm    (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: -",
+   "   cambiado a 0 mm          0 mm     (1, 17, 83743.981, 14875.661)  Fusion: BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dim  restringido: True  cotas que no cumplen: ['d16 = l2 pide 0.0 mm y mide 40.0']",
+   "   recalculado todo         0 mm     (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: ['d16 = l2 pide 0.0 mm y mide 40.0']",
+   "   devuelto a 40 mm         40 mm    (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: -",
+   "== eje d2 ",
+   "   original, 40 mm          40 mm    (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: -",
+   "   cambiado a 30 mm         30 mm    (1, 17, 83743.981, 14875.661)  Fusion: BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising  restringido: True  cotas que no cumplen: ['d17 = d2 / 2 pide 15.0 mm y mide 20.0']",
+   "   recalculado todo         30 mm    (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: ['d17 = d2 / 2 pide 15.0 mm y mide 20.0']",
+   "   devuelto a 40 mm         40 mm    (1, 17, 83743.981, 14875.661)  Fusion: sano  restringido: True  cotas que no cumplen: -",
+   "== impreso nervio_esp ",
+   "   original, 1.6 mm         1.6 mm   (1, 23, 24883.011, 13233.222)  Fusion: sano  restringido: True  cotas que no cumplen: -",
+   "   cambiado a 0 mm          0 mm     (1, 23, 24883.011, 13233.222)  Fusion: BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revi  restringido: True  cotas que no cumplen: ['d24 = nervio_esp pide 0.0 mm y mide 1.6']",
+   "   recalculado todo         0 mm     (1, 23, 24883.011, 13233.222)  Fusion: sano  restringido: True  cotas que no cumplen: ['d24 = nervio_esp pide 0.0 mm y mide 1.6']",
+   "   devuelto a 1.6 mm        1.6 mm   (1, 23, 24883.011, 13233.222)  Fusion: sano  restringido: True  cotas que no cumplen: -"
+  ],
+  "filas": [
+   {
+    "pieza": "eje",
+    "parametro": "l2",
+    "pasos": [
+     {
+      "paso": "original, 40 mm",
+      "valor": "40 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     },
+     {
+      "paso": "cambiado a 0 mm",
+      "valor": "0 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [
+       "BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil"
+      ],
+      "restringido": true,
+      "no_cumplen": [
+       "d16 = l2 pide 0.0 mm y mide 40.0"
+      ]
+     },
+     {
+      "paso": "recalculado todo",
+      "valor": "0 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": [
+       "d16 = l2 pide 0.0 mm y mide 40.0"
+      ]
+     },
+     {
+      "paso": "devuelto a 40 mm",
+      "valor": "40 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     }
+    ]
+   },
+   {
+    "pieza": "eje",
+    "parametro": "d2",
+    "pasos": [
+     {
+      "paso": "original, 40 mm",
+      "valor": "40 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     },
+     {
+      "paso": "cambiado a 30 mm",
+      "valor": "30 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [
+       "BocetoPerfil Warning: d17 : d2 / 2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfi"
+      ],
+      "restringido": true,
+      "no_cumplen": [
+       "d17 = d2 / 2 pide 15.0 mm y mide 20.0"
+      ]
+     },
+     {
+      "paso": "recalculado todo",
+      "valor": "30 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": [
+       "d17 = d2 / 2 pide 15.0 mm y mide 20.0"
+      ]
+     },
+     {
+      "paso": "devuelto a 40 mm",
+      "valor": "40 mm",
+      "huella": [
+       1,
+       17,
+       83743.981,
+       14875.661
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     }
+    ]
+   },
+   {
+    "pieza": "impreso",
+    "parametro": "nervio_esp",
+    "pasos": [
+     {
+      "paso": "original, 1.6 mm",
+      "valor": "1.6 mm",
+      "huella": [
+       1,
+       23,
+       24883.011,
+       13233.222
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     },
+     {
+      "paso": "cambiado a 0 mm",
+      "valor": "0 mm",
+      "huella": [
+       1,
+       23,
+       24883.011,
+       13233.222
+      ],
+      "fusion": [
+       "BocetoNervio Warning: d24 : nervio_espFailed to solve. Please try revising dimensions or constraints.Compute FailedBocetoN"
+      ],
+      "restringido": true,
+      "no_cumplen": [
+       "d24 = nervio_esp pide 0.0 mm y mide 1.6"
+      ]
+     },
+     {
+      "paso": "recalculado todo",
+      "valor": "0 mm",
+      "huella": [
+       1,
+       23,
+       24883.011,
+       13233.222
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": [
+       "d24 = nervio_esp pide 0.0 mm y mide 1.6"
+      ]
+     },
+     {
+      "paso": "devuelto a 1.6 mm",
+      "valor": "1.6 mm",
+      "huella": [
+       1,
+       23,
+       24883.011,
+       13233.222
+      ],
+      "fusion": [],
+      "restringido": true,
+      "no_cumplen": []
+     }
+    ]
+   }
+  ]
+ }
+}

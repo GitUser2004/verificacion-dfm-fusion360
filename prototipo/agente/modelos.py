@@ -1,5 +1,6 @@
 """Los modelos que se pueden usar. Todos tienen el mismo método, así que se intercambian."""
 import json
+import urllib.error
 import urllib.request
 
 
@@ -44,21 +45,38 @@ class Ollama(Modelo):
 class LMStudio(Modelo):
     """Modelo local servido por LM Studio (lms server start). Se nombra 'modelo' o 'modelo@puerto'."""
 
+    CONTEXTO, DESCARGAR_TRAS_S = 4096, 1800
+
     def __init__(self, modelo='nvidia-nemotron-3-nano-4b', url=None, razonar=False):
         self.modelo, _, puerto = modelo.partition('@')
-        self.url, self.razonar = url or 'http://localhost:' + (puerto or '1234'), razonar
+        self.url, self.razonar = url or 'http://127.0.0.1:' + (puerto or '1234'), razonar
+
+    def _llamar(self, ruta, cuerpo=None, espera=120):
+        datos = None if cuerpo is None else json.dumps(cuerpo).encode('utf-8')
+        req = urllib.request.Request(self.url + ruta, datos, {'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=espera) as r:
+            return json.load(r)
+
+    def _cargar(self):
+        """LM Studio carga solo, pero con un contexto enorme: ocupó 5.7 de los 6 GB de la GPU, que Fusion también
+        usa. Se le pide antes con lo justo. Si esta API no está (versión vieja), que lo cargue como sepa."""
+        try:
+            modelos = self._llamar('/api/v1/models', espera=10)['models']
+            if any(m['key'] == self.modelo and not m['loaded_instances'] for m in modelos):
+                self._llamar('/api/v1/models/load', {'model': self.modelo, 'context_length': self.CONTEXTO,
+                                                     'ttl_seconds': self.DESCARGAR_TRAS_S})
+        except (urllib.error.HTTPError, ValueError, KeyError, TypeError):
+            pass   # sin conexión no se atrapa: no hay a quién preguntarle
 
     def pedir(self, sistema, pedido, esquema, ejemplos=()):
+        self._cargar()
         cuerpo = {'model': self.modelo, 'temperature': 0, 'max_tokens': 2000,
                   'messages': [{'role': 'system', 'content': sistema}] + turnos(pedido, ejemplos),
                   'response_format': {'type': 'json_schema',
                                       'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}}
-        if not self.razonar:   # tarda el triple y no hace falta: el motor ya hizo el análisis
+        if not self.razonar:   # tarda mucho más y no hace falta: el motor ya hizo el análisis
             cuerpo['reasoning_effort'] = 'none'
-        req = urllib.request.Request(self.url + '/v1/chat/completions', json.dumps(cuerpo).encode('utf-8'),
-                                     {'Content-Type': 'application/json'})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(json.load(r)['choices'][0]['message']['content'])
+        return json.loads(self._llamar('/v1/chat/completions', cuerpo)['choices'][0]['message']['content'])
 
 
 class Haiku(Modelo):

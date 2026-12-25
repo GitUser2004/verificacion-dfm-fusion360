@@ -40,6 +40,7 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `17_extractor` | Extractor y motor del prototipo: piezas de prueba, diseño abierto o tiempos en NIST | Documentos nuevos que cierra sin guardar |
 | `18_verificador` | Ciclo completo del prototipo (revisar, aconsejar, aplicar, revertir) y manejo del add-in | Documentos nuevos que cierra sin guardar |
 | `19_deshacer` | Probar valores sin dejar pasos en Ctrl+Z: cambiar y devolver contra un comando que se cancela | Documentos nuevos que cierra sin guardar |
+| `20_misma_receta` | Si los mismos parámetros dan siempre la misma pieza: caminos, orden de las aristas y recálculo completo | Documentos nuevos que cierra sin guardar |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por
@@ -189,6 +190,41 @@ Demo 13 y `python capturas/anotar.py por_error`. En [capturas/por_error](captura
 De 42 combinaciones error-pieza, 26 se reprodujeron y 16 no aplican. De las 26, 23 son silenciosas. En tres Fusion sí avisa: el chavetero y la caja que no cortan nada ("No target body"), y el salto del boceto en el soporte fresado, donde solo avisa de dos aristas perdidas en el redondeo y no de que la caja quedó medio fuera de la placa. Dos casos no salieron como en el bloque: con ancho negativo la ranura del eje se mete en el hombro y la ventana del impreso se corre 4 mm, en vez de quedar igual que con el valor positivo.
 
 Las 40 piezas con su error (14 del bloque y 26 de las piezas de ejemplo) están guardadas en Fusion, en el proyecto **Taller** del hub `fusion360`, carpeta `Errores silenciosos/<NN_error>`, con nombres como `01_pared_micra - eje torneado` (demo 14). Conservan el historial, así que al abrirlas se puede cambiar el parámetro y ver aparecer o desaparecer el error; las caras del defecto quedan en rojo. Reabrí tres (incluido el eje del caso 14) y la geometría coincide con la de las capturas.
+
+### Dos errores más, que el historial no muestra
+
+Demo 20 (24-dic-2026, Fusion 2707.1.38), resultados en `salidas/20_misma_receta.json`. Aparecieron al investigar por
+qué una misma prueba daba a veces 2 esquinas vivas y a veces 4.
+
+**15. El orden en que se eligieron las aristas de un redondeo decide si después falla.** Una caja de 30 mm con cuatro
+esquinas de 4 mm se angosta a 5 mm, donde dos radios de 4 ya no caben. Se construyó con los 24 órdenes posibles de
+elegir las cuatro aristas, dos veces:
+
+| Las dos primeras aristas elegidas | Órdenes | Resultado al angostar |
+|---|---|---|
+| Las dos de un mismo extremo angosto | 8 | Fusion falla: "The fillet/chamfer could not be created" |
+| Cualquier otro par | 16 | Fusion la da por sana, con esquinas vivas donde los radios se cruzan |
+
+Los 48 resultados cumplen la regla. El historial se ve igual en los dos casos. Las reglas de fresado lo detectan siempre,
+porque quedan esquinas vivas. El soporte de la demo 18, hecho 21 veces con el mismo código, falló en 4: lo más probable
+es que la API no entregue siempre las aristas en el mismo orden, pero en esas corridas no se registró.
+
+**16. Recalcular todo borra el aviso de un boceto que no se pudo resolver.** Si un parámetro pide algo imposible, Fusion
+avisa y deja la geometría anterior. Al recalcular todo (*Compute All*) el aviso desaparece, y la pieza queda "sana" y
+"totalmente restringida" con una cota que no se cumple:
+
+| Pieza | Parámetro | La cota pide | El boceto mide | Fusion tras recalcular |
+|---|---|---|---|---|
+| Eje | `l2` = 0 mm | 0 mm | 40 mm | Sano |
+| Eje | `d2` = 30 mm | 15 mm (radio) | 20 mm | Sano |
+| Impreso | `nervio_esp` = 0 mm | 0 mm | 1.6 mm | Sano |
+
+De 54 cambios probados en las tres piezas, Fusion avisó en 5, y en 3 de esos el aviso desaparece así. Se detecta
+comparando cada cota lineal con la distancia real entre los puntos que acota (`cotas_que_no_cumplen`): encontró los tres
+casos y ninguno en las piezas originales. Todavía no está en el verificador. No se probó si pasa lo mismo al guardar y
+volver a abrir.
+
+En los otros 51 cambios, recalcular todo 8 veces dio siempre la misma pieza (29 a 159 ms cada vez).
 
 ### Qué dicen Autodesk y los usuarios
 

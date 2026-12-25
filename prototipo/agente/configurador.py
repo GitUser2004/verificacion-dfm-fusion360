@@ -211,13 +211,24 @@ def leer_sin_modelo(texto):
     return {'umbrales': umbrales, 'fresas': {'accion': accion, 'lista': fresas}}
 
 
-def dudas(lectura, texto):
-    """Lo que se entendió pero podría ser otra cosa: un alcance escrito una vez y puesto a varias fresas."""
-    escritos = [v for v, _ in numeros(texto)]
-    puestos = [numeros(f['alcance'], sueltos=True)[0][0] for f in lectura['fresas']['lista']
-               if numeros(f['alcance'], sueltos=True)]
-    return ['El alcance de {:g} aparece una vez y quedó en {} fresas: revisa si es de todas.'.format(a, puestos.count(a))
-            for a in dict.fromkeys(puestos) if puestos.count(a) > 1 and escritos.count(a) == 1]
+_SUAVE = re.compile(r'deber[ií]a|recom|sugi?er|conven|conviene|ideal|prefer')
+
+
+def dudas(lectura, texto, ajustes):
+    """Lo que se entendió pero podría ser otra cosa. Se le dice al diseñador antes de que apruebe."""
+    if not ajustes:
+        return []
+    salida = []
+    if '?' in texto:
+        salida.append('Tu texto parece una pregunta: revisa que de verdad quieras este cambio.')
+    if 'radio_por_profundidad_limite' in ajustes and _SUAVE.search(texto.lower()):
+        salida.append('El radio quedó como límite. Si es solo una recomendación, escribe «radio recomendado».')
+    if 'fresas' in ajustes:
+        escritos = [v for v, _ in numeros(texto)]
+        puestos = [n[0][0] for n in (numeros(f['alcance'], sueltos=True) for f in lectura['fresas']['lista']) if n]
+        salida += ['El alcance de {:g} aparece una vez y quedó en {} fresas: revisa si es de todas.'.format(
+            a, puestos.count(a)) for a in dict.fromkeys(puestos) if puestos.count(a) > 1 and escritos.count(a) == 1]
+    return salida
 
 
 def configurar(modelo, texto, vigentes):
@@ -232,4 +243,4 @@ def configurar(modelo, texto, vigentes):
         ajustes, rechazos, inventados = a_ajustes(lectura, texto, vigentes)
         salida.update(fuente='respaldo', error=repr(e))
     return dict(salida, ajustes=ajustes, rechazos=rechazos, inventados=inventados, lectura=lectura,
-                dudas=dudas(lectura, texto) if 'fresas' in ajustes else [])
+                dudas=dudas(lectura, texto, ajustes))

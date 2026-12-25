@@ -323,6 +323,14 @@ def test_configurar_con_modelo_y_sin_modelo():
     r = configurar(Fijo({'umbrales': [], 'fresas': {'accion': 'reemplazar', 'lista': [
         {'diametro': '6', 'alcance': '7'}, {'diametro': '2', 'alcance': '7'}]}}), 'una fresa de 6 y otra de 2 con alcance 7', U)
     assert r['fuente'] == 'Fijo' and 'quedó en 2 fresas' in r['dudas'][0]
+    def con_dudas(texto, umbrales=(), fresas=()):
+        return configurar(Fijo({'umbrales': [{'umbral': u, 'numero': n} for u, n in umbrales], 'fresas': {
+            'accion': 'reemplazar' if fresas else 'ninguna', 'lista': [{'diametro': d, 'alcance': ''} for d in fresas]}}),
+            texto, U)['dudas']
+    assert 'parece una pregunta' in con_dudas('¿Qué fresa va para un radio de 3 mm?', fresas=['3'])[0]
+    assert 'quedó como límite' in con_dudas('Sugiero radios de un cuarto del fondo', [('radio_minimo', '1/4')])[0]
+    assert con_dudas('El radio tiene que ser un cuarto del fondo', [('radio_minimo', '1/4')]) == []
+    assert con_dudas('¿Qué hora es?') == []   # sin cambio no hay de qué dudar
     caido = configurar(Fijo(TimeoutError('sin red')), 'fresa de 4 mm con 12 mm de alcance', U)
     assert caido['fuente'] == 'respaldo' and pares(caido['ajustes']) == [(4, 12)] and 'sin red' in caido['error']
     raro = configurar(Fijo({'otra': 'cosa'}), 'avisa si la cavidad pasa de 3', U)   # no cumple el esquema
@@ -353,29 +361,53 @@ def test_catalogo_de_umbrales():
     assert revisar_ajustes(U, malos)[0] == {} and len(revisar_ajustes(U, malos)[1]) == 3   # archivo dañado
 
 
-def test_lmstudio_contra_servidor_falso():
-    recibido = {}
+def servidor_falso(cargado, con_api=True):
+    """Hace de LM Studio. Devuelve (servidor, pedidos recibidos)."""
+    pedidos = []
 
     class Servidor(BaseHTTPRequestHandler):
-        def do_POST(self):
-            recibido.update(json.loads(self.rfile.read(int(self.headers['Content-Length']))), ruta=self.path)
-            self.send_response(200)
+        def contestar(self, cuerpo, estado=200):
+            self.send_response(estado)
             self.end_headers()
+            self.wfile.write(json.dumps(cuerpo).encode())
+
+        def do_GET(self):
+            pedidos.append((self.path, None))
+            if con_api:
+                self.contestar({'models': [{'key': 'm', 'loaded_instances': ['x'] if cargado else []}]})
+            else:
+                self.contestar({'error': 'no existe'}, 404)
+
+        def do_POST(self):
+            pedidos.append((self.path, json.loads(self.rfile.read(int(self.headers['Content-Length'])))))
             contenido = json.dumps({'parametro': 'b', 'explicacion': 'más ancho'})
-            self.wfile.write(json.dumps({'choices': [{'message': {'content': contenido}}]}).encode())
+            self.contestar({'choices': [{'message': {'content': contenido}}]})
 
         def log_message(self, *a):
             pass
-
     s = HTTPServer(('127.0.0.1', 0), Servidor)
     threading.Thread(target=s.serve_forever, daemon=True).start()
-    try:
-        r = asesorar(LMStudio('m', 'http://127.0.0.1:{}'.format(s.server_port)), {}, CANDIDATOS)
-    finally:
-        s.shutdown()
-        s.server_close()
-    assert r == {'parametro': 'b', 'explicacion': 'más ancho', 'fuente': 'LMStudio'}
-    assert recibido['ruta'] == '/v1/chat/completions' and recibido['response_format']['type'] == 'json_schema'
+    return s, pedidos
+
+
+def test_lmstudio_contra_servidor_falso():
+    for cargado, con_api, rutas in ((True, True, ['/api/v1/models', '/v1/chat/completions']),
+                                    (False, True, ['/api/v1/models', '/api/v1/models/load', '/v1/chat/completions']),
+                                    (False, False, ['/api/v1/models', '/v1/chat/completions'])):
+        s, pedidos = servidor_falso(cargado, con_api)
+        try:
+            r = asesorar(LMStudio('m@{}'.format(s.server_port)), {}, CANDIDATOS)
+        finally:
+            s.shutdown()
+            s.server_close()
+        assert r == {'parametro': 'b', 'explicacion': 'más ancho', 'fuente': 'LMStudio'}
+        assert [ruta for ruta, _ in pedidos] == rutas
+        assert pedidos[-1][1]['response_format']['type'] == 'json_schema' and pedidos[-1][1]['reasoning_effort'] == 'none'
+        if not cargado and con_api:   # lo justo de memoria, y se descarga solo
+            assert pedidos[1][1] == {'model': 'm', 'context_length': 4096, 'ttl_seconds': 1800}
+    inicio = time.perf_counter()
+    r = asesorar(LMStudio('m@{}'.format(s.server_port)), {}, CANDIDATOS)   # ya no hay nadie escuchando
+    assert r['fuente'] == 'respaldo' and time.perf_counter() - inicio < 5
 
 
 if __name__ == '__main__':

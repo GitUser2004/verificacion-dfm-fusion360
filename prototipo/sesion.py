@@ -298,6 +298,9 @@ class Verificador:
         config = self.estado['config']
         if version != self._lectura or not config:
             return
+        if 'ajustes' not in respuesta:   # error inesperado en el hilo: que el panel no se quede esperando
+            respuesta = {'ajustes': {}, 'dudas': [], 'fuente': 'motor',
+                         'rechazos': ['no pude leer el texto ({})'.format(respuesta.get('error'))]}
         self._lectura, self._propuestos = None, respuesta['ajustes']
         config.update(fase='propuesta' if self._propuestos else 'nada', rechazos=respuesta['rechazos'],
                       dudas=respuesta['dudas'], fuente=respuesta['fuente'],
@@ -422,7 +425,8 @@ class Verificador:
         if v.regla.id == 'topologia':
             return TOPOLOGIA[v.hallazgo.extra['tipo']][1]
         if v.hallazgo.medido == 0:
-            return 'Agrega un redondeo de al menos R{:.3g} mm en esa arista.'.format(self._objetivo(v))
+            return ('Agrega un redondeo de al menos R{:.3g} mm en esa arista. Si ya tiene uno, no cabe: agranda la '
+                    'cavidad o reduce el radio.').format(self._objetivo(v))
         return CONSEJOS[v.regla.id]
 
     def _sensibilidad(self, d, violacion):
