@@ -39,6 +39,7 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `12_perfil_maquina` | Compara las reglas con y sin perfil de máquina y herramientas | Documentos nuevos que cierra sin guardar |
 | `17_extractor` | Extractor y motor del prototipo: piezas de prueba, diseño abierto o tiempos en NIST | Documentos nuevos que cierra sin guardar |
 | `18_verificador` | Ciclo completo del prototipo (revisar, aconsejar, aplicar, revertir) y manejo del add-in | Documentos nuevos que cierra sin guardar |
+| `19_deshacer` | Probar valores sin dejar pasos en Ctrl+Z: cambiar y devolver contra un comando que se cancela | Documentos nuevos que cierra sin guardar |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por
@@ -226,6 +227,9 @@ chavetero del eje sale como información: "requiere una operación secundaria de
 
 ### Errores inyectados cambiando un parámetro
 
+Cifras del 24-dic-2026, ya con los límites validados. Son las mismas que con los anteriores: dos casos
+tuvieron que cambiar de valor para seguir siendo violación (`d_agujero` de 4 a 1.5 mm y `l3` de 160 a 700 mm).
+
 | | Resultado |
 |---|---|
 | Errores inyectados | 18 (6 de torneado, 5 de fresado, 7 de FDM) |
@@ -234,7 +238,7 @@ chavetero del eje sale como información: "requiere una operación secundaria de
 | Rastreo por caras llega al parámetro cambiado | 16 de 18 |
 | Rastreo por sensibilidad lo pone primero / entre los dos primeros | 15 / 17 de 18 |
 | Parámetros candidatos que deja cada método | 3.2 por caras, 1.6 por sensibilidad |
-| Costo de cada método | 17 a 20 ms por caras, 1.2 a 1.4 s por sensibilidad (16-nov y 3-dic) |
+| Costo de cada método | 16 a 20 ms por caras, 1.1 a 1.4 s por sensibilidad (16-nov, 3-dic y 24-dic) |
 | Corrección sugerida que resuelve sin crear otra violación | 17 de 18 |
 
 Los dos métodos de rastreo:
@@ -277,20 +281,32 @@ cáscara marcada como vacío, y la regla de rincón de hombro vivo, porque la ra
 no está. Consecuencia para el complemento: revertir una corrección poniendo el valor anterior
 no garantiza nada; hay que comparar la huella después de revertir.
 
+Hay una forma mejor para *probar* valores (demo 19): hacerlo en la vista previa de un comando y cancelarlo.
+Fusion descarta la transacción, la pieza vuelve idéntica también en este caso y no queda ningún paso en
+Ctrl+Z. Detalle en [docs/pruebas_interfaz.md](docs/pruebas_interfaz.md).
+
 ### Umbrales usados y su fuente
+
+Los de fresado y torneado siguen desde el 24-dic-2026 a [docs/validacion_reglas.md](docs/validacion_reglas.md),
+donde están las fuentes de cada uno. Donde las fuentes difieren hay dos niveles: aviso (recomendado) y
+violación (límite).
+
+| Proceso | Regla | Aviso | Violación | Antes |
+|---|---|---|---|---|
+| Torneado | Largo / diámetro, con contrapunto | - | 8 | Igual |
+| Torneado | Pared mínima | 0.8 mm | 0.5 mm | Solo 0.5 |
+| Torneado | Ancho mínimo de ranura exterior (el del inserto) | - | 1.2 mm | Igual |
+| Torneado | Diámetro mínimo (límite de un servicio) | - | 0.76 mm | Igual |
+| Torneado | Diámetro y largo máximos (torno de referencia Haas TL-1) | - | 203 y 762 mm | 100.33 y 228.6, la oferta de Protolabs |
+| Torneado | Radio de rincón de hombro (punta del inserto) | - | 0.4 mm | Igual |
+| Fresado | Profundidad de cavidad / ancho | 4 | El alcance de la fresa, con perfil | 4 como violación |
+| Fresado | Radio interno | 1/3 de la profundidad, y 4 mm con fresa de 6 | 1/6 de la profundidad, y 3 mm con fresa de 6 | 1/3 como violación |
+| Fresado | Pared mínima en metal | - | 0.8 mm | Igual |
+| Fresado | Profundidad de agujero / diámetro | 4 | 10 | 4 como violación |
+| Torneado | Profundidad de agujero axial / diámetro | - | 4 | Igual |
 
 | Proceso | Regla | Umbral | Fuente |
 |---|---|---|---|
-| Torneado | Largo / diámetro | 8 | Guías de torneado (resumen de búsqueda) |
-| Torneado | Pared mínima | 0.5 mm | Protolabs |
-| Torneado | Ancho mínimo de ranura exterior | 1.2 mm | Protolabs |
-| Torneado | Diámetro mínimo | 0.76 mm | Protolabs |
-| Torneado | Diámetro y largo máximos | 100.33 y 228.6 mm | Protolabs |
-| Torneado | Radio de rincón de hombro | 0.4 mm | Sin fuente: radio de punta de inserto habitual |
-| Fresado | Profundidad de cavidad / ancho | 4 | Hubs |
-| Fresado | Radio interno | 1/3 de la profundidad | Hubs |
-| Fresado | Pared mínima en metal | 0.8 mm | Hubs |
-| Fresado y torneado | Profundidad de agujero / diámetro | 4 | Hubs |
 | FDM | Voladizo sin soporte | 45° | Makerverse |
 | FDM | Luz sin apoyo | 5 mm | Makerverse |
 | FDM | Agujero horizontal sin soporte | 8 mm | Makerverse |
@@ -320,12 +336,15 @@ tiene 493.
 | Eje de herramienta fijo en +Z, como en las demos 05 y 08 | 922 |
 | Cada rasgo desde el montaje por el que se puede mecanizar | 222 |
 | Además con dos niveles de umbral y un filtro de grabados | 151: 57 violaciones, 88 avisos, 6 informativas |
+| Con los límites validados (24-dic-2026) | 201: 69 violaciones, 126 avisos, 6 informativas (953 con eje fijo) |
 
 Las reglas corrieron en las once piezas sin excepciones. Lo que mostró la revisión:
 
 - **El eje fijo no sirve en piezas reales.** 700 de las 922 alertas eran caras "tapadas" o esquinas mal clasificadas por mirar todo desde +Z. Evaluando seis montajes, una arista cóncava solo cuenta como esquina viva si la única forma de llegar es a lo largo de ella (pared contra pared); si la herramienta puede venir de frente a una de las dos caras es una unión suelo-pared normal.
-- **Las 105 "esquinas vivas" eran el logotipo NIST grabado**, comprobado en pantalla en CTC-01 y por posición en las demás. Son ciertas técnicamente e irrelevantes en la práctica. Un filtro por profundidad relativa las reconoce en 6 piezas y falla en 2 (FTC-06 y FTC-08), donde el grabado es más hondo: 28 de las 57 violaciones que quedan siguen siendo el logotipo.
-- **Las otras 29 violaciones dependen de la herramienta supuesta**: redondeos internos de 1.5 a 2.75 mm contra una fresa de 6 mm. Con una fresa de 3 mm pasarían.
+- **Las 105 "esquinas vivas" eran el logotipo NIST grabado**, comprobado en pantalla en CTC-01 y por posición en las demás. Son ciertas técnicamente e irrelevantes en la práctica. Un filtro por profundidad relativa las reconoce en 6 piezas y falla en 2 (FTC-06 y FTC-08), donde el grabado es más hondo: 28 de las violaciones que quedan siguen siendo el logotipo.
+- **Otras 29 violaciones dependen de la herramienta supuesta**: redondeos internos de 1.5 a 2.75 mm contra una fresa de 6 mm. Con una fresa de 3 mm pasarían.
+- **El límite de 1/6 separa los casos difíciles.** Con los límites validados, 12 avisos pasan a violación: ocho redondeos de 3.05 mm a 42 mm de fondo (FTC-08) y cuatro de 25 mm a unos 266 y 306 mm (CTC-02). Antes se confundían con los demás avisos.
+- **Recomendar una fresa más chica que el radio agrega ruido en piezas en pulgadas.** Los 50 avisos nuevos son radios de 3.18 a 3.52 mm contra los 4 mm recomendados con fresa de 6; 37 miden 3.175 mm (1/8 de pulgada).
 - **Un umbral de guía no es un límite duro.** El radio de "un tercio de la profundidad" marcaba redondeos de 10 mm en una caja de 50 mm, perfectamente mecanizables; y los agujeros entre 4 y 10 diámetros son habituales. Por eso ahora hay dos niveles: recomendado (aviso) y límite (violación).
 - **45 caras no las alcanza ningún montaje de 3 ejes.** En CTC-02 son las caras interiores de una carcasa que parece de fundición y el logotipo sobre una cara inclinada. La regla no se equivoca, pero la pieza no se hace entera por fresado: hace falta saber el proceso por cara. Las de las otras cuatro piezas no se revisaron una por una.
 - **En una pieza nativa de Fusion el grabado no habría que adivinarlo**: saldría de un texto de boceto o de una operación Emboss. Es el argumento a favor de usar el historial en vez de la geometría sola.
@@ -335,7 +354,7 @@ No encontré ningún defecto de diseño real en lo revisado; todas las alertas v
 **Paredes y rendijas (revisado el 3-dic).** Varias separaciones que antes se informaban en estas
 piezas eran falsas (0.10, 0.13, 0.19, 0.51, 0.56, 0.635 y 2 mm, entre otras): sus caras no se
 miran, son los dos lados de un redondeo, una cara que continúa en otra o un escalón. Los totales
-de la tabla de arriba no cambiaron al corregirlo (922 y 151). Lo que queda es geometría real,
+de la tabla de arriba no cambiaron al corregirlo (922 y 151; los límites nuevos son posteriores). Lo que queda es geometría real,
 revisada en pantalla en una pieza de cada tipo: una pared de 0.784 mm entre trazos del logotipo grabado
 (se repite en siete piezas), el ancho del trazo (3.06 mm; 4.60 mm en CTC-01), una canal de
 4.65 mm en FTC-07 y una muesca de 3 mm en FTC-10.
@@ -356,7 +375,8 @@ partir de unas 150 caras: hay que limitarla a las caras que cambiaron o correrla
 La tabla es del 16-nov. Al repetirla el 3-dic todo salió más lento, también la búsqueda de filos,
 cuyo código no cambió (1.1 a 1.9 veces). La pared mínima tardó 0.10 a 0.36 s hasta 405 caras y
 1.3 s en la de 493 (antes 0.63 s), y el total de la mayor subió de 8.7 a 15 s. No separé cuánto es
-de la máquina y cuánto de la corrección de distancias.
+de la máquina y cuánto de la corrección de distancias. El 24-dic, con Fusion 2707.1.38, los totales fueron 1.3 a
+2.5 s, 1.6 a 2.8 s, 4.9 s y 10.7 s para los cuatro grupos de la tabla.
 
 ## Perfil de máquina y herramientas
 
@@ -415,7 +435,7 @@ caras no las muestra enfrentadas, el par se descarta aunque se miren en otro pun
 - De las alertas en piezas de NIST revisé CTC-01 completa y CTC-02 en pantalla; el resto, por tipo y posición. No comparé contra los planos PDF.
 - Torneado y FDM usan un eje fijo (husillo en X, construcción en +Z) y solo caras planas para los voladizos; superficies curvas inclinadas no se evalúan.
 - El rastreo por sensibilidad mueve solo parámetros de usuario; un modelo sin parámetros con nombre necesitaría mover los de modelo, que son muchos más.
-- La ida y vuelta de la demo 09 se hizo por la API; no comprobé si deshacer con Ctrl+Z en la interfaz sí devuelve la pieza.
+- La ida y vuelta de la demo 09 se hizo por la API. Deshacer sí devuelve la pieza (demo 19), pero se lanzó el comando `UndoCommand`, no Ctrl+Z a mano.
 - Los casos de la demo 07 son prismáticos y de pocas caras; la distancia entre caras no adyacentes crece con el cuadrado del número de caras y falta medirla en piezas reales.
 - Caras astilla y casi-coincidencia en modelos importados y casi-tangencia no se reprodujeron. El salto de un boceto a la solución espejo sí (demos 09 y 11).
 - Las capturas de la demo 11 son de la vista 3D; el "sano" de cada lámina sale de leer por la API el estado de salud del historial, no de una captura de la línea de tiempo.

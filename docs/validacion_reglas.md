@@ -126,7 +126,11 @@ DFMPro, 3 en agujeros y 8 en esbeltez [N16] (L). SolidWorks además permite conf
 - Quedan por abrir las marcadas R: Autodesk (403), el código de radio de ISO 1832 y el torno suizo.
 - No cargaron o negaron el acceso: Misumi, Canadian Metalworking, un estudio de NAIT sobre esbeltez,
   TU Darmstadt (DIN 76) y la guía de Helical.
-- El código y el perfil no se cambiaron con estos resultados.
+- **Aplicado al código el 24-dic-2026** (`demos/procesos.py`, `demos/comun.py` y `prototipo/motor/catalogo.py`):
+  radio 1/3 y 1/6, fresa ≤ 1.5 × radio, profundidad/ancho como aviso, agujero 4 y 10, pared de torneado 0.8 y
+  0.5, y la envolvente del torno del perfil.
+- Validados pero todavía sin regla en el código: altura/espesor de pared (8 y 15), agujero mínimo (3 y 2.5),
+  largo de rosca (1.5 y 2 × D), salida de rosca (tabla de ISO 4755) y profundidad de ranura del inserto.
 
 ## 9. Referencias nuevas
 

@@ -39,6 +39,14 @@ def test_radio_menor_que_un_tercio_es_aviso():
     assert ids(evaluar(ctx, REGLAS, U)) == [('radio_recomendado', 'aviso')]
 
 
+def test_radio_justo_para_la_fresa_es_aviso():
+    # Fresa de 6: cabe desde R3, pero se recomienda R4 (fresa <= 1.5 x radio) aunque la caja sea poco honda.
+    def f(radio):
+        return ids(evaluar(con(radios_internos=[{'radio_mm': radio, 'profundidad_mm': 5}]), REGLAS, U))
+    assert f(2.9) == [('radio_herramienta', 'violacion')]
+    assert f(3.0) == f(3.9) == [('radio_recomendado', 'aviso')] and f(4.0) == []
+
+
 def test_radio_menor_que_un_sexto_es_violacion():
     ctx = con(radios_internos=[{'radio_mm': 4.0, 'profundidad_mm': 20}, {'radio_mm': 4.0, 'profundidad_mm': 25}])
     assert ids(evaluar(ctx, REGLAS, U)) == [('radio_limite', 'violacion'), ('radio_recomendado', 'aviso')]

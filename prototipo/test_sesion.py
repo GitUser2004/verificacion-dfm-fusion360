@@ -335,7 +335,7 @@ def test_al_aplicar_si_fusion_avisa_se_deshace():
     b = probar()
     b.aconsejar()
     b.esperar('propuesta')
-    b.v.c.aviso_de_fusion = lambda d: ['Redondeo Error']
+    b.v.c.aviso_de_fusion = lambda d: ['Redondeo Error'] if d.valores()['radio'] > 1 else []
     b.hacer('aplicar', revision=b.e['revision'])
     assert b.e['consejo']['fase'] == 'error' and b.diseno.valores()['radio'] == 1.0 and not b.e['reversible']
     b.v.cerrar()
@@ -350,6 +350,16 @@ def test_redondea_hacia_el_lado_que_corrige():
                                                          'no_variedad': 0}), radio=1.0, fondo=15.0, ancho=30.0))
     b.aconsejar()
     assert b.esperar('propuesta')['a'] == '3.15 mm' and b.diseno.valores()['radio'] == 1.0
+    b.v.cerrar()
+
+
+def test_una_advertencia_que_ya_estaba_no_impide_corregir():
+    b = probar()
+    b.v.c.aviso_de_fusion = lambda d: ['Boceto7 Warning: algo que no tiene que ver']
+    b.aconsejar()
+    assert b.esperar('propuesta')['a'] == '3.2 mm'
+    b.hacer('aplicar', revision=b.e['revision'])
+    assert b.e['consejo']['fase'] == 'aplicada' and b.diseno.valores()['radio'] > 3
     b.v.cerrar()
 
 

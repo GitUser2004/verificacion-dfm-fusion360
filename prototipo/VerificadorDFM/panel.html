@@ -81,7 +81,7 @@ function pintar(e) {
     const fila = nodo('div', 'botones');
     if (v.caras) fila.append(boton('Señalar', 'senalar', {revision: e.revision, i}));
     const consejo = boton('Aconsejar', 'aconsejar', {revision: e.revision, i});
-    consejo.title = 'Prueba cambios pequeños en los parámetros y los devuelve a su valor';
+    consejo.title = 'Prueba cambios en los parámetros sin modificar la pieza';
     fila.append(consejo);
     caja.append(fila);
     if (e.consejo && !aplicada && e.consejo.i === i) caja.append(pintarConsejo(e));

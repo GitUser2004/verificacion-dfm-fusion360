@@ -1,47 +1,47 @@
 {
-  "id": "20261203_211830_a3f0ad",
+  "id": "20261224_220422_7bc0f9",
   "ok": true,
   "result": {
     "resumen": [
       "Perfil: haas_referencia (Referencia tomada de la bibliografía. Sin confirmar con un taller real.)",
-      "== huecos [fresado]  ms {'sin_perfil': 48.038, 'con_perfil': 63.311}",
-      "   sin perfil: ['viol espesor_pared (0.6 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol relacion_aspecto_cavidad (20.0 vs 4.0)']",
-      "   con perfil: ['viol espesor_pared (0.6 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol relacion_aspecto_cavidad (20.0 vs 4.0)', 'viol rendija (0.4 vs 6.0)']",
-      "== cavidad [fresado]  ms {'sin_perfil': 20.364, 'con_perfil': 31.46}",
-      "   sin perfil: ['viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)']",
-      "   con perfil: ['viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)', 'viol radio_interno_minimo (4.0 vs 8.333)']",
-      "== largo [fresado]  ms {'sin_perfil': 5.843, 'con_perfil': 8.308}",
+      "== huecos [fresado]  ms {'sin_perfil': 71.958, 'con_perfil': 41.679}",
+      "   sin perfil: ['avis relacion_aspecto_cavidad (20.0 vs 4.0)', 'viol espesor_pared (0.6 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)']",
+      "   con perfil: ['avis relacion_aspecto_cavidad (20.0 vs 4.0)', 'viol espesor_pared (0.6 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol rendija (0.4 vs 6.0)']",
+      "== cavidad [fresado]  ms {'sin_perfil': 17.04, 'con_perfil': 50.579}",
+      "   sin perfil: ['viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)']",
+      "   con perfil: ['viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol alcance_herramienta (25.0 vs 19.99)', 'viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)', 'viol radio_interno_minimo (4.0 vs 4.167)']",
+      "== largo [fresado]  ms {'sin_perfil': 3.356, 'con_perfil': 4.09}",
       "   sin perfil: nada",
       "   con perfil: ['viol envolvente_de_maquina (800.0 vs 762)']",
-      "== redondeo exterior de 0.5 [fresado]  ms {'sin_perfil': 20.016, 'con_perfil': 26.108}",
+      "== redondeo exterior de 0.5 [fresado]  ms {'sin_perfil': 24.319, 'con_perfil': 32.498}",
       "   sin perfil: nada",
       "   con perfil: nada",
-      "== cajas en diagonal [fresado]  ms {'sin_perfil': 34.33, 'con_perfil': 43.066}",
+      "== cajas en diagonal [fresado]  ms {'sin_perfil': 41.433, 'con_perfil': 32.985}",
       "   sin perfil: ['viol espesor_pared (0.56569 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)']",
       "   con perfil: ['viol espesor_pared (0.56569 vs 0.8)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)', 'viol radio_interno_minimo (0.0 vs 3.0)']",
-      "== soporte base [fresado]  ms {'sin_perfil': 35.73, 'con_perfil': 55.115}",
+      "== soporte base [fresado]  ms {'sin_perfil': 26.018, 'con_perfil': 73.543}",
       "   sin perfil: nada",
       "   con perfil: nada",
-      "== eje base [torneado]  ms {'sin_perfil': 38.102, 'con_perfil': 43.462}",
+      "== eje base [torneado]  ms {'sin_perfil': 33.312, 'con_perfil': 21.69}",
       "   sin perfil: ['info operacion_secundaria (3 vs 0)']",
       "   con perfil: ['info operacion_secundaria (3 vs 0)', 'info solo_taladrado (10.0 vs 10.5)']",
-      "== eje: agujero D14 x 45 [torneado]  ms {'sin_perfil': 29.688, 'con_perfil': 35.544}",
+      "== eje: agujero D14 x 45 [torneado]  ms {'sin_perfil': 30.516, 'con_perfil': 48.024}",
       "   sin perfil: ['info operacion_secundaria (3 vs 0)']",
       "   con perfil: ['avis alcance_mandrinado (45.0 vs 40)', 'info operacion_secundaria (3 vs 0)']",
-      "== eje base sujeto solo por plato [torneado]  ms {'sin_perfil': 27.908, 'con_perfil': 36.204}",
+      "== eje base sujeto solo por plato [torneado]  ms {'sin_perfil': 24.786, 'con_perfil': 26.848}",
       "   sin perfil: ['info operacion_secundaria (3 vs 0)']",
       "   con perfil: ['info operacion_secundaria (3 vs 0)', 'info solo_taladrado (10.0 vs 10.5)', 'viol esbeltez (6.0 vs 5.0)']",
-      "ctc_01 (139 caras, 205.83 ms): NO CABE [['rendija', 4.59715]]",
-      "ctc_02 (493 caras, 1366.626 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ctc_03 (139 caras, 314.192 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ctc_04 (405 caras, 985.472 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ctc_05 (161 caras, 280.341 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ftc_06 (144 caras, 356.934 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ftc_07 (269 caras, 1456.106 ms): cabe [['rendija', 4.65191]]",
-      "ftc_08 (247 caras, 1125.404 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ftc_09 (125 caras, 547.716 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
-      "ftc_10 (214 caras, 1035.208 ms): cabe [['rendija', 3.0]]",
-      "ftc_11 (6 caras, 10.576 ms): cabe -"
+      "ctc_01 (139 caras, 206.004 ms): NO CABE [['rendija', 4.59715]]",
+      "ctc_02 (493 caras, 1142.162 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ctc_03 (139 caras, 250.056 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ctc_04 (405 caras, 832.416 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ctc_05 (161 caras, 225.785 ms): NO CABE [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ftc_06 (144 caras, 350.376 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ftc_07 (269 caras, 1288.289 ms): cabe [['rendija', 4.65191]]",
+      "ftc_08 (247 caras, 881.973 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ftc_09 (125 caras, 375.659 ms): cabe [['espesor_pared', 0.78419], ['rendija', 3.06477]]",
+      "ftc_10 (214 caras, 777.989 ms): cabe [['rendija', 3.0]]",
+      "ftc_11 (6 caras, 9.033 ms): cabe -"
     ],
     "perfil": {
       "nombre": "haas_referencia",
@@ -122,6 +122,7 @@
         "caso": "huecos",
         "proceso": "fresado",
         "sin_perfil": [
+          "avis relacion_aspecto_cavidad (20.0 vs 4.0)",
           "viol espesor_pared (0.6 vs 0.8)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
@@ -134,10 +135,10 @@
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
-          "viol radio_interno_minimo (0.0 vs 3.0)",
-          "viol relacion_aspecto_cavidad (20.0 vs 4.0)"
+          "viol radio_interno_minimo (0.0 vs 3.0)"
         ],
         "con_perfil": [
+          "avis relacion_aspecto_cavidad (20.0 vs 4.0)",
           "viol espesor_pared (0.6 vs 0.8)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
@@ -151,22 +152,21 @@
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
           "viol radio_interno_minimo (0.0 vs 3.0)",
-          "viol relacion_aspecto_cavidad (20.0 vs 4.0)",
           "viol rendija (0.4 vs 6.0)"
         ],
         "ms": {
-          "sin_perfil": 48.038,
-          "con_perfil": 63.311
+          "sin_perfil": 71.958,
+          "con_perfil": 41.679
         }
       },
       {
         "caso": "cavidad",
         "proceso": "fresado",
         "sin_perfil": [
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)"
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)"
         ],
         "con_perfil": [
           "viol alcance_herramienta (25.0 vs 19.99)",
@@ -174,14 +174,14 @@
           "viol alcance_herramienta (25.0 vs 19.99)",
           "viol alcance_herramienta (25.0 vs 19.99)",
           "viol alcance_herramienta (25.0 vs 19.99)",
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)",
-          "viol radio_interno_minimo (4.0 vs 8.333)"
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)",
+          "viol radio_interno_minimo (4.0 vs 4.167)"
         ],
         "ms": {
-          "sin_perfil": 20.364,
-          "con_perfil": 31.46
+          "sin_perfil": 17.04,
+          "con_perfil": 50.579
         }
       },
       {
@@ -192,8 +192,8 @@
           "viol envolvente_de_maquina (800.0 vs 762)"
         ],
         "ms": {
-          "sin_perfil": 5.843,
-          "con_perfil": 8.308
+          "sin_perfil": 3.356,
+          "con_perfil": 4.09
         }
       },
       {
@@ -202,8 +202,8 @@
         "sin_perfil": [],
         "con_perfil": [],
         "ms": {
-          "sin_perfil": 20.016,
-          "con_perfil": 26.108
+          "sin_perfil": 24.319,
+          "con_perfil": 32.498
         }
       },
       {
@@ -232,8 +232,8 @@
           "viol radio_interno_minimo (0.0 vs 3.0)"
         ],
         "ms": {
-          "sin_perfil": 34.33,
-          "con_perfil": 43.066
+          "sin_perfil": 41.433,
+          "con_perfil": 32.985
         }
       },
       {
@@ -242,8 +242,8 @@
         "sin_perfil": [],
         "con_perfil": [],
         "ms": {
-          "sin_perfil": 35.73,
-          "con_perfil": 55.115
+          "sin_perfil": 26.018,
+          "con_perfil": 73.543
         }
       },
       {
@@ -257,8 +257,8 @@
           "info solo_taladrado (10.0 vs 10.5)"
         ],
         "ms": {
-          "sin_perfil": 38.102,
-          "con_perfil": 43.462
+          "sin_perfil": 33.312,
+          "con_perfil": 21.69
         }
       },
       {
@@ -272,8 +272,8 @@
           "info operacion_secundaria (3 vs 0)"
         ],
         "ms": {
-          "sin_perfil": 29.688,
-          "con_perfil": 35.544
+          "sin_perfil": 30.516,
+          "con_perfil": 48.024
         }
       },
       {
@@ -288,8 +288,8 @@
           "viol esbeltez (6.0 vs 5.0)"
         ],
         "ms": {
-          "sin_perfil": 27.908,
-          "con_perfil": 36.204
+          "sin_perfil": 24.786,
+          "con_perfil": 26.848
         }
       }
     ],
@@ -298,7 +298,7 @@
         "archivo": "nist_ctc_01_asme1_rd.stp",
         "caras": 139,
         "ms": {
-          "separaciones": 205.83
+          "separaciones": 206.004
         },
         "envolvente": [
           "la pieza [800.0, 450.0, 150.0] mm no cabe en los recorridos de la Haas VF-2"
@@ -319,7 +319,7 @@
         "archivo": "nist_ctc_02_asme1_rc.stp",
         "caras": 493,
         "ms": {
-          "separaciones": 1366.626
+          "separaciones": 1142.162
         },
         "envolvente": [
           "la pieza [860.0, 680.0, 400.0] mm no cabe en los recorridos de la Haas VF-2"
@@ -349,7 +349,7 @@
         "archivo": "nist_ctc_03_asme1_rc.stp",
         "caras": 139,
         "ms": {
-          "separaciones": 314.192
+          "separaciones": 250.056
         },
         "envolvente": [],
         "separaciones": [
@@ -377,7 +377,7 @@
         "archivo": "nist_ctc_04_asme1_rd.stp",
         "caras": 405,
         "ms": {
-          "separaciones": 985.472
+          "separaciones": 832.416
         },
         "envolvente": [
           "la pieza [780.0, 500.0, 130.6] mm no cabe en los recorridos de la Haas VF-2"
@@ -407,7 +407,7 @@
         "archivo": "nist_ctc_05_asme1_rd.stp",
         "caras": 161,
         "ms": {
-          "separaciones": 280.341
+          "separaciones": 225.785
         },
         "envolvente": [
           "la pieza [558.8, 527.05, 482.6] mm no cabe en los recorridos de la Haas VF-2"
@@ -437,7 +437,7 @@
         "archivo": "nist_ftc_06_asme1_rd.stp",
         "caras": 144,
         "ms": {
-          "separaciones": 356.934
+          "separaciones": 350.376
         },
         "envolvente": [],
         "separaciones": [
@@ -465,7 +465,7 @@
         "archivo": "nist_ftc_07_asme1_rd.stp",
         "caras": 269,
         "ms": {
-          "separaciones": 1456.106
+          "separaciones": 1288.289
         },
         "envolvente": [],
         "separaciones": [
@@ -484,7 +484,7 @@
         "archivo": "nist_ftc_08_asme1_rc.stp",
         "caras": 247,
         "ms": {
-          "separaciones": 1125.404
+          "separaciones": 881.973
         },
         "envolvente": [],
         "separaciones": [
@@ -512,7 +512,7 @@
         "archivo": "nist_ftc_09_asme1_rd.stp",
         "caras": 125,
         "ms": {
-          "separaciones": 547.716
+          "separaciones": 375.659
         },
         "envolvente": [],
         "separaciones": [
@@ -540,7 +540,7 @@
         "archivo": "nist_ftc_10_asme1_rb.stp",
         "caras": 214,
         "ms": {
-          "separaciones": 1035.208
+          "separaciones": 777.989
         },
         "envolvente": [],
         "separaciones": [
@@ -559,7 +559,7 @@
         "archivo": "nist_ftc_11_asme1_rb.stp",
         "caras": 6,
         "ms": {
-          "separaciones": 10.576
+          "separaciones": 9.033
         },
         "envolvente": [],
         "separaciones": []
@@ -568,5 +568,5 @@
   },
   "stdout": "",
   "error": null,
-  "elapsed_ms": 164937.221
+  "elapsed_ms": 193684.058
 }

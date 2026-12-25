@@ -68,7 +68,8 @@ REGLAS = [
           lambda p, h: h.extra['profundidad_mm'] * p['radio_por_profundidad_limite'],
           'min', 'violacion', 'corregir', 'mm', RADIO),
     Regla('radio_recomendado', radios_internos,
-          lambda p, h: h.extra['profundidad_mm'] * p['radio_por_profundidad'],
+          lambda p, h: max(h.extra['profundidad_mm'] * p['radio_por_profundidad'],
+                           2 * p['radio_herr_mm'] / p['fresa_por_radio_max']),
           'min', 'aviso', 'corregir', 'mm', RADIO),
     Regla('ancho_ranura', anchos, lambda p, h: 2 * p['radio_herr_mm'],
           'min', 'violacion', 'elegir', 'mm', CORTE),
@@ -88,7 +89,7 @@ def umbrales_fresado(perfil):
     u = {'fresas': f['herramientas'],
          'radio_herr_mm': min(h['diametro_mm'] for h in f['herramientas']) / 2.0,
          'relacion_max': 4.0,
-         'radio_por_profundidad': 1 / 3, 'radio_por_profundidad_limite': 1 / 6,
+         'radio_por_profundidad': 1 / 3, 'radio_por_profundidad_limite': 1 / 6, 'fresa_por_radio_max': 1.5,
          'relacion_agujero_max': 4.0, 'relacion_agujero_limite': 10.0}
     u.update(f.get('reglas', {}))
     return u

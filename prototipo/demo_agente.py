@@ -27,7 +27,7 @@ RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'salidas',
 def accion(medidas, regla, cambio):
     """Lo que en Fusion mide el motor: hacia dónde hay que mover el parámetro."""
     medido, umbral = map(float, re.match(re.escape(regla) + r' \(([\d.]+) vs ([\d.]+)',
-                                         next(m for m in medidas if m.startswith(regla))).groups())
+                                         next(m for m in medidas if m.startswith(regla + ' ('))).groups())
     return None if not cambio else 'aumentar' if (cambio > 0) == (medido < umbral) else 'reducir'
 
 

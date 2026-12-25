@@ -21,6 +21,28 @@
   `Override` al quitar el rojo anterior, así que no lo quita (sin corregir).
 - El deshacer se probó lanzando `UndoCommand` por API, no con Ctrl+Z.
 
+## Probar valores sin dejar rastro (demo 19)
+
+24-dic-2026, Fusion 2707.1.38. Para aconsejar una corrección hay que mover parámetros, medir y devolverlos.
+Se comparó hacerlo directamente desde un evento con hacerlo en la vista previa (`executePreview`) de un
+comando que después se cancela. Registro completo en `salidas/19_deshacer.txt`.
+
+| Pieza y valores probados | Método | ¿Vuelve la pieza? | Ctrl+Z hasta el último cambio del diseñador |
+|---|---|---|---|
+| Soporte, `r_caja` = 4.04 y 3 mm | Directo | Sí | 4 |
+| Soporte, `r_caja` = 4.04 y 3 mm | Vista previa cancelada | Sí | 1 |
+| Eje, `ranura_prof` = 1.515 y 15 mm | Directo | **No**: 19 caras en vez de 17 | 4 |
+| Eje, `ranura_prof` = 1.515 y 15 mm | Vista previa cancelada | Sí, idéntica | 1 |
+
+- Dentro de la vista previa el modelo se recalcula en el momento: se puede medir con cada valor.
+- La transacción se descarta al cancelar. En `destroy` la pieza ya es la original, incluso en el caso de la
+  demo 09, donde devolver el valor no devuelve la pieza.
+- Las caras conservan `tempId` y `entityToken` después de descartar.
+- Deshacer (`UndoCommand`) sí recupera la pieza de la demo 09.
+- Receta: `isAutoExecute = False`, `isExecutedWhenPreEmpted = False`, `doExecutePreview()` desde `activate`, y
+  `terminateActiveCommand()` desde un evento propio, porque un comando no puede cancelarse desde los suyos.
+- No se probó `executeFailed`, la otra vía de la API: puede abrir una ventana de aviso.
+
 ## Panel propio (add-in `SondaInterfaz`, demo 16)
 
 - El panel queda acoplado a la derecha, dentro del lienzo (320 x 522), y carga en 0.25 s.

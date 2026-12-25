@@ -389,6 +389,20 @@ def revisar_esquinas_vivas(cuerpo, arriba, cfg):
     return violaciones, datos
 
 
+def umbrales_de_radio(fondo_mm, cfg):
+    """(límite, recomendado) del radio interno para una cavidad de ese fondo.
+    El límite sale de la herramienta y del fondo; el recomendado, de un fondo
+    más holgado y de no usar una fresa casi igual al radio. Sin las claves
+    nuevas hay un solo nivel, como en las demos 05 y 06."""
+    # [REGLA]
+    holgado = fondo_mm * cfg.get('radio_por_profundidad', 0.0)
+    limite = max(cfg['radio_herr_mm'], fondo_mm * cfg['radio_por_profundidad_limite']
+                 if 'radio_por_profundidad_limite' in cfg else holgado)
+    if 'fresa_por_radio_max' in cfg:
+        holgado = max(holgado, 2.0 * cfg['radio_herr_mm'] / cfg['fresa_por_radio_max'])
+    return limite, holgado
+
+
 def revisar_cilindros(cuerpo, arriba, cfg):
     """Radios internos (redondeos cóncavos) y agujeros (cilindros cóncavos
     completos) con eje paralelo a la herramienta."""
@@ -417,23 +431,27 @@ def revisar_cilindros(cuerpo, arriba, cfg):
             relacion = altura / (2.0 * radio)                     # [CALCULO]
             datos['agujeros'].append({'diametro_mm': mm(2 * radio), 'profundidad_mm': mm(altura),
                                       'relacion': round(relacion, 2)})
-            if relacion > cfg['relacion_agujero_max']:            # [REGLA]
+            # [REGLA] Con 'relacion_agujero_limite' hay dos niveles: aviso y violación.
+            limite = cfg.get('relacion_agujero_limite', cfg['relacion_agujero_max'])
+            if relacion > cfg['relacion_agujero_max']:
+                duro = relacion > limite
                 violaciones.append({
-                    'regla': 'relacion_agujero',
+                    'regla': 'relacion_agujero' if duro else 'relacion_agujero_recomendada',
+                    'nivel': 'violacion' if duro else 'aviso',
                     'detalle': 'agujero D{} x {} mm'.format(mm(2 * radio), mm(altura)),
-                    'medido': round(relacion, 2), 'umbral': cfg['relacion_agujero_max'],
+                    'medido': round(relacion, 2), 'umbral': limite if duro else cfg['relacion_agujero_max'],
                     'unidad': 'prof/diam', 'ubicacion_mm': ubicacion, 'caras': caras,
                 })
         else:  # [CALCULO] arco parcial: redondeo de esquina interna
             datos['redondeos_internos'].append({'radio_mm': mm(radio), 'fraccion': round(fraccion, 3)})
-            # [REGLA] Dos límites: la herramienta disponible y, si se pide, una
-            # fracción de la profundidad de la cavidad (altura del redondeo).
-            umbral = max(cfg['radio_herr_mm'], mm(altura) * cfg.get('radio_por_profundidad', 0.0))
-            if mm(radio) < umbral - 1e-6:
+            limite, recomendado = umbrales_de_radio(mm(altura), cfg)
+            if mm(radio) < max(limite, recomendado) - 1e-6:      # [REGLA]
+                duro = mm(radio) < limite - 1e-6
                 violaciones.append({
-                    'regla': 'radio_interno_minimo',
-                    'detalle': 'redondeo interno menor que el mínimo',
-                    'medido': mm(radio), 'umbral': round(umbral, 3), 'unidad': 'mm',
+                    'regla': 'radio_interno_minimo' if duro else 'radio_interno_recomendado',
+                    'nivel': 'violacion' if duro else 'aviso',
+                    'detalle': 'redondeo interno menor que el ' + ('mínimo' if duro else 'recomendado'),
+                    'medido': mm(radio), 'umbral': round(limite if duro else recomendado, 3), 'unidad': 'mm',
                     'ubicacion_mm': ubicacion, 'caras': caras,
                 })
     return violaciones, datos
@@ -480,7 +498,7 @@ def revisar_cavidades_por_operacion(diseno, arriba, cfg):
                          'relacion': round(relacion, 2) if relacion else None})
             if relacion and relacion > cfg['relacion_max']:                # [REGLA]
                 violaciones.append({
-                    'regla': 'relacion_aspecto_cavidad',
+                    'regla': 'relacion_aspecto_cavidad', 'nivel': cfg.get('relacion_nivel', 'violacion'),
                     'detalle': 'cavidad {} x {} mm (prof x ancho)'.format(mm(profundidad), mm(ancho)),
                     'medido': round(relacion, 2), 'umbral': cfg['relacion_max'],
                     'unidad': 'prof/ancho', 'ubicacion_mm': punto_mm(laterales[0].pointOnFace),

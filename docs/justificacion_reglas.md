@@ -130,6 +130,9 @@ viruta (I).
 | Radio de punta en torno | 0.4 | Es el del inserto CCMT 09T304 del perfil [M6] | Válida como dato de herramienta, no como regla general |
 | Grabado | 1.5 mm y 0.005 | Ninguna fuente; [F4] habla de 0.3 mm de profundidad | **Sin respaldo**: quitar o declarar convención propia |
 
+**Aplicado al código el 24-dic-2026**: radio con aviso en /3 y violación en /6, profundidad/ancho como aviso, y
+el grabado declarado como convención propia. Falta la regla altura/espesor.
+
 Comprobación cruzada con la herramienta del perfil (Kyocera Ø6, alcance 19.99 mm): L/D = 3.3,
 dentro del rango de 3 a 4. Con ella el fondo máximo es 20 mm y el radio mínimo 3 mm, es decir
 profundidad/radio de 6.7, coherente con el límite de la tabla (I).

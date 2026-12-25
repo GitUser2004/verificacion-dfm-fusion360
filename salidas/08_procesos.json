@@ -1,48 +1,48 @@
 {
-  "id": "20261203_211421_8b0bcc",
+  "id": "20261224_220745_498105",
   "ok": true,
   "result": {
     "resumen": [
       "== eje (torneado)",
-      "   base: 9 operaciones {'Healthy': 9}, 17 caras, 13 parámetros; revisar tarda 37.2 ms",
+      "   base: 9 operaciones {'Healthy': 9}, 17 caras, 13 parámetros; revisar tarda 34.2 ms",
       "   violaciones en la pieza sana: ninguna",
       "   info: 3 caras no son de revolución: requieren fresado o herramienta motorizada",
       "   r_hombro: 1 mm -> 0.1 mm  (redondeo de hombro menor que la punta del inserto)",
       "      Fusion: sano   regla radio_interno_torneado: DETECTADA",
       "      violaciones nuevas: ['radio_interno_torneado (0.1 vs 0.4 mm)']",
-      "      por caras (14.6 ms): ['RedondeoHombro'] -> 2 parámetros de modelo -> usuario ['r_hombro']  [acierta]",
-      "      por sensibilidad (2090.1 ms, 13 parámetros): r_hombro:0.001  [culpable en posición 1]",
+      "      por caras (16.0 ms): ['RedondeoHombro'] -> 2 parámetros de modelo -> usuario ['r_hombro']  [acierta]",
+      "      por sensibilidad (1357.5 ms, 13 parámetros): r_hombro:0.001  [culpable en posición 1]",
       "      corrección: r_hombro de 0.1 mm a 0.42 mm en 1 paso(s): RESUELVE",
       "   ranura_ancho: 3 mm -> 0.6 mm  (ranura más angosta que el inserto de ranurar)",
       "      Fusion: sano   regla ranura_angosta: DETECTADA",
       "      violaciones nuevas: ['ranura_angosta (0.6 vs 1.2 mm)']",
-      "      por caras (15.0 ms): ['RanuraSalida'] -> 5 parámetros de modelo -> usuario ['ranura_ancho', 'ranura_prof', 'l1', 'd1']  [acierta]",
-      "      por sensibilidad (1729.2 ms, 13 parámetros): ranura_ancho:0.006  [culpable en posición 1]",
+      "      por caras (16.3 ms): ['RanuraSalida'] -> 5 parámetros de modelo -> usuario ['ranura_ancho', 'ranura_prof', 'l1', 'd1']  [acierta]",
+      "      por sensibilidad (1420.0 ms, 13 parámetros): ranura_ancho:0.006  [culpable en posición 1]",
       "      corrección: ranura_ancho de 0.6 mm a 1.26 mm en 1 paso(s): RESUELVE",
       "   d3: 20 mm -> 12 mm  (extremo demasiado delgado para el largo del eje)",
       "      Fusion: sano   regla esbeltez: DETECTADA",
       "      violaciones nuevas: ['esbeltez (10.0 vs 8.0 largo/diám)']",
-      "      por caras (12.6 ms): ['Torneado'] -> 7 parámetros de modelo -> usuario ['l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
-      "      por sensibilidad (1791.5 ms, 13 parámetros): d3:-0.1, l3:0.04, l2:0.03, l1:0.02  [culpable en posición 1]",
+      "      por caras (15.1 ms): ['Torneado'] -> 7 parámetros de modelo -> usuario ['l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
+      "      por sensibilidad (1372.2 ms, 13 parámetros): d3:-0.1, l3:0.04, l2:0.03, l1:0.02  [culpable en posición 1]",
       "      corrección: d3 de 12 mm a 15.5628866 mm en 2 paso(s): RESUELVE",
       "   d_agujero: 10 mm -> 19.4 mm  (agujero axial casi tan grande como el eje)",
       "      Fusion: sano   regla espesor_pared: DETECTADA",
       "      violaciones nuevas: ['espesor_pared (0.3 vs 0.5 mm)']",
-      "      por caras (12.0 ms): ['AgujeroAxial', 'Torneado'] -> 10 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero', 'l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
-      "      por sensibilidad (1706.3 ms, 13 parámetros): d3:0.1, d_agujero:-0.097  [culpable en posición 2]",
-      "      corrección: d3 de 20 mm a 20.45 mm en 1 paso(s): RESUELVE",
+      "      por caras (7.4 ms): ['AgujeroAxial', 'Torneado'] -> 10 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero', 'l1', 'd1', 'l2', 'd2', 'l3', 'd3']  [acierta]",
+      "      por sensibilidad (1419.3 ms, 13 parámetros): d3:0.1, d_agujero:-0.097  [culpable en posición 2]",
+      "      corrección: d3 de 20 mm a 20.45 mm en 1 paso(s): RESUELVE; avisos nuevos: ['espesor_pared_recomendado (0.525)']",
       "   prof_agujero: 30 mm -> 60 mm  (agujero axial demasiado profundo)",
       "      Fusion: sano   regla relacion_agujero_axial: DETECTADA",
       "      violaciones nuevas: ['relacion_agujero_axial (6.0 vs 4.0 prof/diám)']",
-      "      por caras (12.5 ms): ['AgujeroAxial'] -> 3 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero']  [acierta]",
-      "      por sensibilidad (1629.1 ms, 13 parámetros): d_agujero:-0.06, prof_agujero:0.06  [culpable en posición 2]",
+      "      por caras (12.2 ms): ['AgujeroAxial'] -> 3 parámetros de modelo -> usuario ['prof_agujero', 'd_agujero']  [acierta]",
+      "      por sensibilidad (1393.9 ms, 13 parámetros): d_agujero:-0.06, prof_agujero:0.06  [culpable en posición 2]",
       "      corrección: d_agujero de 10 mm a 15.010352 mm en 2 paso(s): RESUELVE",
-      "   l3: 50 mm -> 160 mm  (eje más largo que la capacidad del torno)",
+      "   l3: 50 mm -> 700 mm  (eje más largo que el recorrido del torno)",
       "      Fusion: sano   regla largo_maximo: DETECTADA",
-      "      violaciones nuevas: ['esbeltez (11.5 vs 8.0 largo/diám)', 'largo_maximo (230.0 vs 228.6 mm)']",
-      "      por caras (11.8 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
-      "      por sensibilidad (1683.8 ms, 13 parámetros): l3:1.6, l2:0.4, l1:0.3  [culpable en posición 1]",
-      "      corrección: l3 de 160 mm a 147.17 mm en 1 paso(s): RESUELVE; quedan: ['esbeltez']",
+      "      violaciones nuevas: ['esbeltez (38.5 vs 8.0 largo/diám)', 'largo_maximo (770.0 vs 762.0 mm)']",
+      "      por caras (7.5 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
+      "      por sensibilidad (1446.4 ms, 13 parámetros): l3:7.0, l2:0.4, l1:0.3  [culpable en posición 1]",
+      "      corrección: l3 de 700 mm a 653.90 mm en 1 paso(s): RESUELVE; quedan: ['esbeltez']",
       "   silencioso d_agujero = 19.99 mm   Fusion: sano   | geometría: pared de 0.005 mm | reglas: espesor_pared",
       "   silencioso d_agujero = 20 mm      Fusion: sano   | geometría: - | reglas: -",
       "   silencioso d_agujero = 22 mm      Fusion: sano   | geometría: - | reglas: -",
@@ -57,91 +57,91 @@
       "   silencioso l2 = 0 mm       Fusion: AVISA  | geometría: pared de 0.001 mm | reglas: espesor_pared",
       "        > BocetoPerfil Warning: d16 : l2Failed to solve. Please try revising dimensions or constraints.Compute FailedBocetoPerfil",
       "== soporte (fresado)",
-      "   base: 8 operaciones {'Healthy': 8}, 19 caras, 8 parámetros; revisar tarda 34.6 ms",
+      "   base: 8 operaciones {'Healthy': 8}, 19 caras, 8 parámetros; revisar tarda 25.2 ms",
       "   violaciones en la pieza sana: ninguna",
       "   r_caja: 4 mm -> 1 mm  (esquinas de la caja más cerradas que la fresa)",
       "      Fusion: sano   regla radio_interno_minimo: DETECTADA",
-      "      violaciones nuevas: ['radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)', 'radio_interno_minimo (1.0 vs 3.333 mm)']",
-      "      por caras (8.9 ms): ['RedondeoCaja'] -> 2 parámetros de modelo -> usuario ['r_caja']  [acierta]",
-      "      por sensibilidad (1089.4 ms, 8 parámetros): r_caja:0.01  [culpable en posición 1]",
-      "      corrección: r_caja de 1 mm a 3.49965 mm en 1 paso(s): RESUELVE",
+      "      violaciones nuevas: ['radio_interno_minimo (1.0 vs 3.0 mm)', 'radio_interno_minimo (1.0 vs 3.0 mm)', 'radio_interno_minimo (1.0 vs 3.0 mm)', 'radio_interno_minimo (1.0 vs 3.0 mm)']",
+      "      por caras (7.0 ms): ['RedondeoCaja'] -> 2 parámetros de modelo -> usuario ['r_caja']  [acierta]",
+      "      por sensibilidad (803.5 ms, 8 parámetros): r_caja:0.01  [culpable en posición 1]",
+      "      corrección: r_caja de 1 mm a 3.15 mm en 1 paso(s): RESUELVE; avisos nuevos: ['radio_interno_recomendado (3.15)', 'radio_interno_recomendado (3.15)', 'radio_interno_recomendado (3.15)', 'radio_interno_recomendado (3.15)']",
       "   caja_prof: 10 mm -> 19.5 mm  (suelo de la caja de 0.5 mm)",
       "      Fusion: sano   regla espesor_pared: DETECTADA",
-      "      violaciones nuevas: ['radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'radio_interno_minimo (4.0 vs 6.5 mm)', 'espesor_pared (0.5 vs 0.8 mm)']",
-      "      por caras (10.8 ms): ['Caja', 'Base'] -> 10 parámetros de modelo -> usuario ['caja_prof', 'caja_x', 'caja_y']  [acierta]",
-      "      por sensibilidad (1197.0 ms, 8 parámetros): caja_prof:-0.195  [culpable en posición 1]",
-      "      corrección: caja_prof de 19.5 mm a 19.16 mm en 1 paso(s): RESUELVE; quedan: ['radio_interno_minimo']",
-      "   d_agujero: 6 mm -> 4 mm  (agujeros demasiado profundos para su diámetro)",
+      "      violaciones nuevas: ['radio_interno_recomendado (4.0 vs 6.5 mm)', 'radio_interno_recomendado (4.0 vs 6.5 mm)', 'radio_interno_recomendado (4.0 vs 6.5 mm)', 'radio_interno_recomendado (4.0 vs 6.5 mm)', 'espesor_pared (0.5 vs 0.8 mm)']",
+      "      por caras (12.5 ms): ['Caja', 'Base'] -> 10 parámetros de modelo -> usuario ['caja_prof', 'caja_x', 'caja_y']  [acierta]",
+      "      por sensibilidad (1017.6 ms, 8 parámetros): caja_prof:-0.195  [culpable en posición 1]",
+      "      corrección: caja_prof de 19.5 mm a 19.16 mm en 1 paso(s): RESUELVE; quedan: ['radio_interno_recomendado']",
+      "   d_agujero: 6 mm -> 1.5 mm  (agujeros demasiado profundos para su diámetro)",
       "      Fusion: sano   regla relacion_agujero: DETECTADA",
-      "      violaciones nuevas: ['relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)', 'relacion_agujero (5.0 vs 4.0 prof/diam)']",
-      "      por caras (19.8 ms): ['PatronAgujeros'] (copia de ['Agujero']) -> 9 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
-      "      por sensibilidad (1097.4 ms, 8 parámetros): d_agujero:-0.05  [culpable en posición 1]",
-      "      corrección: d_agujero de 4 mm a 5.1876289 mm en 2 paso(s): RESUELVE",
+      "      violaciones nuevas: ['relacion_agujero (13.33 vs 10.0 prof/diam)', 'relacion_agujero (13.33 vs 10.0 prof/diam)', 'relacion_agujero (13.33 vs 10.0 prof/diam)', 'relacion_agujero (13.33 vs 10.0 prof/diam)']",
+      "      por caras (54.9 ms): ['PatronAgujeros'] (copia de ['Agujero']) -> 9 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (811.2 ms, 8 parámetros): d_agujero:-0.13  [culpable en posición 1]",
+      "      corrección: d_agujero de 1.5 mm a 2.0586024 mm en 2 paso(s): RESUELVE; avisos nuevos: ['relacion_agujero_recomendada (9.72)', 'relacion_agujero_recomendada (9.72)', 'relacion_agujero_recomendada (9.72)', 'relacion_agujero_recomendada (9.72)']",
       "   margen_agujero: 10 mm -> 3.2 mm  (agujeros a 0.2 mm del borde)",
       "      Fusion: sano   regla espesor_pared: DETECTADA",
       "      violaciones nuevas: ['espesor_pared (0.2 vs 0.8 mm)']",
-      "      por caras (19.7 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
-      "      por sensibilidad (1172.2 ms, 8 parámetros): margen_agujero:0.032, d_agujero:-0.03  [culpable en posición 1]",
+      "      por caras (20.8 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (888.5 ms, 8 parámetros): margen_agujero:0.032, d_agujero:-0.03  [culpable en posición 1]",
       "      corrección: margen_agujero de 3.2 mm a 3.84 mm en 1 paso(s): RESUELVE",
       "   paso_x: 80 mm -> 86.8 mm  (el patrón lleva dos agujeros a 0.2 mm del borde)",
       "      Fusion: sano   regla espesor_pared: DETECTADA",
       "      violaciones nuevas: ['espesor_pared (0.2 vs 0.8 mm)']",
-      "      por caras (77.0 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
-      "      por sensibilidad (1238.5 ms, 8 parámetros): paso_x:-0.868, margen_agujero:-0.1, d_agujero:-0.03  [culpable en posición 1]",
+      "      por caras (22.6 ms): ['PatronAgujeros', 'Base'] (copia de ['Agujero']) -> 13 parámetros de modelo -> usuario ['paso_x', 'paso_y', 'd_agujero', 'margen_agujero']  [acierta]",
+      "      por sensibilidad (959.2 ms, 8 parámetros): paso_x:-0.868, margen_agujero:-0.1, d_agujero:-0.03  [culpable en posición 1]",
       "      corrección: paso_x de 86.8 mm a 86.16 mm en 1 paso(s): RESUELVE",
       "   silencioso margen_agujero = 3.01 mm    Fusion: sano   | geometría: pared de 0.01 mm | reglas: espesor_pared",
       "   silencioso margen_agujero = 3 mm       Fusion: sano   | geometría: 4 aristas no variedad | reglas: -",
       "   silencioso margen_agujero = 2.5 mm     Fusion: sano   | geometría: 2 cuerpos sólidos | reglas: pieza_partida, radio_interno_minimo",
-      "   silencioso caja_prof = 19.999 mm  Fusion: sano   | geometría: pared de 0.001 mm | reglas: espesor_pared, radio_interno_minimo",
-      "   silencioso caja_prof = 20 mm      Fusion: sano   | geometría: - | reglas: radio_interno_minimo",
+      "   silencioso caja_prof = 19.999 mm  Fusion: sano   | geometría: pared de 0.001 mm | reglas: espesor_pared, radio_interno_recomendado",
+      "   silencioso caja_prof = 20 mm      Fusion: sano   | geometría: - | reglas: radio_interno_recomendado",
       "   silencioso caja_x = 74 mm      Fusion: sano   | geometría: - | reglas: -",
       "   silencioso caja_x = 80 mm      Fusion: sano   | geometría: - | reglas: -",
       "   silencioso paso_x = 87 mm      Fusion: sano   | geometría: 2 aristas no variedad | reglas: -",
       "   silencioso paso_x = 90 mm      Fusion: sano   | geometría: - | reglas: radio_interno_minimo",
       "== impreso (fdm)",
-      "   base: 14 operaciones {'Healthy': 14}, 23 caras, 9 parámetros; revisar tarda 38.2 ms",
+      "   base: 14 operaciones {'Healthy': 14}, 23 caras, 9 parámetros; revisar tarda 32.6 ms",
       "   violaciones en la pieza sana: ninguna",
       "   ang_voladizo: 30 deg -> 60 deg  (caras inclinadas a más de 45 grados)",
       "      Fusion: sano   regla voladizo: DETECTADA",
       "      violaciones nuevas: ['voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'voladizo (60.0 vs 45.0 grados)', 'rendija (0.21539 vs 0.5 mm)']",
-      "      por caras (20.9 ms): ['Saliente'] -> 6 parámetros de modelo -> usuario ['ang_voladizo']  [acierta]",
-      "      por sensibilidad (1577.9 ms, 9 parámetros): ang_voladizo:0.6  [culpable en posición 1]",
+      "      por caras (22.8 ms): ['Saliente'] -> 6 parámetros de modelo -> usuario ['ang_voladizo']  [acierta]",
+      "      por sensibilidad (1161.3 ms, 9 parámetros): ang_voladizo:0.6  [culpable en posición 1]",
       "      corrección: ang_voladizo de 60 deg a 42.8 deg en 1 paso(s): RESUELVE",
       "   ventana_ancho: 4 mm -> 12 mm  (techo de la ventana demasiado largo)",
       "      Fusion: sano   regla puente: DETECTADA",
       "      violaciones nuevas: ['puente (12.0 vs 5.0 mm de luz)']",
-      "      por caras (20.6 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
-      "      por sensibilidad (1318.3 ms, 9 parámetros): ventana_ancho:0.12  [culpable en posición 1]",
+      "      por caras (14.3 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
+      "      por sensibilidad (1069.2 ms, 9 parámetros): ventana_ancho:0.12  [culpable en posición 1]",
       "      corrección: ventana_ancho de 12 mm a 4.75 mm en 1 paso(s): RESUELVE",
       "   ventana_ancho: 4 mm -> 20 mm  (la ventana crece hasta chocar con el agujero horizontal)",
       "      Fusion: sano   regla puente: DETECTADA",
       "      violaciones nuevas: ['puente (17.0 vs 5.0 mm de luz)']",
-      "      por caras (20.0 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
-      "      por sensibilidad (1330.0 ms, 9 parámetros): d_horizontal:-0.03  [culpable en posición None]",
+      "      por caras (25.1 ms): ['Ventana'] -> 6 parámetros de modelo -> usuario ['pared_esp', 'ventana_ancho', 'ventana_alto']  [acierta]",
+      "      por sensibilidad (1013.1 ms, 9 parámetros): d_horizontal:-0.03  [culpable en posición None]",
       "      corrección: d_horizontal de 6 mm a 30.50 mm en 1 paso(s): RESUELVE; nuevas: ['pieza_partida (2)']",
       "   nervio_esp: 1.6 mm -> 0.3 mm  (nervio más delgado que dos pasadas de boquilla)",
       "      Fusion: sano   regla espesor_pared: DETECTADA",
       "      violaciones nuevas: ['espesor_pared (0.3 vs 0.8 mm)']",
-      "      por caras (21.4 ms): ['Nervio'] -> 6 parámetros de modelo -> usuario ['base_esp', 'nervio_esp', 'pared_esp']  [acierta]",
-      "      por sensibilidad (1222.2 ms, 9 parámetros): nervio_esp:0.003  [culpable en posición 1]",
+      "      por caras (25.7 ms): ['Nervio'] -> 6 parámetros de modelo -> usuario ['base_esp', 'nervio_esp', 'pared_esp']  [acierta]",
+      "      por sensibilidad (1099.1 ms, 9 parámetros): nervio_esp:0.003  [culpable en posición 1]",
       "      corrección: nervio_esp de 0.3 mm a 0.84 mm en 1 paso(s): RESUELVE",
       "   d_pin: 3 mm -> 1 mm  (agujero vertical demasiado pequeño)",
       "      Fusion: sano   regla agujero_minimo: DETECTADA",
       "      violaciones nuevas: ['agujero_minimo (1.0 vs 2.0 mm)']",
-      "      por caras (22.3 ms): ['Pin'] -> 5 parámetros de modelo -> usuario ['base_esp', 'd_pin']  [acierta]",
-      "      por sensibilidad (1254.8 ms, 9 parámetros): d_pin:0.01  [culpable en posición 1]",
+      "      por caras (26.2 ms): ['Pin'] -> 5 parámetros de modelo -> usuario ['base_esp', 'd_pin']  [acierta]",
+      "      por sensibilidad (1027.1 ms, 9 parámetros): d_pin:0.01  [culpable en posición 1]",
       "      corrección: d_pin de 1 mm a 2.10 mm en 1 paso(s): RESUELVE",
       "   d_horizontal: 6 mm -> 12 mm  (agujero horizontal que necesita soporte)",
       "      Fusion: sano   regla agujero_horizontal: DETECTADA",
       "      violaciones nuevas: ['agujero_horizontal (12.0 vs 8.0 mm)']",
-      "      por caras (21.2 ms): ['AgujeroHorizontal'] -> 5 parámetros de modelo -> usuario ['pared_esp', 'd_horizontal']  [acierta]",
-      "      por sensibilidad (1289.0 ms, 9 parámetros): d_horizontal:0.12  [culpable en posición 1]",
+      "      por caras (13.8 ms): ['AgujeroHorizontal'] -> 5 parámetros de modelo -> usuario ['pared_esp', 'd_horizontal']  [acierta]",
+      "      por sensibilidad (971.9 ms, 9 parámetros): d_horizontal:0.12  [culpable en posición 1]",
       "      corrección: d_horizontal de 12 mm a 7.60 mm en 1 paso(s): RESUELVE",
       "   pared_alto: 40 mm -> 300 mm  (pieza más alta que la impresora)",
       "      Fusion: sano   regla volumen_de_impresion: DETECTADA",
       "      violaciones nuevas: ['volumen_de_impresion (304.0 vs 250.0 mm)']",
-      "      por caras (21.0 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
-      "      por sensibilidad (1242.6 ms, 9 parámetros): pared_alto:3.0, base_esp:0.04  [culpable en posición 1]",
+      "      por caras (18.8 ms): SIN ORIGEN -> 0 parámetros de modelo -> usuario -  [NO acierta]",
+      "      por sensibilidad (1089.0 ms, 9 parámetros): pared_alto:3.0, base_esp:0.04  [culpable en posición 1]",
       "      corrección: pared_alto de 300 mm a 233.50 mm en 1 paso(s): RESUELVE",
       "   silencioso nervio_esp = 0.001 mm   Fusion: sano   | geometría: pared de 0.001 mm; arista de 0.001 mm | reglas: espesor_pared",
       "   silencioso nervio_esp = 0 mm       Fusion: AVISA  | geometría: pared de 0.001 mm; arista de 0.001 mm | reglas: espesor_pared",
@@ -157,7 +157,7 @@
       "TOTAL inyecciones: 18; Fusion avisó en 0; regla detectada en 18",
       "  rastreo por caras acierta el parámetro en 16 de 18; por sensibilidad lo pone primero en 15 y entre los dos primeros en 17",
       "  candidatos que deja cada método: por caras 3.2 de media; por sensibilidad 1.6",
-      "  costo: por caras 20 ms de media; por sensibilidad 1426 ms",
+      "  costo: por caras 19 ms de media; por sensibilidad 1129 ms",
       "  corrección sugerida: 18 intentadas, 17 resuelven sin violaciones nuevas",
       "TOTAL silenciosos: 29 pasos; Fusion avisó en 3; con alerta geométrica o de regla y Fusion sano en 19",
       "Parámetros que al volver a su valor NO devolvieron la pieza original: ['ranura_prof']"
@@ -171,12 +171,13 @@
         ],
         "esbeltez_max": 8.0,
         "pared_min_mm": 0.5,
+        "pared_recomendada_mm": 0.8,
         "ranura_ancho_min_mm": 1.2,
         "diametro_min_mm": 0.76,
         "radio_punta_mm": 0.4,
         "relacion_agujero_max": 4.0,
-        "diametro_max_mm": 100.33,
-        "largo_max_mm": 228.6
+        "diametro_max_mm": 203.0,
+        "largo_max_mm": 762.0
       },
       "fresado": {
         "eje": [
@@ -186,7 +187,10 @@
         ],
         "radio_herr_mm": 3.0,
         "radio_por_profundidad": 0.3333333333333333,
+        "radio_por_profundidad_limite": 0.16666666666666666,
+        "fresa_por_radio_max": 1.5,
         "relacion_max": 4.0,
+        "relacion_nivel": "aviso",
         "relacion_agujero_max": 4.0,
         "relacion_agujero_limite": 10.0,
         "pared_min_mm": 0.8,
@@ -248,7 +252,7 @@
           "informativas": [
             "3 caras no son de revolución: requieren fresado o herramienta motorizada"
           ],
-          "ms_revisar": 37.2
+          "ms_revisar": 34.2
         },
         "inyecciones": [
           {
@@ -272,11 +276,11 @@
               "parametros_de_usuario": [
                 "r_hombro"
               ],
-              "ms": 14.6,
+              "ms": 16.0,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 2090.1,
+              "ms": 1357.5,
               "parametros_probados": 13,
               "con_efecto": [
                 {
@@ -294,6 +298,7 @@
               "resuelve": true,
               "a": "0.42 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -323,11 +328,11 @@
                 "l1",
                 "d1"
               ],
-              "ms": 15.0,
+              "ms": 16.3,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1729.2,
+              "ms": 1420.0,
               "parametros_probados": 13,
               "con_efecto": [
                 {
@@ -345,6 +350,7 @@
               "resuelve": true,
               "a": "1.26 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -376,11 +382,11 @@
                 "l3",
                 "d3"
               ],
-              "ms": 12.6,
+              "ms": 15.1,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1791.5,
+              "ms": 1372.2,
               "parametros_probados": 13,
               "con_efecto": [
                 {
@@ -413,6 +419,7 @@
               "resuelve": true,
               "a": "15.5628866 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -447,11 +454,11 @@
                 "l3",
                 "d3"
               ],
-              "ms": 12.0,
+              "ms": 7.4,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1706.3,
+              "ms": 1419.3,
               "parametros_probados": 13,
               "con_efecto": [
                 {
@@ -474,6 +481,9 @@
               "resuelve": true,
               "a": "20.45 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [
+                "espesor_pared_recomendado (0.525)"
+              ],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -501,11 +511,11 @@
                 "prof_agujero",
                 "d_agujero"
               ],
-              "ms": 12.5,
+              "ms": 12.2,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1629.1,
+              "ms": 1393.9,
               "parametros_probados": 13,
               "con_efecto": [
                 {
@@ -528,6 +538,7 @@
               "resuelve": true,
               "a": "15.010352 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -536,14 +547,14 @@
           {
             "parametro": "l3",
             "de": "50 mm",
-            "a": "160 mm",
+            "a": "700 mm",
             "regla_esperada": "largo_maximo",
-            "significado": "eje más largo que la capacidad del torno",
+            "significado": "eje más largo que el recorrido del torno",
             "excepcion": null,
             "fusion": [],
             "violaciones_nuevas": [
-              "esbeltez (11.5 vs 8.0 largo/diám)",
-              "largo_maximo (230.0 vs 228.6 mm)"
+              "esbeltez (38.5 vs 8.0 largo/diám)",
+              "largo_maximo (770.0 vs 762.0 mm)"
             ],
             "detectada": true,
             "por_caras": {
@@ -551,17 +562,17 @@
               "operaciones_copiadas": [],
               "parametros_de_modelo": 0,
               "parametros_de_usuario": [],
-              "ms": 11.8,
+              "ms": 7.5,
               "acierta": false
             },
             "por_sensibilidad": {
-              "ms": 1683.8,
+              "ms": 1446.4,
               "parametros_probados": 13,
               "con_efecto": [
                 {
                   "parametro": "l3",
                   "efecto": "mueve",
-                  "cambio_por_1pct": 1.6
+                  "cambio_por_1pct": 7.0
                 },
                 {
                   "parametro": "l2",
@@ -578,11 +589,12 @@
             },
             "correccion": {
               "parametro": "l3",
-              "de": "160 mm",
+              "de": "700 mm",
               "iteraciones": 1,
               "resuelve": true,
-              "a": "147.17 mm",
+              "a": "653.90 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [
                 "esbeltez"
               ],
@@ -703,7 +715,7 @@
           "parametros_de_usuario": 8,
           "violaciones": [],
           "informativas": [],
-          "ms_revisar": 34.6
+          "ms_revisar": 25.2
         },
         "inyecciones": [
           {
@@ -715,10 +727,10 @@
             "excepcion": null,
             "fusion": [],
             "violaciones_nuevas": [
-              "radio_interno_minimo (1.0 vs 3.333 mm)",
-              "radio_interno_minimo (1.0 vs 3.333 mm)",
-              "radio_interno_minimo (1.0 vs 3.333 mm)",
-              "radio_interno_minimo (1.0 vs 3.333 mm)"
+              "radio_interno_minimo (1.0 vs 3.0 mm)",
+              "radio_interno_minimo (1.0 vs 3.0 mm)",
+              "radio_interno_minimo (1.0 vs 3.0 mm)",
+              "radio_interno_minimo (1.0 vs 3.0 mm)"
             ],
             "detectada": true,
             "por_caras": {
@@ -730,11 +742,11 @@
               "parametros_de_usuario": [
                 "r_caja"
               ],
-              "ms": 8.9,
+              "ms": 7.0,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1089.4,
+              "ms": 803.5,
               "parametros_probados": 8,
               "con_efecto": [
                 {
@@ -750,8 +762,14 @@
               "de": "1 mm",
               "iteraciones": 1,
               "resuelve": true,
-              "a": "3.49965 mm",
+              "a": "3.15 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [
+                "radio_interno_recomendado (3.15)",
+                "radio_interno_recomendado (3.15)",
+                "radio_interno_recomendado (3.15)",
+                "radio_interno_recomendado (3.15)"
+              ],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -766,10 +784,10 @@
             "excepcion": null,
             "fusion": [],
             "violaciones_nuevas": [
-              "radio_interno_minimo (4.0 vs 6.5 mm)",
-              "radio_interno_minimo (4.0 vs 6.5 mm)",
-              "radio_interno_minimo (4.0 vs 6.5 mm)",
-              "radio_interno_minimo (4.0 vs 6.5 mm)",
+              "radio_interno_recomendado (4.0 vs 6.5 mm)",
+              "radio_interno_recomendado (4.0 vs 6.5 mm)",
+              "radio_interno_recomendado (4.0 vs 6.5 mm)",
+              "radio_interno_recomendado (4.0 vs 6.5 mm)",
               "espesor_pared (0.5 vs 0.8 mm)"
             ],
             "detectada": true,
@@ -785,11 +803,11 @@
                 "caja_x",
                 "caja_y"
               ],
-              "ms": 10.8,
+              "ms": 12.5,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1197.0,
+              "ms": 1017.6,
               "parametros_probados": 8,
               "con_efecto": [
                 {
@@ -807,8 +825,9 @@
               "resuelve": true,
               "a": "19.16 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [
-                "radio_interno_minimo"
+                "radio_interno_recomendado"
               ],
               "avisos_de_fusion": []
             },
@@ -817,16 +836,16 @@
           {
             "parametro": "d_agujero",
             "de": "6 mm",
-            "a": "4 mm",
+            "a": "1.5 mm",
             "regla_esperada": "relacion_agujero",
             "significado": "agujeros demasiado profundos para su diámetro",
             "excepcion": null,
             "fusion": [],
             "violaciones_nuevas": [
-              "relacion_agujero (5.0 vs 4.0 prof/diam)",
-              "relacion_agujero (5.0 vs 4.0 prof/diam)",
-              "relacion_agujero (5.0 vs 4.0 prof/diam)",
-              "relacion_agujero (5.0 vs 4.0 prof/diam)"
+              "relacion_agujero (13.33 vs 10.0 prof/diam)",
+              "relacion_agujero (13.33 vs 10.0 prof/diam)",
+              "relacion_agujero (13.33 vs 10.0 prof/diam)",
+              "relacion_agujero (13.33 vs 10.0 prof/diam)"
             ],
             "detectada": true,
             "por_caras": {
@@ -843,28 +862,34 @@
                 "d_agujero",
                 "margen_agujero"
               ],
-              "ms": 19.8,
+              "ms": 54.9,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1097.4,
+              "ms": 811.2,
               "parametros_probados": 8,
               "con_efecto": [
                 {
                   "parametro": "d_agujero",
                   "efecto": "mueve",
-                  "cambio_por_1pct": -0.05
+                  "cambio_por_1pct": -0.13
                 }
               ],
               "posicion_del_culpable": 1
             },
             "correccion": {
               "parametro": "d_agujero",
-              "de": "4 mm",
+              "de": "1.5 mm",
               "iteraciones": 2,
               "resuelve": true,
-              "a": "5.1876289 mm",
+              "a": "2.0586024 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [
+                "relacion_agujero_recomendada (9.72)",
+                "relacion_agujero_recomendada (9.72)",
+                "relacion_agujero_recomendada (9.72)",
+                "relacion_agujero_recomendada (9.72)"
+              ],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -897,11 +922,11 @@
                 "d_agujero",
                 "margen_agujero"
               ],
-              "ms": 19.7,
+              "ms": 20.8,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1172.2,
+              "ms": 888.5,
               "parametros_probados": 8,
               "con_efecto": [
                 {
@@ -924,6 +949,7 @@
               "resuelve": true,
               "a": "3.84 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -956,11 +982,11 @@
                 "d_agujero",
                 "margen_agujero"
               ],
-              "ms": 77.0,
+              "ms": 22.6,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1238.5,
+              "ms": 959.2,
               "parametros_probados": 8,
               "con_efecto": [
                 {
@@ -988,6 +1014,7 @@
               "resuelve": true,
               "a": "86.16 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1036,7 +1063,7 @@
             ],
             "reglas": [
               "espesor_pared",
-              "radio_interno_minimo"
+              "radio_interno_recomendado"
             ]
           },
           {
@@ -1045,7 +1072,7 @@
             "fusion": [],
             "alertas": [],
             "reglas": [
-              "radio_interno_minimo"
+              "radio_interno_recomendado"
             ]
           },
           {
@@ -1095,7 +1122,7 @@
           "parametros_de_usuario": 9,
           "violaciones": [],
           "informativas": [],
-          "ms_revisar": 38.2
+          "ms_revisar": 32.6
         },
         "inyecciones": [
           {
@@ -1124,11 +1151,11 @@
               "parametros_de_usuario": [
                 "ang_voladizo"
               ],
-              "ms": 20.9,
+              "ms": 22.8,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1577.9,
+              "ms": 1161.3,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1146,6 +1173,7 @@
               "resuelve": true,
               "a": "42.8 deg",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1174,11 +1202,11 @@
                 "ventana_ancho",
                 "ventana_alto"
               ],
-              "ms": 20.6,
+              "ms": 14.3,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1318.3,
+              "ms": 1069.2,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1196,6 +1224,7 @@
               "resuelve": true,
               "a": "4.75 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1224,11 +1253,11 @@
                 "ventana_ancho",
                 "ventana_alto"
               ],
-              "ms": 20.0,
+              "ms": 25.1,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1330.0,
+              "ms": 1013.1,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1248,6 +1277,7 @@
               "violaciones_nuevas": [
                 "pieza_partida (2)"
               ],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1276,11 +1306,11 @@
                 "nervio_esp",
                 "pared_esp"
               ],
-              "ms": 21.4,
+              "ms": 25.7,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1222.2,
+              "ms": 1099.1,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1298,6 +1328,7 @@
               "resuelve": true,
               "a": "0.84 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1325,11 +1356,11 @@
                 "base_esp",
                 "d_pin"
               ],
-              "ms": 22.3,
+              "ms": 26.2,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1254.8,
+              "ms": 1027.1,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1347,6 +1378,7 @@
               "resuelve": true,
               "a": "2.10 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1374,11 +1406,11 @@
                 "pared_esp",
                 "d_horizontal"
               ],
-              "ms": 21.2,
+              "ms": 13.8,
               "acierta": true
             },
             "por_sensibilidad": {
-              "ms": 1289.0,
+              "ms": 971.9,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1396,6 +1428,7 @@
               "resuelve": true,
               "a": "7.60 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1418,11 +1451,11 @@
               "operaciones_copiadas": [],
               "parametros_de_modelo": 0,
               "parametros_de_usuario": [],
-              "ms": 21.0,
+              "ms": 18.8,
               "acierta": false
             },
             "por_sensibilidad": {
-              "ms": 1242.6,
+              "ms": 1089.0,
               "parametros_probados": 9,
               "con_efecto": [
                 {
@@ -1445,6 +1478,7 @@
               "resuelve": true,
               "a": "233.50 mm",
               "violaciones_nuevas": [],
+              "avisos_nuevos": [],
               "violaciones_restantes": [],
               "avisos_de_fusion": []
             },
@@ -1563,5 +1597,5 @@
   },
   "stdout": "",
   "error": null,
-  "elapsed_ms": 76425.188
+  "elapsed_ms": 71647.66
 }

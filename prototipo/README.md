@@ -3,8 +3,8 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 19 pruebas: motor, extractor y modelos
-python test_sesion.py         # 17 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 20 pruebas: motor, extractor y modelos
+python test_sesion.py         # 23 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
 python demo_agente.py ollama  # lo mismo con un modelo local (hay que instalar Ollama)
@@ -40,10 +40,12 @@ En Fusion: Shift+S > Add-Ins > "+" > elegir la carpeta `prototipo/VerificadorDFM
 1. **Revisar.** Tras cada comando, si algún cuerpo cambió, mide y evalúa. Si tarda más de `pausa_ms`
    (1500), pasa solo a revisión manual.
 2. **Señalar.** Selecciona las caras y centra la cámara.
-3. **Aconsejar.** El motor mueve cada parámetro directo un 1 %, ve cuáles cambian la medida y los
-   devuelve. El modelo elige uno en segundo plano. El motor calcula el valor, lo prueba y lo devuelve; si
-   no resuelve o crea otra violación, prueba el siguiente candidato.
+3. **Aconsejar.** El motor mueve cada parámetro directo un 1 % y ve cuáles acercan la medida a su límite,
+   sea porque mueven la medida (el radio) o el límite (el fondo que lo exige). El modelo elige uno en
+   segundo plano. El motor calcula el valor y lo prueba; si no resuelve o crea otra violación, prueba el
+   siguiente. Todo ocurre en un comando que se cancela: la pieza no cambia y no queda nada en Ctrl+Z.
 4. **Aplicar.** Solo con el clic del diseñador. Vuelve a medir y, si no se cumple lo previsto, lo deshace.
+   Es un solo paso de Ctrl+Z.
 5. **Revertir.** Devuelve el valor y compara la huella de la pieza, porque en Fusion el mismo valor no
    garantiza la misma pieza (demo 09).
 
@@ -83,10 +85,12 @@ el add-in con su panel, sus eventos y el Nemotron. Lo que se midió:
 | Qué | Resultado |
 |---|---|
 | Cavidad de 25 mm con radios de 4 mm (demo 17) | Las 4 esquinas y el alcance de la fresa; nada en la pieza sana |
-| Tres parámetros rotos en el soporte (demo 18) | 3 de 3 detectados y corregidos; al revertir, la misma huella en los 3 |
+| Cuatro parámetros rotos en el soporte (demo 18) | 4 de 4 detectados y corregidos; al revertir, la misma huella en los 4 |
+| Ctrl+Z después de aconsejar y aplicar, en el add-in | El primero quita la corrección; el segundo ya es el último cambio del diseñador |
+| Probar valores en el eje de la demo 09 (demo 19) | La pieza vuelve idéntica; cambiando y devolviendo el parámetro, no |
 | Revisar una pieza de unas 20 caras | 17 a 51 ms |
 | Saber si algo cambió, tras cada comando | 0.2 ms |
-| Aconsejar y calcular el valor, sin el modelo | 0.3 a 0.7 s |
+| Aconsejar y calcular el valor con 8 parámetros, sin el modelo | 0.9 a 1.1 s |
 | Extraer en piezas de NIST de 247, 405 y 493 caras | 0.46, 0.85 y 2.5 s |
 
 La de 493 caras supera `pausa_ms`: pasaría a revisión manual. La demo 18 usa el soporte de la demo 08, que
@@ -100,11 +104,6 @@ python demos/puente.py 18_verificador.py paso=abrir # una pieza de prueba con el
 
 Limitaciones encontradas:
 
-- **Aconsejar ensucia el historial de deshacer.** El primer Ctrl+Z quita la corrección aplicada; los
-  siguientes pasan por los valores de prueba. Por revisar: hacer las pruebas dentro de un comando que se
-  cancele al final, para que Fusion descarte los cambios.
-- **El rastreo solo ve lo que mueve la medida, no el límite.** Un radio chico para su fondo también se
-  arregla con menos fondo, pero el fondo no aparece como candidato.
 - **Un solo eje de herramienta.** Lo que no entra por ese eje no se mide, así que "ninguna regla violada" no
   significa que la pieza esté bien. En una de NIST (493 caras) no salió nada por ese motivo o por otro sin
   revisar.
@@ -113,8 +112,7 @@ Limitaciones encontradas:
 Por hacer:
 
 - más casos con dos o más candidatos, para saber si el modelo aporta algo sobre el respaldo;
-- pasar los límites validados a `demos/procesos.py`. Según los datos guardados, 2 de los 18 casos de la
-  demo 08 dejarían de ser violación: el agujero de relación 5 (sería aviso) y el eje de 230 mm (cabe en el
-  torno del perfil). Hay que elegir otros valores y repetir la demo;
+- las reglas validadas que aún no están en el código: altura/espesor de pared, agujero mínimo, largo y salida
+  de rosca (ver `docs/validacion_reglas.md`, sección 8);
 - que el modelo ayude a configurar los umbrales, como dice el perfil del proyecto;
 - espesor de pared y accesibilidad (reglas deseables), que hoy solo están en las demos.

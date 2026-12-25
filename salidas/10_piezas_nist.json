@@ -1,88 +1,88 @@
 {
-  "id": "20261203_211557_981182",
+  "id": "20261224_220214_c98c0b",
   "ok": true,
   "result": {
     "resumen": [
       "nist_ctc_01_asme1_rd.stp: 139 caras, 48 aristas cóncavas, caja [800.0, 450.0, 150.0] mm",
-      "   eje fijo +Z:      {'radio_interno_minimo': 19, 'accesibilidad': 33}",
+      "   eje fijo +Z:      {'radio_interno_minimo': 9, 'radio_interno_recomendado': 10, 'accesibilidad': 33}",
       "   varios montajes:  {'grabado': 1, 'radio_interno_recomendado': 4}   montajes 3",
       "   por nivel: {'violacion': 0, 'aviso': 4, 'info': 1}",
       "   contexto: {'union_suelo_pared': 22, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 14, 'concavas_curvas': 12, 'redondeos_de_fondo': 20, 'redondeos_sin_acceso': 0, 'rayos': 816}",
       "   paredes: -   silenciosos: -",
-      "   ms: {'importar': 3652.007, 'eje_fijo': 300.856, 'varios_montajes': 428.823, 'separaciones': 148.374, 'indicadores': 1602.515, 'perfil_angulos_convexas': 1293.679, 'perfil_angulos_concavas': 174.957, 'perfil_recorrer_aristas': 16.856}",
+      "   ms: {'importar': 5984.756, 'eje_fijo': 285.186, 'varios_montajes': 294.772, 'separaciones': 88.653, 'indicadores': 1084.742, 'perfil_angulos_convexas': 837.183, 'perfil_angulos_concavas': 118.813, 'perfil_recorrer_aristas': 10.157}",
       "nist_ctc_02_asme1_rc.stp: 493 caras, 160 aristas cóncavas, caja [680.0, 860.0, 400.0] mm",
       "   eje fijo +Z:      {'accesibilidad': 141}",
-      "   varios montajes:  {'accesibilidad': 22, 'grabado': 1, 'radio_interno_recomendado': 4}   montajes 6",
-      "   por nivel: {'violacion': 0, 'aviso': 26, 'info': 1}",
+      "   varios montajes:  {'accesibilidad': 22, 'grabado': 1, 'radio_interno_minimo': 4, 'radio_interno_recomendado': 1}   montajes 6",
+      "   por nivel: {'violacion': 4, 'aviso': 23, 'info': 1}",
       "   contexto: {'union_suelo_pared': 17, 'esquinas_sin_acceso': 24, 'esquinas_de_grabado': 7, 'concavas_curvas': 112, 'redondeos_de_fondo': 34, 'redondeos_sin_acceso': 18, 'rayos': 2361}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 6862.81, 'eje_fijo': 2248.555, 'varios_montajes': 3147.996, 'separaciones': 1313.039, 'indicadores': 10496.252, 'perfil_angulos_convexas': 6673.03, 'perfil_angulos_concavas': 1084.988, 'perfil_recorrer_aristas': 101.432}",
+      "   ms: {'importar': 3620.114, 'eje_fijo': 1596.783, 'varios_montajes': 2299.698, 'separaciones': 849.283, 'indicadores': 7595.49, 'perfil_angulos_convexas': 5444.349, 'perfil_angulos_concavas': 1024.393, 'perfil_recorrer_aristas': 82.67}",
       "nist_ctc_03_asme1_rc.stp: 139 caras, 58 aristas cóncavas, caja [303.0, 485.4, 162.7] mm",
       "   eje fijo +Z:      {'radio_interno_minimo': 15, 'accesibilidad': 32}",
-      "   varios montajes:  {'accesibilidad': 5, 'grabado': 1}   montajes 3",
-      "   por nivel: {'violacion': 0, 'aviso': 5, 'info': 1}",
+      "   varios montajes:  {'accesibilidad': 5, 'grabado': 1, 'radio_interno_recomendado': 2}   montajes 3",
+      "   por nivel: {'violacion': 0, 'aviso': 7, 'info': 1}",
       "   contexto: {'union_suelo_pared': 34, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 14, 'concavas_curvas': 10, 'redondeos_de_fondo': 11, 'redondeos_sin_acceso': 5, 'rayos': 865}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 4618.613, 'eje_fijo': 265.005, 'varios_montajes': 357.261, 'separaciones': 142.84, 'indicadores': 1397.716, 'perfil_angulos_convexas': 999.332, 'perfil_angulos_concavas': 159.511, 'perfil_recorrer_aristas': 14.236}",
+      "   ms: {'importar': 6117.443, 'eje_fijo': 269.9, 'varios_montajes': 330.295, 'separaciones': 117.644, 'indicadores': 1103.153, 'perfil_angulos_convexas': 875.514, 'perfil_angulos_concavas': 148.224, 'perfil_recorrer_aristas': 10.365}",
       "nist_ctc_04_asme1_rd.stp: 405 caras, 74 aristas cóncavas, caja [500.0, 780.0, 130.6] mm",
-      "   eje fijo +Z:      {'radio_interno_minimo': 21, 'accesibilidad': 106}",
-      "   varios montajes:  {'accesibilidad': 12, 'grabado': 1, 'relacion_agujero_recomendada': 1, 'radio_interno_recomendado': 12}   montajes 4",
-      "   por nivel: {'violacion': 0, 'aviso': 25, 'info': 1}",
+      "   eje fijo +Z:      {'radio_interno_minimo': 9, 'radio_interno_recomendado': 12, 'accesibilidad': 106}",
+      "   varios montajes:  {'accesibilidad': 12, 'grabado': 1, 'relacion_agujero_recomendada': 1, 'radio_interno_recomendado': 14}   montajes 4",
+      "   por nivel: {'violacion': 0, 'aviso': 27, 'info': 1}",
       "   contexto: {'union_suelo_pared': 24, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 14, 'concavas_curvas': 36, 'redondeos_de_fondo': 45, 'redondeos_sin_acceso': 12, 'rayos': 1988}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 4870.684, 'eje_fijo': 662.871, 'varios_montajes': 1055.573, 'separaciones': 361.732, 'indicadores': 3804.299, 'perfil_angulos_convexas': 3141.469, 'perfil_angulos_concavas': 269.056, 'perfil_recorrer_aristas': 55.735}",
+      "   ms: {'importar': 5928.045, 'eje_fijo': 610.019, 'varios_montajes': 925.574, 'separaciones': 335.993, 'indicadores': 3686.251, 'perfil_angulos_convexas': 2836.989, 'perfil_angulos_concavas': 286.009, 'perfil_recorrer_aristas': 46.033}",
       "nist_ctc_05_asme1_rd.stp: 161 caras, 79 aristas cóncavas, caja [527.0, 558.8, 482.6] mm",
       "   eje fijo +Z:      {'radio_interno_minimo': 11, 'accesibilidad': 39}",
-      "   varios montajes:  {'grabado': 1}   montajes 4",
-      "   por nivel: {'violacion': 0, 'aviso': 0, 'info': 1}",
+      "   varios montajes:  {'grabado': 1, 'radio_interno_recomendado': 2}   montajes 4",
+      "   por nivel: {'violacion': 0, 'aviso': 2, 'info': 1}",
       "   contexto: {'union_suelo_pared': 28, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 14, 'concavas_curvas': 37, 'redondeos_de_fondo': 14, 'redondeos_sin_acceso': 0, 'rayos': 910}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 4349.744, 'eje_fijo': 441.644, 'varios_montajes': 660.132, 'separaciones': 159.206, 'indicadores': 1491.636, 'perfil_angulos_convexas': 1334.833, 'perfil_angulos_concavas': 298.53, 'perfil_recorrer_aristas': 11.108}",
+      "   ms: {'importar': 3327.404, 'eje_fijo': 563.701, 'varios_montajes': 610.344, 'separaciones': 193.554, 'indicadores': 1656.913, 'perfil_angulos_convexas': 1013.428, 'perfil_angulos_concavas': 245.262, 'perfil_recorrer_aristas': 9.997}",
       "nist_ftc_06_asme1_rd.stp: 144 caras, 66 aristas cóncavas, caja [304.8, 97.8, 247.7] mm",
-      "   eje fijo +Z:      {'radio_interno_minimo': 28, 'relacion_agujero': 4, 'accesibilidad': 92}",
-      "   varios montajes:  {'accesibilidad': 2, 'radio_interno_minimo': 14, 'relacion_agujero_recomendada': 4}   montajes 4",
-      "   por nivel: {'violacion': 14, 'aviso': 6, 'info': 0}",
+      "   eje fijo +Z:      {'radio_interno_minimo': 28, 'relacion_agujero_recomendada': 4, 'radio_interno_recomendado': 2, 'accesibilidad': 92}",
+      "   varios montajes:  {'accesibilidad': 2, 'radio_interno_minimo': 14, 'relacion_agujero_recomendada': 4, 'radio_interno_recomendado': 2}   montajes 4",
+      "   por nivel: {'violacion': 14, 'aviso': 8, 'info': 0}",
       "   contexto: {'union_suelo_pared': 26, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 0, 'concavas_curvas': 26, 'redondeos_de_fondo': 15, 'redondeos_sin_acceso': 0, 'rayos': 864}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 4005.141, 'eje_fijo': 234.984, 'varios_montajes': 305.988, 'separaciones': 100.054, 'indicadores': 700.386, 'perfil_angulos_convexas': 463.2, 'perfil_angulos_concavas': 122.728, 'perfil_recorrer_aristas': 8.585}",
+      "   ms: {'importar': 3092.954, 'eje_fijo': 319.334, 'varios_montajes': 359.792, 'separaciones': 149.484, 'indicadores': 835.343, 'perfil_angulos_convexas': 491.086, 'perfil_angulos_concavas': 137.991, 'perfil_recorrer_aristas': 8.605}",
       "nist_ftc_07_asme1_rd.stp: 269 caras, 33 aristas cóncavas, caja [311.6, 135.9, 222.7] mm",
       "   eje fijo +Z:      {'radio_interno_minimo': 20, 'accesibilidad': 135}",
       "   varios montajes:  {'accesibilidad': 4, 'radio_interno_minimo': 16}   montajes 5",
       "   por nivel: {'violacion': 16, 'aviso': 4, 'info': 0}",
       "   contexto: {'union_suelo_pared': 17, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 0, 'concavas_curvas': 16, 'redondeos_de_fondo': 35, 'redondeos_sin_acceso': 0, 'rayos': 1187}",
       "   paredes: -   silenciosos: -",
-      "   ms: {'importar': 3787.229, 'eje_fijo': 246.046, 'varios_montajes': 439.969, 'separaciones': 356.223, 'indicadores': 1281.134, 'perfil_angulos_convexas': 863.217, 'perfil_angulos_concavas': 45.999, 'perfil_recorrer_aristas': 28.183}",
+      "   ms: {'importar': 5624.447, 'eje_fijo': 293.383, 'varios_montajes': 506.183, 'separaciones': 469.979, 'indicadores': 1238.183, 'perfil_angulos_convexas': 852.708, 'perfil_angulos_concavas': 42.674, 'perfil_recorrer_aristas': 25.015}",
       "nist_ftc_08_asme1_rc.stp: 247 caras, 46 aristas cóncavas, caja [311.6, 222.7, 48.3] mm",
-      "   eje fijo +Z:      {'radio_interno_minimo': 23, 'accesibilidad': 41}",
-      "   varios montajes:  {'radio_interno_minimo': 20, 'radio_interno_recomendado': 8}   montajes 3",
-      "   por nivel: {'violacion': 20, 'aviso': 8, 'info': 0}",
+      "   eje fijo +Z:      {'radio_interno_minimo': 23, 'radio_interno_recomendado': 29, 'accesibilidad': 41}",
+      "   varios montajes:  {'radio_interno_minimo': 28, 'radio_interno_recomendado': 31}   montajes 3",
+      "   por nivel: {'violacion': 28, 'aviso': 31, 'info': 0}",
       "   contexto: {'union_suelo_pared': 22, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 0, 'concavas_curvas': 10, 'redondeos_de_fondo': 20, 'redondeos_sin_acceso': 0, 'rayos': 1362}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 3890.84, 'eje_fijo': 321.683, 'varios_montajes': 501.431, 'separaciones': 247.311, 'indicadores': 1935.937, 'perfil_angulos_convexas': 1610.741, 'perfil_angulos_concavas': 139.14, 'perfil_recorrer_aristas': 29.797}",
+      "   ms: {'importar': 7183.526, 'eje_fijo': 362.963, 'varios_montajes': 497.239, 'separaciones': 249.988, 'indicadores': 2060.291, 'perfil_angulos_convexas': 1597.826, 'perfil_angulos_concavas': 127.123, 'perfil_recorrer_aristas': 56.098}",
       "nist_ftc_09_asme1_rd.stp: 125 caras, 46 aristas cóncavas, caja [190.5, 3.0, 279.4] mm",
       "   eje fijo +Z:      {'radio_interno_minimo': 9, 'accesibilidad': 53}",
-      "   varios montajes:  {'grabado': 1, 'radio_interno_minimo': 1}   montajes 2",
-      "   por nivel: {'violacion': 1, 'aviso': 0, 'info': 1}",
+      "   varios montajes:  {'grabado': 1, 'radio_interno_minimo': 1, 'radio_interno_recomendado': 10}   montajes 2",
+      "   por nivel: {'violacion': 1, 'aviso': 10, 'info': 1}",
       "   contexto: {'union_suelo_pared': 22, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 14, 'concavas_curvas': 10, 'redondeos_de_fondo': 4, 'redondeos_sin_acceso': 0, 'rayos': 815}",
       "   paredes: [('espesor_pared', 0.78419)]   silenciosos: ['pared de 0.78419 mm']",
-      "   ms: {'importar': 4205.019, 'eje_fijo': 226.783, 'varios_montajes': 358.544, 'separaciones': 115.44, 'indicadores': 968.672, 'perfil_angulos_convexas': 610.618, 'perfil_angulos_concavas': 103.204, 'perfil_recorrer_aristas': 9.679}",
+      "   ms: {'importar': 3711.973, 'eje_fijo': 239.808, 'varios_montajes': 280.3, 'separaciones': 135.02, 'indicadores': 1109.499, 'perfil_angulos_convexas': 724.042, 'perfil_angulos_concavas': 119.193, 'perfil_recorrer_aristas': 21.276}",
       "nist_ftc_10_asme1_rb.stp: 214 caras, 28 aristas cóncavas, caja [158.0, 31.0, 75.0] mm",
-      "   eje fijo +Z:      {'radio_interno_minimo': 15, 'relacion_agujero': 4, 'accesibilidad': 81}",
+      "   eje fijo +Z:      {'radio_interno_minimo': 12, 'radio_interno_recomendado': 3, 'relacion_agujero_recomendada': 4, 'accesibilidad': 81}",
       "   varios montajes:  {'relacion_agujero_recomendada': 10, 'radio_interno_minimo': 6}   montajes 5",
       "   por nivel: {'violacion': 6, 'aviso': 10, 'info': 0}",
       "   contexto: {'union_suelo_pared': 8, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 0, 'concavas_curvas': 20, 'redondeos_de_fondo': 23, 'redondeos_sin_acceso': 0, 'rayos': 1078}",
       "   paredes: -   silenciosos: -",
-      "   ms: {'importar': 4097.96, 'eje_fijo': 265.982, 'varios_montajes': 434.075, 'separaciones': 182.057, 'indicadores': 1027.037, 'perfil_angulos_convexas': 749.827, 'perfil_angulos_concavas': 47.545, 'perfil_recorrer_aristas': 17.541}",
+      "   ms: {'importar': 5651.377, 'eje_fijo': 307.525, 'varios_montajes': 405.501, 'separaciones': 156.347, 'indicadores': 1048.789, 'perfil_angulos_convexas': 648.821, 'perfil_angulos_concavas': 51.029, 'perfil_recorrer_aristas': 19.506}",
       "nist_ftc_11_asme1_rb.stp: 6 caras, 2 aristas cóncavas, caja [63.0, 63.0, 3.0] mm",
       "   eje fijo +Z:      sin alertas",
       "   varios montajes:  sin alertas   montajes 2",
       "   por nivel: {'violacion': 0, 'aviso': 0, 'info': 0}",
       "   contexto: {'union_suelo_pared': 0, 'esquinas_sin_acceso': 0, 'esquinas_de_grabado': 0, 'concavas_curvas': 2, 'redondeos_de_fondo': 0, 'redondeos_sin_acceso': 0, 'rayos': 29}",
       "   paredes: -   silenciosos: -",
-      "   ms: {'importar': 3647.476, 'eje_fijo': 5.328, 'varios_montajes': 8.405, 'separaciones': 5.511, 'indicadores': 6.401, 'perfil_angulos_convexas': 0.376, 'perfil_angulos_concavas': 0.206, 'perfil_recorrer_aristas': 0.061}",
-      "TOTAL: 11 piezas, 2342 caras. Alertas con eje fijo: 922; con varios montajes: 151",
-      "  por nivel con varios montajes: {'violacion': 57, 'aviso': 88, 'info': 6}",
-      "  por regla: {'grabado': 6, 'radio_interno_recomendado': 28, 'accesibilidad': 45, 'relacion_agujero_recomendada': 15, 'radio_interno_minimo': 57}"
+      "   ms: {'importar': 3003.52, 'eje_fijo': 5.144, 'varios_montajes': 10.699, 'separaciones': 4.853, 'indicadores': 9.323, 'perfil_angulos_convexas': 0.853, 'perfil_angulos_concavas': 0.482, 'perfil_recorrer_aristas': 0.143}",
+      "TOTAL: 11 piezas, 2342 caras. Alertas con eje fijo: 953; con varios montajes: 201",
+      "  por nivel con varios montajes: {'violacion': 69, 'aviso': 126, 'info': 6}",
+      "  por regla: {'grabado': 6, 'radio_interno_recomendado': 66, 'accesibilidad': 45, 'radio_interno_minimo': 69, 'relacion_agujero_recomendada': 15}"
     ],
     "piezas": [
       {
@@ -102,7 +102,8 @@
         ],
         "aristas_concavas": 48,
         "eje_fijo": {
-          "radio_interno_minimo": 19,
+          "radio_interno_minimo": 9,
+          "radio_interno_recomendado": 10,
           "accesibilidad": 33
         },
         "varios_montajes": {
@@ -158,7 +159,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 10.0,
             "umbral": 16.667,
             "ubicacion_mm": [
@@ -170,7 +171,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 10.0,
             "umbral": 16.667,
             "ubicacion_mm": [
@@ -182,7 +183,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 10.0,
             "umbral": 16.667,
             "ubicacion_mm": [
@@ -194,7 +195,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 10.0,
             "umbral": 16.667,
             "ubicacion_mm": [
@@ -205,14 +206,14 @@
           }
         ],
         "ms": {
-          "importar": 3652.007,
-          "eje_fijo": 300.856,
-          "varios_montajes": 428.823,
-          "separaciones": 148.374,
-          "indicadores": 1602.515,
-          "perfil_angulos_convexas": 1293.679,
-          "perfil_angulos_concavas": 174.957,
-          "perfil_recorrer_aristas": 16.856
+          "importar": 5984.756,
+          "eje_fijo": 285.186,
+          "varios_montajes": 294.772,
+          "separaciones": 88.653,
+          "indicadores": 1084.742,
+          "perfil_angulos_convexas": 837.183,
+          "perfil_angulos_concavas": 118.813,
+          "perfil_recorrer_aristas": 10.157
         }
       },
       {
@@ -240,11 +241,12 @@
         "varios_montajes": {
           "accesibilidad": 22,
           "grabado": 1,
-          "radio_interno_recomendado": 4
+          "radio_interno_minimo": 4,
+          "radio_interno_recomendado": 1
         },
         "niveles": {
-          "violacion": 0,
-          "aviso": 26,
+          "violacion": 4,
+          "aviso": 23,
           "info": 1
         },
         "datos_montajes": {
@@ -580,11 +582,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 25.0,
-            "umbral": 102.112,
+            "umbral": 51.056,
             "ubicacion_mm": [
               170.51,
               528.798,
@@ -592,11 +594,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 25.0,
-            "umbral": 102.112,
+            "umbral": 51.056,
             "ubicacion_mm": [
               -170.51,
               528.798,
@@ -604,11 +606,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 25.0,
-            "umbral": 88.77,
+            "umbral": 44.385,
             "ubicacion_mm": [
               204.482,
               387.811,
@@ -616,27 +618,39 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 25.0,
-            "umbral": 88.77,
+            "umbral": 44.385,
             "ubicacion_mm": [
               -204.482,
               387.811,
               -132.962
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -152.423,
+              2.057,
+              -30.26
+            ]
           }
         ],
         "ms": {
-          "importar": 6862.81,
-          "eje_fijo": 2248.555,
-          "varios_montajes": 3147.996,
-          "separaciones": 1313.039,
-          "indicadores": 10496.252,
-          "perfil_angulos_convexas": 6673.03,
-          "perfil_angulos_concavas": 1084.988,
-          "perfil_recorrer_aristas": 101.432
+          "importar": 3620.114,
+          "eje_fijo": 1596.783,
+          "varios_montajes": 2299.698,
+          "separaciones": 849.283,
+          "indicadores": 7595.49,
+          "perfil_angulos_convexas": 5444.349,
+          "perfil_angulos_concavas": 1024.393,
+          "perfil_recorrer_aristas": 82.67
         }
       },
       {
@@ -660,11 +674,12 @@
         },
         "varios_montajes": {
           "accesibilidad": 5,
-          "grabado": 1
+          "grabado": 1,
+          "radio_interno_recomendado": 2
         },
         "niveles": {
           "violacion": 0,
-          "aviso": 5,
+          "aviso": 7,
           "info": 1
         },
         "datos_montajes": {
@@ -779,17 +794,41 @@
               434.327,
               10.443
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -224.864,
+              434.327,
+              64.887
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -209.632,
+              434.327,
+              50.304
+            ]
           }
         ],
         "ms": {
-          "importar": 4618.613,
-          "eje_fijo": 265.005,
-          "varios_montajes": 357.261,
-          "separaciones": 142.84,
-          "indicadores": 1397.716,
-          "perfil_angulos_convexas": 999.332,
-          "perfil_angulos_concavas": 159.511,
-          "perfil_recorrer_aristas": 14.236
+          "importar": 6117.443,
+          "eje_fijo": 269.9,
+          "varios_montajes": 330.295,
+          "separaciones": 117.644,
+          "indicadores": 1103.153,
+          "perfil_angulos_convexas": 875.514,
+          "perfil_angulos_concavas": 148.224,
+          "perfil_recorrer_aristas": 10.365
         }
       },
       {
@@ -811,18 +850,19 @@
         ],
         "aristas_concavas": 74,
         "eje_fijo": {
-          "radio_interno_minimo": 21,
+          "radio_interno_minimo": 9,
+          "radio_interno_recomendado": 12,
           "accesibilidad": 106
         },
         "varios_montajes": {
           "accesibilidad": 12,
           "grabado": 1,
           "relacion_agujero_recomendada": 1,
-          "radio_interno_recomendado": 12
+          "radio_interno_recomendado": 14
         },
         "niveles": {
           "violacion": 0,
-          "aviso": 25,
+          "aviso": 27,
           "info": 1
         },
         "datos_montajes": {
@@ -1042,7 +1082,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1054,7 +1094,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1066,7 +1106,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1078,7 +1118,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1090,7 +1130,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1102,7 +1142,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1114,7 +1154,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1126,7 +1166,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1138,7 +1178,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1150,7 +1190,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1162,7 +1202,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1174,7 +1214,7 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
             "medido": 5.0,
             "umbral": 5.417,
             "ubicacion_mm": [
@@ -1182,17 +1222,41 @@
               274.464,
               -26.875
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              162.994,
+              1.0,
+              22.418
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              177.577,
+              1.0,
+              7.186
+            ]
           }
         ],
         "ms": {
-          "importar": 4870.684,
-          "eje_fijo": 662.871,
-          "varios_montajes": 1055.573,
-          "separaciones": 361.732,
-          "indicadores": 3804.299,
-          "perfil_angulos_convexas": 3141.469,
-          "perfil_angulos_concavas": 269.056,
-          "perfil_recorrer_aristas": 55.735
+          "importar": 5928.045,
+          "eje_fijo": 610.019,
+          "varios_montajes": 925.574,
+          "separaciones": 335.993,
+          "indicadores": 3686.251,
+          "perfil_angulos_convexas": 2836.989,
+          "perfil_angulos_concavas": 286.009,
+          "perfil_recorrer_aristas": 46.033
         }
       },
       {
@@ -1219,11 +1283,12 @@
           "accesibilidad": 39
         },
         "varios_montajes": {
-          "grabado": 1
+          "grabado": 1,
+          "radio_interno_recomendado": 2
         },
         "niveles": {
           "violacion": 0,
-          "aviso": 0,
+          "aviso": 2,
           "info": 1
         },
         "datos_montajes": {
@@ -1283,17 +1348,41 @@
               31.75,
               225.523
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              62.484,
+              31.832,
+              249.694
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              62.484,
+              47.064,
+              264.277
+            ]
           }
         ],
         "ms": {
-          "importar": 4349.744,
-          "eje_fijo": 441.644,
-          "varios_montajes": 660.132,
-          "separaciones": 159.206,
-          "indicadores": 1491.636,
-          "perfil_angulos_convexas": 1334.833,
-          "perfil_angulos_concavas": 298.53,
-          "perfil_recorrer_aristas": 11.108
+          "importar": 3327.404,
+          "eje_fijo": 563.701,
+          "varios_montajes": 610.344,
+          "separaciones": 193.554,
+          "indicadores": 1656.913,
+          "perfil_angulos_convexas": 1013.428,
+          "perfil_angulos_concavas": 245.262,
+          "perfil_recorrer_aristas": 9.997
         }
       },
       {
@@ -1316,17 +1405,19 @@
         "aristas_concavas": 66,
         "eje_fijo": {
           "radio_interno_minimo": 28,
-          "relacion_agujero": 4,
+          "relacion_agujero_recomendada": 4,
+          "radio_interno_recomendado": 2,
           "accesibilidad": 92
         },
         "varios_montajes": {
           "accesibilidad": 2,
           "radio_interno_minimo": 14,
-          "relacion_agujero_recomendada": 4
+          "relacion_agujero_recomendada": 4,
+          "radio_interno_recomendado": 2
         },
         "niveles": {
           "violacion": 14,
-          "aviso": 6,
+          "aviso": 8,
           "info": 0
         },
         "datos_montajes": {
@@ -1614,17 +1705,41 @@
               54.369,
               -224.631
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              10.934,
+              6.432,
+              -233.68
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              25.517,
+              21.664,
+              -233.68
+            ]
           }
         ],
         "ms": {
-          "importar": 4005.141,
-          "eje_fijo": 234.984,
-          "varios_montajes": 305.988,
-          "separaciones": 100.054,
-          "indicadores": 700.386,
-          "perfil_angulos_convexas": 463.2,
-          "perfil_angulos_concavas": 122.728,
-          "perfil_recorrer_aristas": 8.585
+          "importar": 3092.954,
+          "eje_fijo": 319.334,
+          "varios_montajes": 359.792,
+          "separaciones": 149.484,
+          "indicadores": 835.343,
+          "perfil_angulos_convexas": 491.086,
+          "perfil_angulos_concavas": 137.991,
+          "perfil_recorrer_aristas": 8.605
         }
       },
       {
@@ -1749,9 +1864,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.408,
             "ubicacion_mm": [
               117.234,
               -45.508,
@@ -1761,7 +1876,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1773,9 +1888,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               -141.98,
               -44.973,
@@ -1785,7 +1900,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1797,7 +1912,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1809,7 +1924,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1821,9 +1936,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               -141.98,
               -44.973,
@@ -1833,9 +1948,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               -117.238,
               -44.973,
@@ -1845,7 +1960,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1857,7 +1972,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1869,7 +1984,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1881,7 +1996,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -1893,9 +2008,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               117.238,
               -44.973,
@@ -1905,9 +2020,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               -117.238,
               -44.973,
@@ -1917,9 +2032,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.23,
             "ubicacion_mm": [
               141.98,
               -44.973,
@@ -1929,9 +2044,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.524,
-            "umbral": 3.0,
+            "umbral": 19.408,
             "ubicacion_mm": [
               141.971,
               -45.508,
@@ -1940,14 +2055,14 @@
           }
         ],
         "ms": {
-          "importar": 3787.229,
-          "eje_fijo": 246.046,
-          "varios_montajes": 439.969,
-          "separaciones": 356.223,
-          "indicadores": 1281.134,
-          "perfil_angulos_convexas": 863.217,
-          "perfil_angulos_concavas": 45.999,
-          "perfil_recorrer_aristas": 28.183
+          "importar": 5624.447,
+          "eje_fijo": 293.383,
+          "varios_montajes": 506.183,
+          "separaciones": 469.979,
+          "indicadores": 1238.183,
+          "perfil_angulos_convexas": 852.708,
+          "perfil_angulos_concavas": 42.674,
+          "perfil_recorrer_aristas": 25.015
         }
       },
       {
@@ -1969,15 +2084,16 @@
         "aristas_concavas": 46,
         "eje_fijo": {
           "radio_interno_minimo": 23,
+          "radio_interno_recomendado": 29,
           "accesibilidad": 41
         },
         "varios_montajes": {
-          "radio_interno_minimo": 20,
-          "radio_interno_recomendado": 8
+          "radio_interno_minimo": 28,
+          "radio_interno_recomendado": 31
         },
         "niveles": {
-          "violacion": 20,
-          "aviso": 8,
+          "violacion": 28,
+          "aviso": 31,
           "info": 0
         },
         "datos_montajes": {
@@ -2190,9 +2306,21 @@
             ]
           },
           {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              94.298,
+              63.5,
+              46.546
+            ]
+          },
+          {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2204,7 +2332,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2216,7 +2344,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2228,7 +2356,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2240,7 +2368,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2252,7 +2380,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.5875,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2264,9 +2392,345 @@
           {
             "regla": "radio_interno_recomendado",
             "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -119.04,
+              78.445,
+              48.006
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -119.04,
+              -78.445,
+              48.006
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -129.88,
+              -78.445,
+              48.006
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -129.88,
+              78.445,
+              48.006
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -91.152,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.02,
+              -56.22,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.186,
+              -34.002,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.186,
+              -16.798,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.186,
+              16.798,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.186,
+              34.002,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -107.02,
+              56.22,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -91.152,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -73.948,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -46.702,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -29.498,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -2.252,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              14.952,
+              56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.82,
+              56.22,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.986,
+              34.002,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.986,
+              16.798,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.986,
+              -16.798,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.986,
+              -34.002,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              30.82,
+              -56.22,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              14.952,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -2.252,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -29.498,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -46.702,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -73.948,
+              -56.386,
+              46.546
+            ]
+          },
+          {
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               139.436,
               76.871,
@@ -2274,11 +2738,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               139.436,
               -76.871,
@@ -2286,11 +2750,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               120.432,
               -95.875,
@@ -2298,11 +2762,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               -120.432,
               -95.875,
@@ -2310,11 +2774,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               -139.436,
               -76.871,
@@ -2322,11 +2786,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               -139.436,
               76.871,
@@ -2334,11 +2798,11 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               -120.432,
               95.875,
@@ -2346,27 +2810,51 @@
             ]
           },
           {
-            "regla": "radio_interno_recomendado",
-            "nivel": "aviso",
-            "detalle": "redondeo interno menor que un tercio de la profundidad",
+            "regla": "radio_interno_minimo",
+            "nivel": "violacion",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 3.048,
-            "umbral": 13.928,
+            "umbral": 6.964,
             "ubicacion_mm": [
               120.432,
               95.875,
               20.892
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              144.748,
+              -10.934,
+              25.482
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              144.748,
+              -25.517,
+              40.714
             ]
           }
         ],
         "ms": {
-          "importar": 3890.84,
-          "eje_fijo": 321.683,
-          "varios_montajes": 501.431,
-          "separaciones": 247.311,
-          "indicadores": 1935.937,
-          "perfil_angulos_convexas": 1610.741,
-          "perfil_angulos_concavas": 139.14,
-          "perfil_recorrer_aristas": 29.797
+          "importar": 7183.526,
+          "eje_fijo": 362.963,
+          "varios_montajes": 497.239,
+          "separaciones": 249.988,
+          "indicadores": 2060.291,
+          "perfil_angulos_convexas": 1597.826,
+          "perfil_angulos_concavas": 127.123,
+          "perfil_recorrer_aristas": 56.098
         }
       },
       {
@@ -2391,11 +2879,12 @@
         },
         "varios_montajes": {
           "grabado": 1,
-          "radio_interno_minimo": 1
+          "radio_interno_minimo": 1,
+          "radio_interno_recomendado": 10
         },
         "niveles": {
           "violacion": 1,
-          "aviso": 0,
+          "aviso": 10,
           "info": 1
         },
         "datos_montajes": {
@@ -2449,7 +2938,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 1.778,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2457,17 +2946,137 @@
               1.519,
               22.098
             ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              34.925,
+              1.519,
+              -95.25
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              60.325,
+              1.519,
+              -95.25
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              34.925,
+              1.519,
+              -76.2
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              60.325,
+              1.519,
+              -76.2
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -6.58,
+              1.519,
+              -90.67
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -54.72,
+              1.519,
+              -90.67
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -54.72,
+              1.519,
+              -12.53
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.175,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              -6.58,
+              1.519,
+              -12.53
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.5171,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              29.706,
+              2.403,
+              118.028
+            ]
+          },
+          {
+            "regla": "radio_interno_recomendado",
+            "nivel": "aviso",
+            "detalle": "redondeo interno menor que el recomendado",
+            "medido": 3.261,
+            "umbral": 4.0,
+            "ubicacion_mm": [
+              15.123,
+              2.403,
+              102.796
+            ]
           }
         ],
         "ms": {
-          "importar": 4205.019,
-          "eje_fijo": 226.783,
-          "varios_montajes": 358.544,
-          "separaciones": 115.44,
-          "indicadores": 968.672,
-          "perfil_angulos_convexas": 610.618,
-          "perfil_angulos_concavas": 103.204,
-          "perfil_recorrer_aristas": 9.679
+          "importar": 3711.973,
+          "eje_fijo": 239.808,
+          "varios_montajes": 280.3,
+          "separaciones": 135.02,
+          "indicadores": 1109.499,
+          "perfil_angulos_convexas": 724.042,
+          "perfil_angulos_concavas": 119.193,
+          "perfil_recorrer_aristas": 21.276
         }
       },
       {
@@ -2490,8 +3099,9 @@
         ],
         "aristas_concavas": 28,
         "eje_fijo": {
-          "radio_interno_minimo": 15,
-          "relacion_agujero": 4,
+          "radio_interno_minimo": 12,
+          "radio_interno_recomendado": 3,
+          "relacion_agujero_recomendada": 4,
           "accesibilidad": 81
         },
         "varios_montajes": {
@@ -2593,7 +3203,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.0,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2605,7 +3215,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.0,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2617,7 +3227,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.0,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2629,7 +3239,7 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.0,
             "umbral": 3.0,
             "ubicacion_mm": [
@@ -2641,9 +3251,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.75,
-            "umbral": 3.0,
+            "umbral": 5.833,
             "ubicacion_mm": [
               45.0,
               17.179,
@@ -2653,9 +3263,9 @@
           {
             "regla": "radio_interno_minimo",
             "nivel": "violacion",
-            "detalle": "redondeo interno menor que la herramienta",
+            "detalle": "redondeo interno menor que el mínimo",
             "medido": 2.75,
-            "umbral": 3.0,
+            "umbral": 4.583,
             "ubicacion_mm": [
               48.75,
               20.462,
@@ -2736,14 +3346,14 @@
           }
         ],
         "ms": {
-          "importar": 4097.96,
-          "eje_fijo": 265.982,
-          "varios_montajes": 434.075,
-          "separaciones": 182.057,
-          "indicadores": 1027.037,
-          "perfil_angulos_convexas": 749.827,
-          "perfil_angulos_concavas": 47.545,
-          "perfil_recorrer_aristas": 17.541
+          "importar": 5651.377,
+          "eje_fijo": 307.525,
+          "varios_montajes": 405.501,
+          "separaciones": 156.347,
+          "indicadores": 1048.789,
+          "perfil_angulos_convexas": 648.821,
+          "perfil_angulos_concavas": 51.029,
+          "perfil_recorrer_aristas": 19.506
         }
       },
       {
@@ -2794,19 +3404,19 @@
         "alertas": [],
         "detalle": [],
         "ms": {
-          "importar": 3647.476,
-          "eje_fijo": 5.328,
-          "varios_montajes": 8.405,
-          "separaciones": 5.511,
-          "indicadores": 6.401,
-          "perfil_angulos_convexas": 0.376,
-          "perfil_angulos_concavas": 0.206,
-          "perfil_recorrer_aristas": 0.061
+          "importar": 3003.52,
+          "eje_fijo": 5.144,
+          "varios_montajes": 10.699,
+          "separaciones": 4.853,
+          "indicadores": 9.323,
+          "perfil_angulos_convexas": 0.853,
+          "perfil_angulos_concavas": 0.482,
+          "perfil_recorrer_aristas": 0.143
         }
       }
     ]
   },
   "stdout": "",
   "error": null,
-  "elapsed_ms": 120668.367
+  "elapsed_ms": 126817.14
 }

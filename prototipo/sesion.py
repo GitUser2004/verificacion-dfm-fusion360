@@ -29,7 +29,7 @@ from motor.nucleo import evaluar
 TEXTOS = {
     'radio_herramienta': 'Radio interno de {medido:g} mm: más cerrado que la fresa (R{umbral:g})',
     'radio_limite': 'Radio interno de {medido:g} mm: muy cerrado para {profundidad_mm:g} mm de fondo',
-    'radio_recomendado': 'Radio interno de {medido:g} mm: se recomienda un tercio del fondo',
+    'radio_recomendado': 'Radio interno de {medido:g} mm: más cerrado que lo recomendado',
     'ancho_ranura': 'Cavidad de {medido:g} mm de ancho: no entra ninguna fresa del perfil',
     'alcance_herramienta': 'Cavidad de {medido:g} mm de fondo: la fresa no llega',
     'relacion_cavidad': 'Cavidad profunda: {profundidad_mm:g} mm de fondo por {ancho_mm:g} de ancho',
@@ -403,14 +403,14 @@ class Verificador:
 
     def _probar(self, d, v, fila):
         """Calcula el valor, lo aplica, mide y lo devuelve. None si no resuelve o rompe algo."""
-        plana, ultimas = self._plana(v), []
+        plana, ultimas, avisaba = self._plana(v), [], set(self.c.aviso_de_fusion(d))
         previas = self._medir(d, plana['umbral'])
 
         def medir():
             ultimas[:] = self._medir(d, plana['umbral'])
             return ultimas
         r = self.c.sugerir_correccion(d, medir, plana, fila, previas)
-        if not r or not r['resuelve'] or r.get('avisos_de_fusion'):
+        if not r or not r['resuelve'] or set(r.get('avisos_de_fusion') or ()) - avisaba:
             return None
         ok, avisos = self._comparar(previas, ultimas, v.regla.id)
         if not ok:
@@ -421,7 +421,7 @@ class Verificador:
             try:
                 p.expression = limpio
                 ok, otros = self._comparar(previas, self._medir(d), v.regla.id)
-                if ok and not self.c.aviso_de_fusion(d):
+                if ok and not set(self.c.aviso_de_fusion(d)) - avisaba:
                     r['a'], avisos = limpio, otros
             except Exception:
                 pass   # queda el valor sin redondear, que ya se verificó
@@ -454,9 +454,10 @@ class Verificador:
             return
         regla = self._violaciones[consejo['i']].regla.id
         p, huella, previas = d.userParameters.itemByName(consejo['parametro']), self.c.huella_del_diseno(d), self._medir(d)
+        avisaba = set(self.c.aviso_de_fusion(d))   # solo cuentan las advertencias que cause este cambio
         try:
             p.expression = consejo['a']
-            ok = self._comparar(previas, self._medir(d), regla)[0] and not self.c.aviso_de_fusion(d)
+            ok = self._comparar(previas, self._medir(d), regla)[0] and not set(self.c.aviso_de_fusion(d)) - avisaba
         except Exception:
             ok = False
         if not ok:

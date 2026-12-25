@@ -33,12 +33,12 @@ INYECCIONES = {
         ('d3', '12 mm', 'esbeltez', 'extremo demasiado delgado para el largo del eje'),
         ('d_agujero', '19.4 mm', 'espesor_pared', 'agujero axial casi tan grande como el eje'),
         ('prof_agujero', '60 mm', 'relacion_agujero_axial', 'agujero axial demasiado profundo'),
-        ('l3', '160 mm', 'largo_maximo', 'eje más largo que la capacidad del torno'),
+        ('l3', '700 mm', 'largo_maximo', 'eje más largo que el recorrido del torno'),
     ],
     'soporte': [
         ('r_caja', '1 mm', 'radio_interno_minimo', 'esquinas de la caja más cerradas que la fresa'),
         ('caja_prof', '19.5 mm', 'espesor_pared', 'suelo de la caja de 0.5 mm'),
-        ('d_agujero', '4 mm', 'relacion_agujero', 'agujeros demasiado profundos para su diámetro'),
+        ('d_agujero', '1.5 mm', 'relacion_agujero', 'agujeros demasiado profundos para su diámetro'),
         ('margen_agujero', '3.2 mm', 'espesor_pared', 'agujeros a 0.2 mm del borde'),
         ('paso_x', '86.8 mm', 'espesor_pared', 'el patrón lleva dos agujeros a 0.2 mm del borde'),
     ],
@@ -224,10 +224,11 @@ def probar_pieza(nombre, fase, conservar):
                         s['posicion_del_culpable']))
                     k = fila.get('correccion')
                     if k:
-                        lineas.append('      corrección: {} de {} a {} en {} paso(s): {}{}{}'.format(
+                        lineas.append('      corrección: {} de {} a {} en {} paso(s): {}{}{}{}'.format(
                             k['parametro'], k['de'], k.get('a'), k['iteraciones'],
                             'RESUELVE' if k['resuelve'] else 'no resuelve',
                             '; nuevas: {}'.format(k['violaciones_nuevas']) if k.get('violaciones_nuevas') else '',
+                            '; avisos nuevos: {}'.format(k['avisos_nuevos']) if k.get('avisos_nuevos') else '',
                             '; quedan: {}'.format(k['violaciones_restantes'])
                             if k.get('violaciones_restantes') else ''))
                     else:

@@ -1,8 +1,10 @@
 """Reglas por proceso (torneado, fresado, impresión FDM), rastreo de errores
 hasta el parámetro y corrección sugerida. Se carga después de comun.py.
 
-Cada umbral lleva su fuente; los marcados SIN FUENTE son marcadores de
-posición que hay que respaldar en el catálogo de reglas.
+Cada umbral lleva su fuente; los de fresado y torneado siguen a
+docs/validacion_reglas.md. Donde las fuentes difieren hay dos niveles: aviso
+(recomendado) y violación (límite). Los marcados SIN FUENTE son marcadores de
+posición o convenciones propias.
 
 Los comentarios usan las marcas [FUSION], [CALCULO] y [REGLA] explicadas al
 principio de comun.py. Casi todo este archivo es [CALCULO] o [REGLA]: los
@@ -18,25 +20,29 @@ if TYPE_CHECKING:  # Solo para el editor; dentro de Fusion estos nombres los iny
 REGLAS = {
     'torneado': {
         'eje': [1, 0, 0],              # eje del husillo
-        'esbeltez_max': 8.0,           # largo / diámetro <= 8 (Makerverse, 3ERP)
-        'pared_min_mm': 0.5,           # Protolabs: menos de 0.5 mm no sobrevive
-        'ranura_ancho_min_mm': 1.2,    # Protolabs (0.5 en aluminio y latón)
-        'diametro_min_mm': 0.76,       # Protolabs: diámetro mínimo en cualquier zona
-        'radio_punta_mm': 0.4,         # radio de punta de inserto habitual; SIN FUENTE
+        'esbeltez_max': 8.0,           # con contrapunto: DFMPro 8, CADEM hasta 10, mecánica cerca de 10
+        'pared_min_mm': 0.5,           # límite: Protolabs, sin segunda fuente
+        'pared_recomendada_mm': 0.8,   # aviso: Xometry, metales en general
+        'ranura_ancho_min_mm': 1.2,    # ancho del inserto (Protolabs); con perfil sale del perfil
+        'diametro_min_mm': 0.76,       # límite de un servicio (Protolabs); configurable
+        'radio_punta_mm': 0.4,         # inserto de punta 04 (ISO 1832); con perfil sale del perfil
         'relacion_agujero_max': 4.0,   # Hubs: profundidad recomendada 4 x diámetro
-        'diametro_max_mm': 100.33,     # envolvente de torneado de Protolabs
-        'largo_max_mm': 228.6,
+        'diametro_max_mm': 203.0,      # torno de referencia Haas TL-1, con torreta y sin herramienta
+        'largo_max_mm': 762.0,         # recorrido Z del TL-1; la pieza admisible es algo menor
     },
     'fresado': {
         'eje': [0, 0, 1],
         'radio_herr_mm': 3.0,          # fresa de 6 mm disponible; propio del taller
-        'radio_por_profundidad': 1.0 / 3.0,  # Hubs: radio >= 1/3 de la profundidad
-        'relacion_max': 4.0,           # Hubs: profundidad <= 4 x ancho
-        'relacion_agujero_max': 4.0,   # Hubs: recomendado
-        'relacion_agujero_limite': 10.0,  # Hubs: típico; por encima ya es broca especial
-        'pared_min_mm': 0.8,           # Hubs, metales
-        'grabado_prof_max_mm': 1.5,    # esquina viva más corta que esto = grabado; SIN FUENTE
-        'grabado_prof_relativa': 0.005,  # o que el 0.5 % de la diagonal de la pieza; SIN FUENTE
+        'radio_por_profundidad': 1.0 / 3.0,  # aviso: Hubs, radio >= 1/3 de la profundidad
+        'radio_por_profundidad_limite': 1.0 / 6.0,  # violación: CNCCookbook 1/6, SendCutSend 1/5
+        'fresa_por_radio_max': 1.5,    # aviso: fresa <= 1.5 x radio (Sandvik, Xometry, Weinberg)
+        'relacion_max': 4.0,           # profundidad / ancho: Hubs 4, Xometry 3 a 5, SolidWorks 3
+        'relacion_nivel': 'aviso',     # el límite duro es el alcance de la fresa (regla del perfil)
+        'relacion_agujero_max': 4.0,   # aviso: Hubs, Xometry, CNCCookbook (NPTEL y SolidWorks: 3)
+        'relacion_agujero_limite': 10.0,  # violación: Hubs, Xometry, CNCCookbook
+        'pared_min_mm': 0.8,           # Hubs, Xometry, RapidDirect
+        'grabado_prof_max_mm': 1.5,    # esquina viva más corta que esto = grabado; convención propia
+        'grabado_prof_relativa': 0.005,  # o que el 0.5 % de la diagonal de la pieza; convención propia
     },
     'fdm': {
         'eje': [0, 0, 1],              # dirección de construcción
@@ -53,6 +59,8 @@ REGLAS = {
 # 'min': lo medido debe ser >= umbral; 'max': debe ser <= umbral.
 SENTIDO = {
     'radio_interno_minimo': 'min', 'espesor_pared': 'min', 'rendija': 'min',
+    'radio_interno_recomendado': 'min', 'espesor_pared_recomendado': 'min',
+    'relacion_agujero_recomendada': 'max',
     'radio_interno_torneado': 'min', 'ranura_angosta': 'min', 'agujero_minimo': 'min',
     'diametro_minimo': 'min',
     'relacion_agujero': 'max', 'relacion_aspecto_cavidad': 'max', 'esbeltez': 'max',
@@ -533,17 +541,17 @@ def revisar_fresado_multieje(cuerpo, r, montajes=MONTAJES):
         if de_fondo:
             datos['redondeos_de_fondo'] += 1  # lo hace una fresa tórica o esférica
         elif por_el_eje:
-            recomendado = mm(altura) * r.get('radio_por_profundidad', 0.0)
-            if mm(radio) < r['radio_herr_mm'] - 1e-6:
+            limite, recomendado = umbrales_de_radio(mm(altura), r)
+            if mm(radio) < limite - 1e-6:
                 violaciones.append({
-                    'regla': 'radio_interno_minimo', 'detalle': 'redondeo interno menor que la herramienta',
-                    'medido': mm(radio), 'umbral': r['radio_herr_mm'], 'unidad': 'mm',
+                    'regla': 'radio_interno_minimo', 'detalle': 'redondeo interno menor que el mínimo',
+                    'medido': mm(radio), 'umbral': round(limite, 3), 'unidad': 'mm',
                     'ubicacion_mm': ubicacion, 'caras': caras,
                 })
             elif mm(radio) < recomendado - 1e-6:
                 violaciones.append({
                     'regla': 'radio_interno_recomendado', 'nivel': 'aviso',
-                    'detalle': 'redondeo interno menor que un tercio de la profundidad',
+                    'detalle': 'redondeo interno menor que el recomendado',
                     'medido': mm(radio), 'umbral': round(recomendado, 3), 'unidad': 'mm',
                     'ubicacion_mm': ubicacion, 'caras': caras,
                 })
@@ -558,11 +566,12 @@ def revisar_separaciones(cuerpo, r):
     """Pared y rendija mínimas exactas entre caras no adyacentes."""
     # La medición es separacion_minima [CALCULO] de comun.py; aquí solo se
     # compara con los umbrales del proceso [REGLA].
-    limite = max(r['pared_min_mm'], r.get('rendija_min_mm', 0.0))
+    recomendada = max(r.get('pared_recomendada_mm', 0.0), r['pared_min_mm'])
+    limite = max(recomendada, r.get('rendija_min_mm', 0.0))
     por_tipo = separacion_minima(cuerpo, limite / 10.0)['por_tipo']
     reglas = [
         ('contacto', 'contacto_sin_arista', None, 'caras que se tocan sin compartir arista (espesor cero)'),
-        ('pared', 'espesor_pared', r['pared_min_mm'], 'pared más delgada que el mínimo'),
+        ('pared', 'espesor_pared', recomendada, 'pared más delgada que el mínimo'),
         ('rendija', 'rendija', r.get('rendija_min_mm'), 'rendija más angosta que el mínimo'),
     ]
     violaciones = []
@@ -570,8 +579,14 @@ def revisar_separaciones(cuerpo, r):
         s = por_tipo.get(tipo)
         if not s or (tipo != 'contacto' and (not minimo or s['valor_mm'] >= minimo - 1e-9)):
             continue
-        violaciones.append({'regla': regla, 'detalle': detalle, 'umbral': minimo, 'medido': s['valor_mm'],
-                            'unidad': 'mm', 'ubicacion_mm': s['ubicacion_mm'], 'caras': s['caras']})
+        nivel = 'violacion'
+        if tipo == 'pared' and s['valor_mm'] >= r['pared_min_mm'] - 1e-9:  # entre el límite y lo recomendado
+            regla, detalle, nivel = 'espesor_pared_recomendado', 'pared más delgada que lo recomendado', 'aviso'
+        elif tipo == 'pared':
+            minimo = r['pared_min_mm']
+        violaciones.append({'regla': regla, 'nivel': nivel, 'detalle': detalle, 'umbral': minimo,
+                            'medido': s['valor_mm'], 'unidad': 'mm', 'ubicacion_mm': s['ubicacion_mm'],
+                            'caras': s['caras']})
     return violaciones
 
 
@@ -618,13 +633,20 @@ def distancia_mm(a, b):
     return sum((a[i] - b[i]) ** 2 for i in range(3)) ** 0.5
 
 
+# Reglas de la pieza entera: hay una sola por pieza y el punto que las señala
+# se corre al corregir (23 mm al acortar el eje), así que no sirve para reconocerlas.
+GLOBALES = {'esbeltez', 'esbeltez_recomendada', 'largo_maximo', 'diametro_maximo', 'envolvente_de_maquina',
+            'pieza_partida'}
+
+
 def buscar_gemela(violaciones, referencia, radio_mm=8.0):
     """La misma violación tras un recálculo: misma regla y lugar más cercano."""
     mismas = [v for v in violaciones if v['regla'] == referencia['regla']]
     if not mismas:
         return None
     cercana = min(mismas, key=lambda v: distancia_mm(v['ubicacion_mm'], referencia['ubicacion_mm']))
-    if distancia_mm(cercana['ubicacion_mm'], referencia['ubicacion_mm']) > radio_mm:
+    if referencia['regla'] not in GLOBALES and \
+            distancia_mm(cercana['ubicacion_mm'], referencia['ubicacion_mm']) > radio_mm:
         return None
     return cercana
 
@@ -750,8 +772,11 @@ def sugerir_correccion(diseno, medir, violacion, fila, previas):
                 resultado['resuelve'] = True
                 reales = [v for v in despues if v['nivel'] != 'info']
                 # Nueva = no existía antes de corregir; restante = ya estaba y sigue.
+                nuevas = [v for v in reales if buscar_gemela(previas, v) is None]
                 resultado['violaciones_nuevas'] = ['{} ({})'.format(v['regla'], v['medido'])
-                                                   for v in reales if buscar_gemela(previas, v) is None]
+                                                   for v in nuevas if v['nivel'] == 'violacion']
+                resultado['avisos_nuevos'] = ['{} ({})'.format(v['regla'], v['medido'])
+                                              for v in nuevas if v['nivel'] == 'aviso']
                 resultado['violaciones_restantes'] = sorted({v['regla'] for v in reales
                                                              if buscar_gemela(previas, v) is not None})
                 resultado['avisos_de_fusion'] = aviso_de_fusion(diseno)
