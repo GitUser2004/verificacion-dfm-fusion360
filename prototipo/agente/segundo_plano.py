@@ -1,4 +1,4 @@
-"""Corre el asesor en un hilo aparte para que Fusion no se congele.
+"""Corre las consultas al modelo en un hilo aparte para que Fusion no se congele.
 
 El hilo NO puede tocar la API de Fusion: recibe datos ya extraídos y avisa con
 'al_terminar'. En el add-in, 'al_terminar' solo debe llamar a
@@ -6,29 +6,27 @@ app.fireCustomEvent; el resultado se lee en el hilo principal.
 """
 import threading
 
-from .asesor import asesorar
 
+class EnSegundoPlano:
+    """Atiende solo el último pedido: si algo cambió, la respuesta anterior ya no sirve."""
 
-class AsesorEnSegundoPlano:
-    """Atiende solo el último pedido: si la pieza cambió, el consejo anterior ya no sirve."""
-
-    def __init__(self, modelo, al_terminar):
-        self._modelo, self._al_terminar = modelo, al_terminar
+    def __init__(self, al_terminar):
+        self._al_terminar = al_terminar
         self._cond = threading.Condition()
         self._pendiente, self._version, self._cerrado = None, 0, False
         self._hilo = threading.Thread(target=self._trabajar, daemon=True)
         self._hilo.start()
 
-    def pedir(self, violacion, candidatos, notas=''):
-        """Vuelve enseguida. Devuelve la versión, que acompaña al resultado."""
+    def pedir(self, trabajo):
+        """trabajo() corre en el hilo. Vuelve enseguida con la versión, que acompaña al resultado."""
         with self._cond:
             self._version += 1
-            self._pendiente = (self._version, violacion, candidatos, notas)
+            self._pendiente = (self._version, trabajo)
             self._cond.notify()
             return self._version
 
     def cancelar(self):
-        """La pieza cambió: descarta lo pendiente y lo que esté en curso."""
+        """Descarta lo pendiente y lo que esté en curso."""
         with self._cond:
             self._version += 1
             self._pendiente = None
@@ -49,9 +47,11 @@ class AsesorEnSegundoPlano:
                     self._cond.wait()
                 if self._cerrado:
                     return
-                version, *pedido = self._pendiente
-                self._pendiente = None
-            r = asesorar(self._modelo, *pedido)   # ya trae su respaldo si el modelo falla
+                (version, trabajo), self._pendiente = self._pendiente, None
+            try:
+                r = trabajo()   # asesorar y configurar ya traen su respaldo si el modelo falla
+            except Exception as e:
+                r = {'error': repr(e)}
             with self._cond:
                 vigente = version == self._version
             if vigente:

@@ -42,16 +42,31 @@ def fondos(ctx):
                      {'operacion': c['operacion'], 'ancho_mm': c['ancho_mm']}) for c in ctx['cavidades']]
 
 
+def fondos_en_radio(ctx):
+    return [Hallazgo(r['profundidad_mm'], r.get('caras', ()), r.get('donde'), {'radio_mm': r['radio_mm']})
+            for r in ctx['radios_internos'] if r['radio_mm'] > 0]
+
+
 def agujeros(ctx):
     return [Hallazgo(a['profundidad_mm'] / a['diametro_mm'], a.get('caras', ()), a.get('donde'),
                      {'diametro_mm': a['diametro_mm'], 'profundidad_mm': a['profundidad_mm']})
             for a in ctx['agujeros']]
 
 
+def _alcance(p, diametro):
+    """Mayor alcance entre las fresas que caben en ese diámetro; infinito si no cabe ninguna."""
+    return max((f['alcance_mm'] for f in p['fresas'] if f['diametro_mm'] <= diametro + 1e-6), default=float('inf'))
+
+
 def alcance(p, h):
-    """Mayor alcance entre las fresas que caben. Si no cabe ninguna, ya lo dice ancho_ranura."""
-    return max((f['alcance_mm'] for f in p['fresas'] if f['diametro_mm'] <= h.extra['ancho_mm']),
-               default=float('inf'))
+    """Si no cabe ninguna, ya lo dice ancho_ranura."""
+    return _alcance(p, h.extra['ancho_mm'])
+
+
+def alcance_en_radio(p, h):
+    """Con varias fresas, la que llega al fondo puede no caber en la esquina. Si ninguna llega, ya lo dice
+    alcance_herramienta; si ninguna cabe, radio_herramienta."""
+    return _alcance(p, 2 * h.extra['radio_mm']) if h.medido <= _alcance(p, float('inf')) else float('inf')
 
 
 # shortcut: lista corta de operaciones por regla; ampliarla al medir qué operaciones cambian cada medida.
@@ -74,6 +89,7 @@ REGLAS = [
     Regla('ancho_ranura', anchos, lambda p, h: 2 * p['radio_herr_mm'],
           'min', 'violacion', 'elegir', 'mm', CORTE),
     Regla('alcance_herramienta', fondos, alcance, 'max', 'violacion', 'elegir', 'mm', CORTE),
+    Regla('alcance_en_radio', fondos_en_radio, alcance_en_radio, 'max', 'violacion', 'corregir', 'mm', RADIO),
     Regla('relacion_cavidad', cavidades, lambda p, h: p['relacion_max'],
           'max', 'aviso', 'elegir', 'prof/ancho', CORTE),
     Regla('relacion_agujero', agujeros, lambda p, h: p['relacion_agujero_limite'],

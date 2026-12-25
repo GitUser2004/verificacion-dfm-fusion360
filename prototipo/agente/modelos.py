@@ -1,10 +1,19 @@
-"""Los modelos que puede usar el asesor. Todos tienen el mismo método, así que se intercambian."""
+"""Los modelos que se pueden usar. Todos tienen el mismo método, así que se intercambian."""
 import json
 import urllib.request
 
 
+def turnos(pedido, ejemplos=()):
+    """La conversación: ejemplos resueltos y al final el pedido. Lo que no es texto va como JSON."""
+    def texto(x):
+        return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+    pares = [m for p, r in ejemplos for m in ({'role': 'user', 'content': texto(p)},
+                                              {'role': 'assistant', 'content': texto(r)})]
+    return pares + [{'role': 'user', 'content': texto(pedido)}]
+
+
 class Modelo:
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         """Devuelve un dict que cumple 'esquema'. Lanza excepción si no puede."""
         raise NotImplementedError
 
@@ -12,7 +21,7 @@ class Modelo:
 class Respaldo(Modelo):
     """Sin modelo: el primer candidato, el que más mueve la medida. Es la vara a superar."""
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         return {'parametro': pedido['candidatos'][0]['parametro'], 'explicacion': ''}
 
 
@@ -22,11 +31,10 @@ class Ollama(Modelo):
     def __init__(self, modelo='qwen3.5:4b', url='http://localhost:11434'):
         self.modelo, self.url = modelo, url
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         cuerpo = {'model': self.modelo, 'stream': False, 'format': esquema, 'think': False,
                   'options': {'temperature': 0},
-                  'messages': [{'role': 'system', 'content': sistema},
-                               {'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}]}
+                  'messages': [{'role': 'system', 'content': sistema}] + turnos(pedido, ejemplos)}
         req = urllib.request.Request(self.url + '/api/chat', json.dumps(cuerpo).encode('utf-8'),
                                      {'Content-Type': 'application/json'})
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -40,12 +48,11 @@ class LMStudio(Modelo):
         self.modelo, _, puerto = modelo.partition('@')
         self.url, self.razonar = url or 'http://localhost:' + (puerto or '1234'), razonar
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         cuerpo = {'model': self.modelo, 'temperature': 0, 'max_tokens': 2000,
-                  'messages': [{'role': 'system', 'content': sistema},
-                               {'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}],
+                  'messages': [{'role': 'system', 'content': sistema}] + turnos(pedido, ejemplos),
                   'response_format': {'type': 'json_schema',
-                                      'json_schema': {'name': 'consejo', 'strict': True, 'schema': esquema}}}
+                                      'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}}
         if not self.razonar:   # tarda el triple y no hace falta: el motor ya hizo el análisis
             cuerpo['reasoning_effort'] = 'none'
         req = urllib.request.Request(self.url + '/v1/chat/completions', json.dumps(cuerpo).encode('utf-8'),
@@ -61,10 +68,10 @@ class Haiku(Modelo):
         import anthropic   # se importa aquí: sin la librería, los demás modelos siguen funcionando
         self.cliente, self.modelo = anthropic.Anthropic(), modelo
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         r = self.cliente.messages.create(
             model=self.modelo, max_tokens=2000, system=sistema,
-            messages=[{'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}],
+            messages=turnos(pedido, ejemplos),
             output_config={'effort': 'low', 'format': {'type': 'json_schema', 'schema': esquema}})
         if r.stop_reason != 'end_turn':
             raise RuntimeError('stop_reason ' + str(r.stop_reason))
