@@ -1,20 +1,22 @@
-"""Reglas de fresado de 3 ejes: topología, radio interno y relación de cavidad.
+"""Reglas de fresado de 3 ejes: topología, radio interno, cavidades y agujeros.
 
 Cada medición lee el contexto; ninguna importa Fusion. Forma del contexto
-(lo arma un extractor desde Fusion, o los tests):
+(lo arma extractor.py desde Fusion, o los tests):
 
   radios_internos: [{radio_mm, profundidad_mm, caras, donde}]   (esquina viva = radio 0)
   cavidades:       [{operacion, profundidad_mm, ancho_mm, caras, donde}]
+  agujeros:        [{diametro_mm, profundidad_mm, caras, donde}]
   topologia:       {cuerpos, vacios, no_variedad}
 
-Umbrales y fuentes: procesos.REGLAS en demos/ y docs/justificacion_reglas.md.
+Umbrales y fuentes: docs/validacion_reglas.md, sección 3. Donde las fuentes difieren
+hay dos niveles: aviso (recomendado) y violación (límite).
 """
 from .nucleo import Hallazgo, Regla
 
 
 def topologia(ctx):
     t = ctx['topologia']
-    malos = {'cuerpos_de_mas': t['cuerpos'] - 1, 'vacios_internos': t['vacios'],
+    malos = {'sin_cuerpo': int(t['cuerpos'] == 0), 'cuerpos_de_mas': t['cuerpos'] - 1, 'vacios_internos': t['vacios'],
              'aristas_no_variedad': t['no_variedad']}
     return [Hallazgo(n, extra={'tipo': tipo}) for tipo, n in malos.items() if n > 0]
 
@@ -30,26 +32,63 @@ def cavidades(ctx):
                       'ancho_mm': c['ancho_mm']}) for c in ctx['cavidades']]
 
 
+def anchos(ctx):
+    return [Hallazgo(c['ancho_mm'], c.get('caras', ()), c.get('donde'), {'operacion': c['operacion']})
+            for c in ctx['cavidades']]
+
+
+def fondos(ctx):
+    return [Hallazgo(c['profundidad_mm'], c.get('caras', ()), c.get('donde'),
+                     {'operacion': c['operacion'], 'ancho_mm': c['ancho_mm']}) for c in ctx['cavidades']]
+
+
+def agujeros(ctx):
+    return [Hallazgo(a['profundidad_mm'] / a['diametro_mm'], a.get('caras', ()), a.get('donde'),
+                     {'diametro_mm': a['diametro_mm'], 'profundidad_mm': a['profundidad_mm']})
+            for a in ctx['agujeros']]
+
+
+def alcance(p, h):
+    """Mayor alcance entre las fresas que caben. Si no cabe ninguna, ya lo dice ancho_ranura."""
+    return max((f['alcance_mm'] for f in p['fresas'] if f['diametro_mm'] <= h.extra['ancho_mm']),
+               default=float('inf'))
+
+
 # shortcut: lista corta de operaciones por regla; ampliarla al medir qué operaciones cambian cada medida.
 RADIO = frozenset({'FilletFeature', 'ExtrudeFeature'})
+CORTE = frozenset({'ExtrudeFeature'})
+TALADRO = frozenset({'HoleFeature', 'ExtrudeFeature'})
 
 REGLAS = [
     Regla('topologia', topologia, lambda p, h: 0, 'max', 'violacion', 'aconsejar',
           unidad='defectos', bloquea=True),
     Regla('radio_herramienta', radios_internos, lambda p, h: p['radio_herr_mm'],
           'min', 'violacion', 'corregir', 'mm', RADIO),
+    Regla('radio_limite', radios_internos,
+          lambda p, h: h.extra['profundidad_mm'] * p['radio_por_profundidad_limite'],
+          'min', 'violacion', 'corregir', 'mm', RADIO),
     Regla('radio_recomendado', radios_internos,
           lambda p, h: h.extra['profundidad_mm'] * p['radio_por_profundidad'],
           'min', 'aviso', 'corregir', 'mm', RADIO),
+    Regla('ancho_ranura', anchos, lambda p, h: 2 * p['radio_herr_mm'],
+          'min', 'violacion', 'elegir', 'mm', CORTE),
+    Regla('alcance_herramienta', fondos, alcance, 'max', 'violacion', 'elegir', 'mm', CORTE),
     Regla('relacion_cavidad', cavidades, lambda p, h: p['relacion_max'],
-          'max', 'violacion', 'elegir', 'prof/ancho', frozenset({'ExtrudeFeature'})),
+          'max', 'aviso', 'elegir', 'prof/ancho', CORTE),
+    Regla('relacion_agujero', agujeros, lambda p, h: p['relacion_agujero_limite'],
+          'max', 'violacion', 'elegir', 'prof/diám', TALADRO),
+    Regla('relacion_agujero_recomendada', agujeros, lambda p, h: p['relacion_agujero_max'],
+          'max', 'aviso', 'elegir', 'prof/diám', TALADRO),
 ]
 
 
 def umbrales_fresado(perfil):
-    """Umbrales de un perfiles/*.json ya cargado (misma lógica que reglas_con_perfil de demos/perfil.py)."""
+    """Umbrales de un perfiles/*.json ya cargado: lo del equipo sale del perfil, las proporciones de aquí."""
     f = perfil['fresado']
-    u = {'radio_herr_mm': min(h['diametro_mm'] for h in f['herramientas']) / 2.0,
-         'relacion_max': 4.0, 'radio_por_profundidad': 1.0 / 3.0}   # Hubs
+    u = {'fresas': f['herramientas'],
+         'radio_herr_mm': min(h['diametro_mm'] for h in f['herramientas']) / 2.0,
+         'relacion_max': 4.0,
+         'radio_por_profundidad': 1 / 3, 'radio_por_profundidad_limite': 1 / 6,
+         'relacion_agujero_max': 4.0, 'relacion_agujero_limite': 10.0}
     u.update(f.get('reglas', {}))
     return u

@@ -1,12 +1,20 @@
-"""Pruebas del motor y del asesor. Sin Fusion y sin pytest:  python test_prototipo.py"""
+"""Pruebas del motor, el extractor y el asesor. Sin Fusion y sin pytest:  python test_prototipo.py"""
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from types import SimpleNamespace as N
+
 from agente.asesor import asesorar
-from agente.modelos import Modelo, Respaldo
+from agente.modelos import LMStudio, Modelo, Respaldo
+from agente.segundo_plano import AsesorEnSegundoPlano
 from demo_agente import evaluar_modelo, resumen
-from motor.catalogo import REGLAS
+from extractor import extraer
+from motor.catalogo import REGLAS, umbrales_fresado
 from motor.nucleo import evaluar
 
-U = {'radio_herr_mm': 3.0, 'relacion_max': 4.0, 'radio_por_profundidad': 1 / 3}
-SANA = {'radios_internos': [], 'cavidades': [], 'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}
+U = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}]}})
+SANA = {'radios_internos': [], 'cavidades': [], 'agujeros': [], 'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}
 
 
 def con(**cambios):
@@ -27,14 +35,33 @@ def test_radio_menor_que_la_fresa_es_violacion_y_no_aviso():
 
 
 def test_radio_menor_que_un_tercio_es_aviso():
-    ctx = con(radios_internos=[{'radio_mm': 4.0, 'profundidad_mm': 25}])
+    ctx = con(radios_internos=[{'radio_mm': 4.0, 'profundidad_mm': 20}])
     assert ids(evaluar(ctx, REGLAS, U)) == [('radio_recomendado', 'aviso')]
 
 
-def test_relacion_de_cavidad():
-    ctx = con(cavidades=[{'operacion': 'Ranura', 'profundidad_mm': 26, 'ancho_mm': 4}])
-    v, = evaluar(ctx, REGLAS, U).violaciones
-    assert v.regla.id == 'relacion_cavidad' and v.hallazgo.medido == 6.5
+def test_radio_menor_que_un_sexto_es_violacion():
+    ctx = con(radios_internos=[{'radio_mm': 4.0, 'profundidad_mm': 20}, {'radio_mm': 4.0, 'profundidad_mm': 25}])
+    assert ids(evaluar(ctx, REGLAS, U)) == [('radio_limite', 'violacion'), ('radio_recomendado', 'aviso')]
+
+
+def cavidad(prof, ancho):
+    return ids(evaluar(con(cavidades=[{'operacion': 'R', 'profundidad_mm': prof, 'ancho_mm': ancho}]), REGLAS, U))
+
+
+def test_cavidad():
+    assert cavidad(19, 6) == []                                        # 3.2 y alcanza
+    assert ('relacion_cavidad', 'aviso') in cavidad(26, 6)             # 4.3: solo aviso
+    assert ('alcance_herramienta', 'violacion') in cavidad(25, 30)     # la fresa llega a 19.99
+    r = cavidad(26, 4)                                                 # no entra ninguna fresa
+    assert ('ancho_ranura', 'violacion') in r and 'alcance_herramienta' not in dict(r)
+
+
+def test_agujero():
+    def f(prof):
+        return ids(evaluar(con(agujeros=[{'diametro_mm': 3, 'profundidad_mm': prof}]), REGLAS, U))
+    assert f(12) == []
+    assert f(28) == [('relacion_agujero_recomendada', 'aviso')]
+    assert f(31) == [('relacion_agujero', 'violacion')]
 
 
 def test_topologia_bloquea_el_resto():
@@ -48,14 +75,14 @@ def test_selector_por_operacion():
     ctx = con(radios_internos=[{'radio_mm': 1.0, 'profundidad_mm': 20}],
               cavidades=[{'operacion': 'R', 'profundidad_mm': 26, 'ancho_mm': 4}])
     assert [i for i, _ in ids(evaluar(ctx, REGLAS, U, 'FilletFeature'))] == ['radio_herramienta']
-    assert len(evaluar(ctx, REGLAS, U).violaciones) == 2
+    assert 'ancho_ranura' in dict(ids(evaluar(ctx, REGLAS, U)))
 
 
 def test_una_regla_rota_no_detiene_a_las_demas():
-    ctx = {'radios_internos': [{'radio_mm': 1.0, 'profundidad_mm': 20}],
+    ctx = {'radios_internos': [{'radio_mm': 1.0, 'profundidad_mm': 20}], 'agujeros': [],
            'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}   # falta 'cavidades'
     res = evaluar(ctx, REGLAS, U)
-    assert [f[0] for f in res.fallos] == ['relacion_cavidad'] and len(res.violaciones) == 1
+    assert {f[0] for f in res.fallos} == {'ancho_ranura', 'alcance_herramienta', 'relacion_cavidad'} and len(res.violaciones) == 1
 
 
 class Fijo(Modelo):
@@ -83,6 +110,132 @@ def test_asesor():
 def test_respaldo_reproduce_la_demo_08():
     # La sensibilidad sola puso al culpable primero en 15 de 18 (README, demo 08).
     assert resumen(evaluar_modelo(Respaldo()))['aciertos'] == 15
+
+
+def cilindro(i, radio, altura, fraccion, centro, concava=True):
+    return N(tempId=i, pointOnFace=(i, 0, 0), cil={'radio': radio, 'altura': altura, 'fraccion': fraccion,
+             'centro': centro, 'concava': concava, 'paralelo_a_herramienta': True})
+
+
+def pieza_falsa(**cambios):
+    """Doble de la pieza semilla (cm): una esquina viva, un redondeo, un agujero en dos caras y una ranura."""
+    arista = N(tempId=50, length=1.0, isDegenerate=False, coEdges=N(count=2))
+    punta = N(tempId=51, length=0.0, isDegenerate=True, coEdges=N(count=1))
+    datos = dict(isSolid=True, shells=[N(isVoid=False)], edges=[arista, punta], concaveEdges=[arista],
+                 faces=[cilindro(1, .1, 1.2, .25, 'a'), cilindro(2, .15, 2.8, .5, 'b'),
+                        cilindro(3, .15, 2.8, .5, 'b'), cilindro(4, 2, 3, .25, 'c', concava=False),
+                        N(tempId=5, pointOnFace=(5, 0, 0), cil=None)])
+    datos.update(cambios)
+    return N(**datos)
+
+
+COMUN = N(vector_unitario=tuple, mm=lambda x: round(x * 10, 4), punto_mm=list, info_cilindro=lambda f, e: f.cil,
+          revisar_esquinas_vivas=lambda b, e, cfg: (
+              [{'arista': 50, 'caras': [5, 6], 'ubicacion_mm': [1, 1, 1]}], {}),
+          revisar_cavidades_por_operacion=lambda d, e, cfg: ([], {'cavidades': [
+              {'operacion': 'Ranura', 'caras': [5], 'profundidad_mm': 26.0, 'ancho_mm': 4.0},
+              {'operacion': 'Taladro', 'caras': [2, 3], 'profundidad_mm': 28.0, 'ancho_mm': 3.0},
+              {'operacion': 'Socavado', 'caras': [9], 'nota': 'corte lateral', 'lateral': True}]}))
+
+
+def diseno(*cuerpos):
+    return N(rootComponent=N(bRepBodies=list(cuerpos)))
+
+
+def test_extractor():
+    ctx = extraer(diseno(N(isSolid=False), pieza_falsa()), COMUN)
+    assert ctx['topologia'] == {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}
+    assert [(r['radio_mm'], r['profundidad_mm']) for r in ctx['radios_internos']] == [(0.0, 10.0), (1.0, 12.0)]
+    agujero, = ctx['agujeros']
+    assert (agujero['diametro_mm'], agujero['profundidad_mm'], agujero['caras']) == (3.0, 28.0, [2, 3])
+    assert [c['operacion'] for c in ctx['cavidades']] == ['Ranura']     # el taladro no se cuenta dos veces
+    assert [n['operacion'] for n in ctx['no_medido']] == ['Socavado']   # lo que no se midió queda dicho
+    res = evaluar(ctx, REGLAS, U)
+    assert not res.fallos and {'radio_herramienta', 'ancho_ranura', 'relacion_agujero_recomendada'} <= set(dict(ids(res)))
+
+
+def test_extractor_topologia():
+    roto = pieza_falsa(shells=[N(isVoid=False), N(isVoid=True)],
+                       edges=[N(isDegenerate=False, coEdges=N(count=4))])
+    ctx = extraer(diseno(roto, pieza_falsa()), COMUN)
+    assert ctx['topologia'] == {'cuerpos': 2, 'vacios': 1, 'no_variedad': 1}
+    vacia, = evaluar(extraer(diseno(), COMUN), REGLAS, U).violaciones
+    assert vacia.hallazgo.extra['tipo'] == 'sin_cuerpo'
+
+
+class Lento(Modelo):
+    """Se queda esperando hasta que la prueba lo suelta."""
+
+    def __init__(self):
+        self.empezo, self.soltar = threading.Event(), threading.Event()
+
+    def pedir(self, sistema, pedido, esquema):
+        self.empezo.set()
+        assert self.soltar.wait(5)
+        return {'parametro': pedido['candidatos'][0]['parametro'], 'explicacion': ''}
+
+
+def test_segundo_plano_no_bloquea_y_descarta_lo_viejo():
+    modelo, llego, avisos = Lento(), threading.Event(), []
+    a = AsesorEnSegundoPlano(modelo, lambda v, r: (avisos.append((v, r['parametro'])), llego.set()))
+    inicio = time.perf_counter()
+    a.pedir({}, [{'parametro': 'viejo'}])
+    assert modelo.empezo.wait(5)
+    a.pedir({}, [{'parametro': 'medio'}])
+    ultima = a.pedir({}, [{'parametro': 'nuevo'}])
+    assert time.perf_counter() - inicio < 1 and not avisos   # el modelo sigue ocupado y nadie esperó
+    modelo.soltar.set()
+    assert llego.wait(5)
+    a.cerrar()
+    assert avisos == [(ultima, 'nuevo')] and not a._hilo.is_alive()
+
+
+def test_segundo_plano_cancelar_y_aviso_que_falla():
+    modelo, llego, avisos = Lento(), threading.Event(), []
+
+    def avisar(v, r):
+        avisos.append(r['parametro'])
+        if len(avisos) == 1:
+            raise RuntimeError('panel cerrado')
+        llego.set()
+    a = AsesorEnSegundoPlano(modelo, avisar)
+    a.pedir({}, [{'parametro': 'cancelado'}])
+    assert modelo.empezo.wait(5)
+    a.cancelar()
+    modelo.soltar.set()
+    a.pedir({}, [{'parametro': 'x'}])
+    fin = time.time() + 5
+    while not avisos and time.time() < fin:
+        time.sleep(0.01)
+    a.pedir({}, [{'parametro': 'y'}])
+    assert llego.wait(5)
+    a.cerrar()
+    assert avisos == ['x', 'y']
+
+
+def test_lmstudio_contra_servidor_falso():
+    recibido = {}
+
+    class Servidor(BaseHTTPRequestHandler):
+        def do_POST(self):
+            recibido.update(json.loads(self.rfile.read(int(self.headers['Content-Length']))), ruta=self.path)
+            self.send_response(200)
+            self.end_headers()
+            contenido = json.dumps({'parametro': 'b', 'explicacion': 'más ancho'})
+            self.wfile.write(json.dumps({'choices': [{'message': {'content': contenido}}]}).encode())
+
+        def log_message(self, *a):
+            pass
+
+    s = HTTPServer(('127.0.0.1', 0), Servidor)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        r = asesorar(LMStudio('m', 'http://127.0.0.1:{}'.format(s.server_port)), {}, CANDIDATOS)
+    finally:
+        s.shutdown()
+        s.server_close()
+    assert r == {'parametro': 'b', 'explicacion': 'más ancho', 'fuente': 'LMStudio'}
+    assert recibido['ruta'] == '/v1/chat/completions' and recibido['response_format']['type'] == 'json_schema'
 
 
 if __name__ == '__main__':

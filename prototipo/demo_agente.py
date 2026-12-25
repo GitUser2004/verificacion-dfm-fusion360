@@ -3,6 +3,7 @@
     python demo_agente.py                      # respaldo: sin modelo, el primer candidato
     python demo_agente.py ollama               # qwen3.5:4b local
     python demo_agente.py ollama:qwen3.5:2b
+    python demo_agente.py lmstudio:<identificador del modelo cargado>
     python demo_agente.py haiku
 
 A cada caso se le da la violación y los parámetros candidatos; el culpable
@@ -15,7 +16,7 @@ import os
 import sys
 
 from agente.asesor import asesorar
-from agente.modelos import Haiku, Ollama, Respaldo
+from agente.modelos import Haiku, LMStudio, Ollama, Respaldo
 
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'salidas', '08_procesos.json')
 
@@ -50,7 +51,7 @@ def resumen(filas):
 
 def crear(nombre):
     clase, _, arg = nombre.partition(':')
-    return {'respaldo': Respaldo, 'ollama': Ollama, 'haiku': Haiku}[clase](*([arg] if arg else []))
+    return {'respaldo': Respaldo, 'ollama': Ollama, 'lmstudio': LMStudio, 'haiku': Haiku}[clase](*([arg] if arg else []))
 
 
 if __name__ == '__main__':

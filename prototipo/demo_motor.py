@@ -16,10 +16,11 @@ PERFIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'perfile
 CONTEXTO = {
     'radios_internos': [
         {'radio_mm': 1.0, 'profundidad_mm': 20, 'caras': [11], 'donde': [10, 10, 0]},   # menor que la fresa
-        {'radio_mm': 4.0, 'profundidad_mm': 25, 'caras': [12], 'donde': [60, 10, 0]},   # menor que prof/3
+        {'radio_mm': 4.0, 'profundidad_mm': 25, 'caras': [12], 'donde': [60, 10, 0]},   # menor que prof/6
         {'radio_mm': 9.0, 'profundidad_mm': 25, 'caras': [13], 'donde': [60, 40, 0]},   # bien
     ],
     'cavidades': [{'operacion': 'Ranura', 'profundidad_mm': 26, 'ancho_mm': 4, 'caras': [20]}],
+    'agujeros': [{'diametro_mm': 3, 'profundidad_mm': 28, 'caras': [30]}],
     'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0},
 }
 

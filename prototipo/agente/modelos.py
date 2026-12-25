@@ -33,6 +33,24 @@ class Ollama(Modelo):
             return json.loads(json.load(r)['message']['content'])
 
 
+class LMStudio(Modelo):
+    """Modelo local servido por LM Studio (lms server start). Probado solo contra un servidor falso."""
+
+    def __init__(self, modelo='nvidia-nemotron-3-nano-4b', url='http://localhost:1234'):
+        self.modelo, self.url = modelo, url
+
+    def pedir(self, sistema, pedido, esquema):
+        cuerpo = {'model': self.modelo, 'temperature': 0, 'max_tokens': 2000,
+                  'messages': [{'role': 'system', 'content': sistema},
+                               {'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}],
+                  'response_format': {'type': 'json_schema',
+                                      'json_schema': {'name': 'consejo', 'strict': True, 'schema': esquema}}}
+        req = urllib.request.Request(self.url + '/v1/chat/completions', json.dumps(cuerpo).encode('utf-8'),
+                                     {'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(json.load(r)['choices'][0]['message']['content'])
+
+
 class Haiku(Modelo):
     """Claude Haiku 5.5 por la API. No probado: falta iniciar sesión (ant auth login) o una clave."""
 
