@@ -24,6 +24,7 @@ from agente.modelos import crear
 from motor.umbrales import ALCANCE_ESTIMADO, con_ajustes, texto
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+GRUPOS = ('desarrollo', 'prueba', 'prueba_2', 'prueba_3')
 FRESA = {'diametro_mm': 6.0, 'alcance_mm': 19.99}
 BASE = {'fresas': [FRESA], 'radio_herr_mm': 3.0, 'relacion_max': 4.0, 'radio_por_profundidad': 1 / 3,
         'radio_por_profundidad_limite': 1 / 6, 'fresa_por_radio_max': 1.5, 'relacion_agujero_max': 4.0,
@@ -109,9 +110,8 @@ def cargar(grupo):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     args = sys.argv[1:]
-    grupos = ('desarrollo', 'prueba', 'prueba_2')
-    grupo = next((a for a in args if a in grupos), 'desarrollo')
-    nombre = next((a for a in args if a not in grupos + ('razonar',)), None)
+    grupo = next((a for a in args if a in GRUPOS), 'desarrollo')
+    nombre = next((a for a in args if a not in GRUPOS + ('razonar',)), None)
     if nombre:
         modelo = crear(nombre)
         modelo.razonar = 'razonar' in args

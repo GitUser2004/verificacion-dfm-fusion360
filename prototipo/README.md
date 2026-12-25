@@ -3,13 +3,14 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 28 pruebas: motor, extractor, umbrales y modelos
+python test_prototipo.py      # 29 pruebas: motor, extractor, umbrales y modelos
 python test_sesion.py         # 27 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
 python demo_agente.py ollama  # lo mismo con un modelo local (hay que instalar Ollama)
 python demo_agente.py lmstudio:<modelo>@<puerto>  # con un modelo cargado en LM Studio (lms server start)
+python demo_modelos.py        # la comparación de modelos ya medida (cómo medir otro: ver el archivo)
 ```
 
 ```
@@ -126,6 +127,48 @@ uno midió una sola vez; el primero, ya medido, pasó a servir para ajustar la v
 
 Detalle frase por frase en `salidas/umbrales_nemotron.txt` y `salidas/umbrales_prueba_2.txt`.
 
+### Con otros modelos (25-dic-2026)
+
+Mismas instrucciones, esquema y validaciones: solo cambia el modelo. Con 26 frases limpias no se distinguían, así que
+antes de probar ninguno se guardó en git un tercer grupo de 41, con trampas («el agujero mide 8 mm de diámetro y 30 de
+fondo» no pide nada). Cuentan las 67 que nadie usó para ajustar. Todos en Q4_K_M, sin razonamiento, con temperatura 0 y
+4096 de contexto.
+
+| Modelo | Exactas de 67 | Equivocadas | Sin protección | Inventa algo | Elige bien, de 7 (y al revés) | s por frase | GPU |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5 4B | **63** | **3** | 7 | **1** | 6 (5) | 0.98 | 3.1 GB |
+| Nemotron 3 Nano 4B | 59 | 6 | 19 | 13 | 5 (6) | 1.04 | 3.1 GB |
+| Granite 4.2 3B | 54 | 5 | 13 | 8 | 4 (3) | 0.68 | 2.5 GB |
+| LFM3 1.7B | 45 | 12 | 28 | 17 | 5 (2) | 0.42 | 1.3 GB |
+| Sin modelo | 28 | 22 | 25 | - | 5 (2) | 0 | 0 |
+
+- **El diseño no depende de un modelo.** Los cuatro funcionan sin cambiar una línea y todos superan a la lectura sin
+  modelo (el peor, 45 a 28: p = 0.0015, McNemar exacto).
+- **Qwen3.5 4B es el mejor candidato.** La ventaja sobre el Nano en frases exactas puede ser suerte (p = 0.29), pero
+  inventa mucho menos (1 frase contra 13, p = 0.0005) con la misma memoria y velocidad. Y el Nano jugaba con
+  ventaja, porque las instrucciones se ajustaron con él. Para el diseñador el cambio se nota poco: el motor ya descarta
+  lo inventado, y las equivocadas que le llegan sin un aviso de duda son 2 con cada uno.
+- **LFM3 1.7B es 2.5 veces más rápido y usa menos de la mitad de memoria, pero no alcanza** (p = 0.004 frente al Nano):
+  confunde agregar con reemplazar y ranura con agujero. Entre Granite y el Nano no hay diferencia clara (p = 0.18).
+- **Las validaciones del motor hacen falta con todos**: sin ellas las equivocadas se duplican o más.
+- **Hay errores que no arregla otro modelo.** «Quita la de 6 y deja solo una de 4» falla en los cuatro: el esquema admite
+  una sola acción y todos eligen «quitar» en vez de «reemplazar». Las recomendaciones («sugiero», «lo ideal»,
+  «preferiría») las fallan tres de los cuatro, casi siempre porque las toman como límite; Qwen falla una.
+- Los 7 casos de elegir el parámetro siguen sin alcanzar para ordenar modelos.
+- La configuración que recomienda cada fabricante no cambia el orden: Qwen 63, Granite 52 y LFM3 45 (con temperatura 0,
+  la del add-in: 63, 54 y 45).
+
+De dónde sale cada uno, con su SHA-256 comprobado contra Hugging Face:
+
+| Archivo | Tamaño | Licencia |
+|---|---|---|
+| `lmstudio-community/Qwen3.5-4B-GGUF`, `Qwen3.5-4B-Q4_K_M.gguf` | 2.71 GB | Apache 2.0 |
+| `nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF`, `NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf` | 2.84 GB | NVIDIA Nemotron Open Model License |
+| `lmstudio-community/granite-4.2-3b-GGUF`, `granite-4.2-3b-Q4_K_M.gguf` | 2.24 GB | Apache 2.0 |
+| `LiquidAI/LFM3-1.7B-GGUF`, `LFM3-1.7B-Q4_K_M.gguf` | 1.10 GB | LFM 1.0: uso comercial solo por debajo de 10 millones de dólares al año |
+
+Detalle frase por frase en `salidas/modelos/`.
+
 ## Estado (24-dic-2026)
 
 **Corre dentro de Fusion** (2707.1.38), en documentos nuevos sin guardar: el extractor, el ciclo completo y
@@ -178,6 +221,8 @@ Por hacer:
 
 - las cotas que no se cumplen (error 16 del README principal), que ya tienen detector;
 - más casos con dos o más candidatos, para saber si el modelo aporta algo al elegir el parámetro;
+- que el motor trate como recomendación lo que se escribe con «sugiero», «lo ideal» o «preferiría»: hoy solo avisa de
+  la duda, y es el error más repetido entre los modelos;
 - las reglas validadas que aún no están en el código: altura/espesor de pared, agujero mínimo, largo y salida
   de rosca (ver `docs/validacion_reglas.md`, sección 8);
 - espesor de pared y accesibilidad (reglas deseables), que hoy solo están en las demos.

@@ -10,6 +10,7 @@ from agente.configurador import EJEMPLOS, ESQUEMA, a_ajustes, configurar, numero
 from agente.modelos import LMStudio, Modelo, Respaldo
 from agente.segundo_plano import EnSegundoPlano
 from demo_agente import evaluar_modelo, resumen
+from demo_modelos import azar
 from extractor import extraer
 from motor.catalogo import REGLAS, umbrales_fresado
 from motor.nucleo import evaluar
@@ -408,6 +409,12 @@ def test_lmstudio_contra_servidor_falso():
     inicio = time.perf_counter()
     r = asesorar(LMStudio('m@{}'.format(s.server_port)), {}, CANDIDATOS)   # ya no hay nadie escuchando
     assert r['fuente'] == 'respaldo' and time.perf_counter() - inicio < 5
+
+
+def test_diferencia_entre_modelos_no_es_azar():
+    assert azar([1, 0, 1], [1, 0, 1]) == 1 and azar([1, 0], [0, 1]) == 1   # iguales, o se compensan
+    assert azar([1] * 5, [0] * 5) == azar([0] * 5, [1] * 5) == 0.0625     # 5 a 0: todavía puede ser suerte
+    assert azar([1] * 9 + [0], [0] * 9 + [1]) < 0.05
 
 
 if __name__ == '__main__':

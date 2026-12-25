@@ -50,6 +50,7 @@ class LMStudio(Modelo):
     def __init__(self, modelo='nvidia-nemotron-3-nano-4b', url=None, razonar=False):
         self.modelo, _, puerto = modelo.partition('@')
         self.url, self.razonar = url or 'http://127.0.0.1:' + (puerto or '1234'), razonar
+        self.opciones = {}   # lo que recomiende cada fabricante: {'temperature': 1.0, 'top_p': 0.95}
 
     def _llamar(self, ruta, cuerpo=None, espera=120):
         datos = None if cuerpo is None else json.dumps(cuerpo).encode('utf-8')
@@ -76,6 +77,7 @@ class LMStudio(Modelo):
                                       'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}}
         if not self.razonar:   # tarda mucho más y no hace falta: el motor ya hizo el análisis
             cuerpo['reasoning_effort'] = 'none'
+        cuerpo.update(self.opciones)
         return json.loads(self._llamar('/v1/chat/completions', cuerpo)['choices'][0]['message']['content'])
 
 
