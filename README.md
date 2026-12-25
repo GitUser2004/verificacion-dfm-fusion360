@@ -41,6 +41,7 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `18_verificador` | Ciclo completo del prototipo (revisar, aconsejar, aplicar, revertir) y manejo del add-in | Documentos nuevos que cierra sin guardar |
 | `19_deshacer` | Probar valores sin dejar pasos en Ctrl+Z: cambiar y devolver contra un comando que se cancela | Documentos nuevos que cierra sin guardar |
 | `20_misma_receta` | Si los mismos parámetros dan siempre la misma pieza: caminos, orden de las aristas y recálculo completo | Documentos nuevos que cierra sin guardar |
+| `21_avisos_pasajeros` | Arma piezas sanas en distinto orden, las revisa tras cada operación con el verificador del prototipo y cuenta los avisos que se van solos; con `actual=true`, lo mismo sobre el diseño abierto | Documentos nuevos que cierra sin guardar; con `actual=true` mueve el marcador y lo devuelve |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por
@@ -102,7 +103,7 @@ Pieza semilla de 37 caras, herramienta por +Z, fresa de 6 mm.
 
 - **Cara → operación** no existe en la API. Invertiendo `Feature.faces` quedaron 37 de 37 caras con una sola operación de origen.
 - **Operación → parámetro**: `ModelParameter.createdBy` y `role` ("Radius", "AlongDistance"...). Hasta el parámetro de usuario con `dependentParameters`.
-- **Momento de aparición**: reproduciendo el historial, las 24 violaciones aparecen en el paso de la operación que las origina, y coincide con el origen por caras en 24 de 24.
+- **Momento de aparición**: reproduciendo el historial, las 24 violaciones aparecen en el paso de la operación que las origina, y coincide con el origen por caras en 24 de 24. Son 20 lugares: las cuatro esquinas de CajaB cuentan dos veces, vivas y después con R1.
 - **Dos padres**: la pared delgada se traza a CajaA y CajaD; entre los candidatos aparece `33 mm + pared_AD`, pero también otros 11 parámetros.
 - **Sin parámetro**: una esquina viva no tiene parámetro de radio; la corrección es añadir una operación.
 - **Identidad tras recalcular**: `tempId` cambia (solo 6 de 37 lo conservan); `entityToken` sobrevive en 37 de 37.
@@ -113,6 +114,49 @@ Pieza semilla de 37 caras, herramienta por +Z, fresa de 6 mm.
 - **Ruido**: `SelectCommand` y `CommitCommand` se disparan todo el tiempo. Comparar `revisionId` de cuerpos y bocetos cuesta 0.5 ms y dice si algo cambió.
 - **Punto ciego**: los cambios hechos por la API u otro add-in no disparan ningún evento.
 - **Costo**: revisión rápida tras cada operación, 39 ms como máximo; todas las técnicas juntas, 142 ms.
+
+## Avisos pasajeros
+
+Revisar tras cada operación también marca lo que el diseñador todavía no terminó. La demo 21 arma tres piezas que
+**terminan sanas** (el soporte, una tapa y una brida, de 3 a 9 operaciones) en distinto orden, y en cada paso las revisa
+con el verificador del prototipo. Como terminan sanas, todo lo que avisa en el camino se va solo. «Aviso» es aquí
+cualquier línea del panel, sea violación o recomendación. Medido el 25-dic-2026 con Fusion 2707.1.38.
+
+| Cuándo se redondean las cajas | Avisos pasajeros | Operaciones que duran | Pasos con alguno a la vista | Quedarían si esperara una operación |
+|---|---|---|---|---|
+| Ya dibujadas redondas en el boceto | 0 | - | 0 de 25 | 0 |
+| Enseguida | 5 | 1 | 5 de 30 (17 %) | 0 |
+| Al final del historial | 5 | 2 a 4 | 17 de 30 (57 %) | 5 |
+| 25 órdenes al azar | 55 | 1 a 6, mediana 2 | 157 de 294 (53 %) | 34 |
+
+- **Cada caja que no nace redondeada da un aviso: la esquina viva.** En ese momento no hay cómo saber si el redondeo
+  falta o si todavía no le tocó.
+- **Esperar no lo arregla.** Sirve con quien redondea enseguida; con quien deja los redondeos para el final no quita
+  ninguno. Y dejarlos para el final es lo que aconsejan
+  [Autodesk](https://www.autodesk.com/products/fusion-360/blog/get-smart-with-fusion-360-fillet-best-practices/) y la
+  estrategia RMS ([Camba, Contero y Company, 2016](https://riunet.upv.es/bitstream/10251/82267/3/CAD%202016%20preprint%20M%20Contero.pdf),
+  p. 7 del PDF). Con más operaciones durarían más.
+- **Con la topología pasa lo mismo.** Un documento vacío ya sale como «1 violación», en los 36 armados y también en el
+  add-in. Con la torre de la brida como cuerpo aparte, «más de un cuerpo» dura 7 operaciones, y mientras tanto no se
+  revisa nada más.
+- **Las demás reglas dieron un solo aviso pasajero:** un R4 chico para una caja de 16 mm, hasta que otra caja la dejó en
+  6. Pero estas piezas casi no las ponen a prueba: un agujero hecho antes de rebajar su zona también podría darlo.
+- **En la semilla, que tiene defectos de verdad, no hay ninguno:** los 21 lugares siguen mal al final.
+- **Si lo que quizá solo falta terminar saliera como «pendiente» y no como violación** (esquina viva, documento vacío,
+  cuerpos sin unir; calculado con los mismos datos), habría avisos pasajeros en 1 de los 35 armados sanos. El precio: 14
+  de los 21 lugares de la semilla son esquinas vivas, y recién al terminar se sabría que son un error.
+
+Reproducir el historial da lo mismo que revisar en vivo (245 de 245 momentos). Por eso la demo sirve con piezas ajenas,
+de las que solo se tiene el archivo: se abre la pieza y se corre
+`python demos/puente.py 21_avisos_pasajeros.py actual=true salida=<nombre>`.
+
+Límites: las piezas son propias y cortas, se cuentan operaciones y no minutos, y nada de esto dice cuánto le molesta un
+aviso a una persona.
+
+**Un error que apareció al prepararla para piezas ajenas.** Fusion entrega un grupo cerrado del historial como un solo
+elemento, y el verificador dejaba de revisar las cavidades que tenía dentro, sin decirlo: con la semilla agrupada perdía
+`ancho_ranura` y `relacion_cavidad`, y solo reconocía el origen de 13 de las 37 caras. Corregido en `comun.py` y
+`procesos.py`: ahora da lo mismo con el grupo abierto o cerrado.
 
 ## Defectos que Fusion acepta como sanos
 

@@ -23,6 +23,7 @@ Como contraste, la semilla de la demo 01, que tiene defectos de verdad.
 
 ARGS: pieza=soporte|tapa|brida|semilla (sin nada, todas);
       actual=true reproduce el diseño abierto: mueve el marcador y lo devuelve.
+      Con salida=<nombre> (de puente.py) no pisa los datos de las piezas propias.
 Escribe: documentos nuevos que cierra sin guardar.
 """
 
@@ -142,7 +143,8 @@ def construir(diseno, bloque, orden):
 def ordenes(pieza):
     """{nombre del orden: [operaciones]}. Todos terminan en la misma pieza."""
     operaciones = PIEZAS_SANAS[pieza][1]
-    redondeo = {op[1]: ('redondeo', 'Redondeo' + op[1], op[1], op[4]) for op in operaciones if op[0] == 'caja' and op[4]}
+    redondeo = {op[1]: ('redondeo', 'Redondeo' + op[1], op[1], op[4])
+                for op in operaciones if op[0] == 'caja' and op[4]}
     fijos = {
         'en el boceto': [('caja dibujada',) + op[1:] if op[1] in redondeo else op for op in operaciones],
         'enseguida': [x for op in operaciones for x in (op, redondeo.get(op[1])) if x],
@@ -245,6 +247,11 @@ def es_inicio(a):
     return a['clave'] == 'sin_cuerpo'
 
 
+def puede_faltar_terminar(a):
+    """Esquina sin redondear, documento vacío o cuerpos sin unir: no se sabe si es un error o si falta hacerlo."""
+    return a['clave'] in ('sin_cuerpo', 'cuerpos_de_mas') or (a['medida'] == 'radios_internos' and a['medido'] == 0)
+
+
 def que_es(a):
     return ' > '.join(a['reglas']) + (' ({})'.format(a['clave']) if a['reglas'][0] == 'topologia' else '')
 
@@ -262,8 +269,11 @@ def describir(f):
     f['pasos_con_pasajeros'] = sum(any(a['desde'] <= n < a['hasta'] for a in pasajeros) for n in con_cuerpo)
     f['quedan'] = sum(a['lugares'] for a in f['avisos'] if not a['hasta'])
     f['ms_max'] = max(p['ms'] for p in f['pasos'])
-    texto = '{pieza}, {orden}: {pasajeros} pasajeros, en pantalla en {pasos_con_pasajeros} de {pasos_con_cuerpo} pasos; ' \
-            'al final quedan {quedan}; revisar {ms_max} ms máx.'.format(**f)
+    otros = seguir([[a for a in p['avisos'] if not puede_faltar_terminar(a)] for p in f['pasos']])
+    f['sin_lo_que_puede_faltar'] = {'pasajeros': sum(a['hasta'] is not None for a in otros),
+                                    'quedan': sum(a['hasta'] is None for a in otros)}
+    texto = ('{pieza}, {orden}: {pasajeros} pasajeros, en pantalla en {pasos_con_pasajeros} de {pasos_con_cuerpo} '
+             'pasos; al final quedan {quedan}; revisar {ms_max} ms máx.').format(**f)
     if 'momentos' in f:
         texto += '; en vivo igual en {coinciden} de {momentos}'.format(**f)
     return texto
@@ -282,13 +292,16 @@ def totales(filas):
         resumen.append('{}: {} armados, {} avisos pasajeros {}; en pantalla en {} de {} pasos; vida en operaciones {}; '
                        'si esperara 1, 2 o 3 operaciones quedarían {}'.format(
                            grupo.upper(), len(fs), len(vidas), reglas or '', sum(f['pasos_con_pasajeros'] for f in fs),
-                           sum(f['pasos_con_cuerpo'] for f in fs), vidas, [sum(v > n for v in vidas) for n in (1, 2, 3)]))
+                           sum(f['pasos_con_cuerpo'] for f in fs), vidas,
+                           [sum(v > n for v in vidas) for n in (1, 2, 3)]))
     return resumen
 
 
 def avisos_pasajeros():
     if ARGS.get('actual'):
-        fila = dict(reproducir(diseno_activo()), pieza=diseno_activo().parentDocument.name, orden='tal como está')
+        diseno = diseno_activo()
+        with grupos_abiertos(diseno):
+            fila = dict(reproducir(diseno), pieza=diseno.parentDocument.name, orden='tal como está')
         return {'resumen': [describir(fila)] + [linea(a) for a in fila['avisos']], 'filas': [fila]}
     filas = []
     for pieza in PIEZAS_SANAS:
@@ -305,11 +318,17 @@ def avisos_pasajeros():
         if f in sanas and (f['quedan'] or f['fusion']):
             resumen.append('      NO TERMINA SANA: {}'.format(f['fusion'] or f['pasos'][-1]['mensaje']))
     resumen += totales(sanas)
-    finales = {p: {(h[0], h[1], round(h[2], 1), round(h[3], 1)) for h in (f['huella'] for f in sanas if f['pieza'] == p)}
-               for p in {f['pieza'] for f in sanas}}
-    resumen.append('Piezas finales distintas por pieza (debe ser 1): {}'.format({p: len(h) for p, h in finales.items()}))
+    finales = {}
+    for f in sanas:
+        finales.setdefault(f['pieza'], set()).add(tuple(round(x, 1) for x in f['huella']))
+    resumen.append('Piezas finales distintas (debe ser 1): {}'.format({p: len(h) for p, h in finales.items()}))
     resumen.append('«No hay cuerpo» al empezar: en {} de {}'.format(
         sum(any(es_inicio(a) for a in f['avisos']) for f in filas), len(filas)))
+    resumen.append('Sin contar lo que quizá solo falta terminar (esquina viva, documento vacío, cuerpos sin unir): '
+                   'avisos pasajeros en {} de {} armados sanos{}'.format(
+                       sum(f['sin_lo_que_puede_faltar']['pasajeros'] > 0 for f in sanas), len(sanas),
+                       ''.join('; en la {pieza} se verían antes de terminar {n} de {quedan} lugares'.format(
+                           n=f['sin_lo_que_puede_faltar']['quedan'], **f) for f in filas if f['pieza'] == 'semilla')))
     return {'resumen': resumen, 'filas': filas}
 
 

@@ -10,8 +10,8 @@ Uso (desde la carpeta del proyecto):
 
 Los pares clave=valor llegan a la demo en el diccionario ARGS (el valor se
 interpreta como JSON si se puede; si no, queda como texto).
-El resultado completo se guarda en salidas/<demo>.json y aquí solo se
-imprime el resumen.
+El resultado completo se guarda en salidas/<demo>.json (con salida=<nombre>,
+en salidas/<nombre>.json) y aquí solo se imprime el resumen.
 """
 import json
 import os
@@ -86,9 +86,9 @@ def main(argv):
         clave, _, valor = par.partition('=')
         args[clave] = interpretar(valor)
 
+    destino = os.path.join(SALIDAS, '{}.json'.format(args.pop('salida', demo[:-3])))
     respuesta = ejecutar(demo, args)
     os.makedirs(SALIDAS, exist_ok=True)
-    destino = os.path.join(SALIDAS, demo[:-3] + '.json')
     with open(destino, 'w', encoding='utf-8') as f:
         json.dump(respuesta, f, indent=2, ensure_ascii=False)
 

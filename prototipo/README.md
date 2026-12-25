@@ -3,8 +3,8 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 29 pruebas: motor, extractor, umbrales y modelos
-python test_sesion.py         # 27 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 35 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
+python test_sesion.py         # 29 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
@@ -20,6 +20,7 @@ motor/
   umbrales.py  qué umbrales se pueden cambiar, entre qué valores y con qué fuentes
 extractor.py   lee la pieza abierta en Fusion y arma el contexto del motor
 sesion.py      une todo: revisa, rastrea, pide consejo, verifica, aplica y revierte
+pasajeros.py   sigue cada aviso de un paso al siguiente, para medir cuáles se van solos (demo 21)
 VerificadorDFM/  el add-in de Fusion: eventos y panel, sin lógica propia
 agente/
   modelos.py   Respaldo (sin modelo), Ollama, LM Studio, Haiku
@@ -197,6 +198,9 @@ python demos/puente.py 18_verificador.py paso=abrir # una pieza de prueba con el
 
 Limitaciones encontradas:
 
+- **Avisa de lo que todavía no está terminado.** Una caja recién cortada sale como violación hasta que se redondea, y
+  un documento vacío también. Con los redondeos al final hubo algún aviso así a la vista en 17 de 30 pasos, y esperar una
+  operación no lo arregla: ver [Avisos pasajeros](../README.md#avisos-pasajeros).
 - **Un solo eje de herramienta.** Lo que no entra por ese eje no se mide, así que "ninguna regla violada" no
   significa que la pieza esté bien. En una de NIST (493 caras) no salió nada por ese motivo o por otro sin
   revisar.
@@ -215,10 +219,11 @@ Frente al perfil del proyecto:
 | Verificar tras cada operación, sin bloquear | Hecho tras cada comando; con más de 1.5 s pasa a manual |
 | Revisar solo las entidades afectadas, según el tipo de operación | **Falta**: se revisa la pieza completa. El motor ya sabe elegir reglas por operación, pero la sesión no lo usa |
 | Piezas de prueba con defectos conocidos | Parcial: el soporte, que es propio. Falta una pieza ajena con historial |
-| Latencia, detección por regla, robustez y momento de detección frente a Fusion | Parcial: latencia y detección |
+| Latencia, detección por regla, robustez y momento de detección frente a Fusion | Parcial: latencia, detección y avisos pasajeros |
 
 Por hacer:
 
+- separar lo que quizá solo falta terminar (esquina viva, documento vacío, cuerpos sin unir) de lo que ya está mal;
 - las cotas que no se cumplen (error 16 del README principal), que ya tienen detector;
 - más casos con dos o más candidatos, para saber si el modelo aporta algo al elegir el parámetro;
 - que el motor trate como recomendación lo que se escribe con «sugiero», «lo ideal» o «preferiría»: hoy solo avisa de
