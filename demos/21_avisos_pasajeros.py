@@ -1,10 +1,11 @@
 """Demo 21 - Avisos pasajeros: los que salen mientras se modela y se van solos.
 
 Revisar tras cada operación tiene un costo: una caja recién cortada tiene las
-esquinas vivas hasta que se redondea, y el verificador las marca aunque el
-diseñador ya pensara redondearlas. Aquí se arman piezas que terminan sanas,
-así que todo aviso que salga en el camino es pasajero, y se anota de qué regla
-es y cuántas operaciones tarda en irse.
+esquinas vivas hasta que se redondea, aunque el diseñador ya pensara hacerlo.
+Aquí se arman piezas que terminan sanas, así que todo aviso que salga en el
+camino es pasajero, y se anota de qué regla es y cuántas operaciones tarda en
+irse. Lo que el verificador muestra como pendiente (quizá solo falta
+terminarlo) se cuenta aparte, y cada pieza cierra con la revisión final.
 
 Revisa el Verificador del add-in (prototipo/sesion.py), no una copia, de dos
 maneras: en vivo, al terminar cada operación, y después reproduciendo el
@@ -31,6 +32,7 @@ import json
 import os
 import random
 import sys
+from collections import Counter
 from functools import partial
 from itertools import permutations
 from typing import TYPE_CHECKING
@@ -172,14 +174,17 @@ def revisor(diseno):
                     pausa_ms=float('inf'))  # si pasara a manual, los pasos siguientes repetirían avisos viejos
     evaluar_de_verdad, vistos = v._evaluar, []
 
-    def espiar(d):
-        ctx, res = evaluar_de_verdad(d)
+    def espiar(d, final=False):
+        ctx, res = evaluar_de_verdad(d, final)
         vistos[:] = [aviso(x) for x in res.violaciones]
         return ctx, res
     v._evaluar = espiar
 
-    def revisar():
-        v.quiza_cambio()
+    def revisar(final=False):
+        if final:
+            v.encolar('revision_final')
+        else:
+            v.quiza_cambio()
         v.atender()
         if v.estado['mensaje'].startswith('Error') or 'No corrieron' in v.estado['mensaje']:
             raise RuntimeError(v.estado['mensaje'])
@@ -199,20 +204,23 @@ def reproducir(diseno):
         for n in range(final + 1):
             historial.markerPosition = n
             pasos.append(dict(revisar(), con=nombres[n], es_operacion=es_operacion[n]))
+        cierre = revisar(final=True)
     finally:
         historial.markerPosition = final
-    avisos = {}
-    for a in seguir([p['avisos'] for p in pasos]):  # las cuatro esquinas de una caja son un aviso en cuatro lugares
-        avisos.setdefault((tuple(a['reglas']), a['clave'], a['desde'], a['hasta']), []).append(a)
-    return {'pasos': pasos, 'avisos': [
-        {'reglas': list(reglas), 'clave': clave, 'lugares': len(lugares), 'desde': desde, 'hasta': hasta,
-         'sale_con': nombres[desde], 'se_va_con': hasta and nombres[hasta], 'vida': vida(lugares[0], es_operacion)}
-        for (reglas, clave, desde, hasta), lugares in avisos.items()]}
+
+    def seguidos(pendientes):
+        grupos = {}  # las cuatro esquinas de una caja son uno solo, en cuatro lugares
+        for a in seguir([[x for x in p['avisos'] if (x['nivel'] == 'pendiente') == pendientes] for p in pasos]):
+            grupos.setdefault((tuple(a['reglas']), a['clave'], a['desde'], a['hasta']), []).append(a)
+        return [{'reglas': list(reglas), 'clave': clave, 'lugares': len(lugares), 'desde': desde, 'hasta': hasta,
+                 'sale_con': nombres[desde], 'se_va_con': hasta and nombres[hasta], 'vida': vida(lugares[0], es_operacion)}
+                for (reglas, clave, desde, hasta), lugares in grupos.items()]
+    return {'pasos': pasos, 'avisos': seguidos(False), 'pendientes': seguidos(True), 'final': cierre}
 
 
 def mismos(a, b):
     def clave(registro):
-        return sorted((x['regla'], x['medido'], x['umbral'], str(x['clave'])) for x in registro['avisos'])
+        return sorted((x['regla'], x['nivel'], x['medido'], x['umbral'], str(x['clave'])) for x in registro['avisos'])
     return clave(a) == clave(b)
 
 
@@ -242,16 +250,6 @@ def medir_semilla():
 
 # ----------------------------------------------------------------- resumen
 
-def es_inicio(a):
-    """«No hay cuerpo» sale en toda pieza antes del primer sólido: se cuenta aparte."""
-    return a['clave'] == 'sin_cuerpo'
-
-
-def puede_faltar_terminar(a):
-    """Esquina sin redondear, documento vacío o cuerpos sin unir: no se sabe si es un error o si falta hacerlo."""
-    return a['clave'] in ('sin_cuerpo', 'cuerpos_de_mas') or (a['medida'] == 'radios_internos' and a['medido'] == 0)
-
-
 def que_es(a):
     return ' > '.join(a['reglas']) + (' ({})'.format(a['clave']) if a['reglas'][0] == 'topologia' else '')
 
@@ -262,18 +260,19 @@ def linea(a):
 
 
 def describir(f):
-    pasajeros = [a for a in f['avisos'] if a['hasta'] and not es_inicio(a)]
-    con_cuerpo = [n for n, p in enumerate(f['pasos']) if not any(x['clave'] == 'sin_cuerpo' for x in p['avisos'])]
+    pasajeros = [a for a in f['avisos'] if a['hasta']]
+    # toda pieza empieza vacía: ni esos pasos ni ese pendiente cuentan
+    con_cuerpo = [n for n, p in enumerate(f['pasos']) if not any(x['clave'] == 'vacio' for x in p['avisos'])]
+    f['pendientes'] = [a for a in f['pendientes'] if a['clave'] != 'vacio']
     f['pasajeros'] = len(pasajeros)
     f['pasos_con_cuerpo'] = len(con_cuerpo)
     f['pasos_con_pasajeros'] = sum(any(a['desde'] <= n < a['hasta'] for a in pasajeros) for n in con_cuerpo)
+    f['pasos_con_pendientes'] = sum(any(x['nivel'] == 'pendiente' for x in f['pasos'][n]['avisos']) for n in con_cuerpo)
     f['quedan'] = sum(a['lugares'] for a in f['avisos'] if not a['hasta'])
     f['ms_max'] = max(p['ms'] for p in f['pasos'])
-    otros = seguir([[a for a in p['avisos'] if not puede_faltar_terminar(a)] for p in f['pasos']])
-    f['sin_lo_que_puede_faltar'] = {'pasajeros': sum(a['hasta'] is not None for a in otros),
-                                    'quedan': sum(a['hasta'] is None for a in otros)}
-    texto = ('{pieza}, {orden}: {pasajeros} pasajeros, en pantalla en {pasos_con_pasajeros} de {pasos_con_cuerpo} '
-             'pasos; al final quedan {quedan}; revisar {ms_max} ms máx.').format(**f)
+    texto = ('{pieza}, {orden}: {pasajeros} pasajeros, a la vista en {pasos_con_pasajeros} de {pasos_con_cuerpo} pasos; '
+             '{n_pend} pendientes, en {pasos_con_pendientes}; al final quedan {quedan}. {cierre}; revisar {ms_max} ms máx.'
+             ).format(n_pend=len(f['pendientes']), cierre=f['final']['mensaje'], **f)
     if 'momentos' in f:
         texto += '; en vivo igual en {coinciden} de {momentos}'.format(**f)
     return texto
@@ -285,16 +284,19 @@ def totales(filas):
         fs = [f for f in filas if f['orden'].startswith(grupo)]
         if not fs:
             continue
-        pasajeros = [a for f in fs for a in f['avisos'] if a['hasta'] and not es_inicio(a)]
-        vidas, reglas = sorted(a['vida'] for a in pasajeros), {}
-        for a in pasajeros:
-            reglas[que_es(a)] = reglas.get(que_es(a), 0) + 1
-        resumen.append('{}: {} armados, {} avisos pasajeros {}; en pantalla en {} de {} pasos; vida en operaciones {}; '
-                       'si esperara 1, 2 o 3 operaciones quedarían {}'.format(
-                           grupo.upper(), len(fs), len(vidas), reglas or '', sum(f['pasos_con_pasajeros'] for f in fs),
-                           sum(f['pasos_con_cuerpo'] for f in fs), vidas,
-                           [sum(v > n for v in vidas) for n in (1, 2, 3)]))
+        texto = '{}: {} armados, {} pasos'.format(grupo.upper(), len(fs), sum(f['pasos_con_cuerpo'] for f in fs))
+        for que, lista, pasos in (('avisos pasajeros', 'avisos', 'pasos_con_pasajeros'),
+                                  ('pendientes', 'pendientes', 'pasos_con_pendientes')):
+            todos = [a for f in fs for a in f[lista] if a['hasta']]
+            texto += '; {} {} {}, a la vista en {} pasos, vida en operaciones {}'.format(
+                len(todos), que, dict(Counter(que_es(a) for a in todos)) or '', sum(f[pasos] for f in fs),
+                sorted(a['vida'] for a in todos))
+        resumen.append(texto)
     return resumen
+
+
+def detalle(f):
+    return [linea(a) for a in f['avisos']] + [linea(a) + '  [pendiente]' for a in f['pendientes']]
 
 
 def avisos_pasajeros():
@@ -302,7 +304,7 @@ def avisos_pasajeros():
         diseno = diseno_activo()
         with grupos_abiertos(diseno):
             fila = dict(reproducir(diseno), pieza=diseno.parentDocument.name, orden='tal como está')
-        return {'resumen': [describir(fila)] + [linea(a) for a in fila['avisos']], 'filas': [fila]}
+        return {'resumen': [describir(fila)] + detalle(fila), 'filas': [fila]}
     filas = []
     for pieza in PIEZAS_SANAS:
         if ARGS.get('pieza', pieza) == pieza:
@@ -314,21 +316,16 @@ def avisos_pasajeros():
     for f in filas:
         resumen.append(describir(f))
         if not f['orden'].startswith('al azar'):  # el detalle de esos queda en el JSON
-            resumen += [linea(a) for a in f['avisos'] if not es_inicio(a)]
-        if f in sanas and (f['quedan'] or f['fusion']):
-            resumen.append('      NO TERMINA SANA: {}'.format(f['fusion'] or f['pasos'][-1]['mensaje']))
+            resumen += detalle(f)
+        if f in sanas and (f['final']['avisos'] or f['fusion']):
+            resumen.append('      NO TERMINA SANA: {}'.format(f['fusion'] or f['final']['mensaje']))
     resumen += totales(sanas)
     finales = {}
     for f in sanas:
         finales.setdefault(f['pieza'], set()).add(tuple(round(x, 1) for x in f['huella']))
     resumen.append('Piezas finales distintas (debe ser 1): {}'.format({p: len(h) for p, h in finales.items()}))
-    resumen.append('«No hay cuerpo» al empezar: en {} de {}'.format(
-        sum(any(es_inicio(a) for a in f['avisos']) for f in filas), len(filas)))
-    resumen.append('Sin contar lo que quizá solo falta terminar (esquina viva, documento vacío, cuerpos sin unir): '
-                   'avisos pasajeros en {} de {} armados sanos{}'.format(
-                       sum(f['sin_lo_que_puede_faltar']['pasajeros'] > 0 for f in sanas), len(sanas),
-                       ''.join('; en la {pieza} se verían antes de terminar {n} de {quedan} lugares'.format(
-                           n=f['sin_lo_que_puede_faltar']['quedan'], **f) for f in filas if f['pieza'] == 'semilla')))
+    resumen.append('Armados sanos con algún aviso pasajero: {} de {}. Con el documento vacío, el panel dice: {}'.format(
+        sum(f['pasajeros'] > 0 for f in sanas), len(sanas), sorted({f['pasos'][0]['mensaje'] for f in filas})))
     return {'resumen': resumen, 'filas': filas}
 
 

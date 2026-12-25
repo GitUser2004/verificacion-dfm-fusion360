@@ -41,7 +41,8 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `18_verificador` | Ciclo completo del prototipo (revisar, aconsejar, aplicar, revertir) y manejo del add-in | Documentos nuevos que cierra sin guardar |
 | `19_deshacer` | Probar valores sin dejar pasos en Ctrl+Z: cambiar y devolver contra un comando que se cancela | Documentos nuevos que cierra sin guardar |
 | `20_misma_receta` | Si los mismos parámetros dan siempre la misma pieza: caminos, orden de las aristas y recálculo completo | Documentos nuevos que cierra sin guardar |
-| `21_avisos_pasajeros` | Arma piezas sanas en distinto orden, las revisa tras cada operación con el verificador del prototipo y cuenta los avisos que se van solos; con `actual=true`, lo mismo sobre el diseño abierto | Documentos nuevos que cierra sin guardar; con `actual=true` mueve el marcador y lo devuelve |
+| `21_avisos_pasajeros` | Arma piezas sanas en distinto orden, las revisa tras cada operación con el verificador del prototipo y cuenta los avisos que se van solos y los pendientes; con `actual=true`, lo mismo sobre el diseño abierto | Documentos nuevos que cierra sin guardar; con `actual=true` mueve el marcador y lo devuelve |
+| `22_pendiente_o_error` | Arma casos que se ven igual, unos sin terminar y otros mal hechos, y comprueba que el verificador los distinga | Documentos nuevos que cierra sin guardar |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por
@@ -120,32 +121,42 @@ Pieza semilla de 37 caras, herramienta por +Z, fresa de 6 mm.
 Revisar tras cada operación también marca lo que el diseñador todavía no terminó. La demo 21 arma tres piezas que
 **terminan sanas** (el soporte, una tapa y una brida, de 3 a 9 operaciones) en distinto orden, y en cada paso las revisa
 con el verificador del prototipo. Como terminan sanas, todo lo que avisa en el camino se va solo. «Aviso» es aquí
-cualquier línea del panel, sea violación o recomendación. Medido el 25-dic-2026 con Fusion 2707.1.38.
+una violación o una recomendación. Medido el 25-dic-2026 con Fusion 2707.1.38, antes y después de separar lo pendiente:
 
-| Cuándo se redondean las cajas | Avisos pasajeros | Operaciones que duran | Pasos con alguno a la vista | Quedarían si esperara una operación |
-|---|---|---|---|---|
-| Ya dibujadas redondas en el boceto | 0 | - | 0 de 25 | 0 |
-| Enseguida | 5 | 1 | 5 de 30 (17 %) | 0 |
-| Al final del historial | 5 | 2 a 4 | 17 de 30 (57 %) | 5 |
-| 25 órdenes al azar | 55 | 1 a 6, mediana 2 | 157 de 294 (53 %) | 34 |
+| Cuándo se redondean las cajas | Operaciones que duran | Antes: avisos pasajeros | Pasos con alguno a la vista | Ahora: avisos pasajeros | Pasos con alguno a la vista |
+|---|---|---|---|---|---|
+| Ya dibujadas redondas en el boceto | - | 0 | 0 de 25 | 0 | 0 de 25 |
+| Enseguida | 1 | 5 | 5 de 30 (17 %) | 0 | 0 de 30 |
+| Al final del historial | 2 a 4 | 5 | 17 de 30 (57 %) | 0 | 0 de 30 |
+| 25 órdenes al azar | 1 a 6, mediana 2 | 55 | 157 de 294 (53 %) | 1 | 2 de 294 (1 %) |
 
-- **Cada caja que no nace redondeada da un aviso: la esquina viva.** En ese momento no hay cómo saber si el redondeo
+**Lo que se vio antes** (datos en el commit `e7945f2`):
+
+- **Cada caja que no nace redondeada daba un aviso: la esquina viva.** En ese momento no hay cómo saber si el redondeo
   falta o si todavía no le tocó.
-- **Esperar no lo arregla.** Sirve con quien redondea enseguida; con quien deja los redondeos para el final no quita
-  ninguno. Y eso es lo recomendado:
+- **Esperar no lo arregla.** Con una operación de espera quedarían los 5 avisos de quien redondea al final y 34 de los 55
+  al azar. Y redondear al final es lo recomendado:
   [Autodesk](https://www.autodesk.com/products/fusion-360/blog/get-smart-with-fusion-360-fillet-best-practices/)
-  aconseja hacerlos más adelante en el historial, y la estrategia RMS los pone siempre al final
+  aconseja hacerlo más adelante en el historial, y la estrategia RMS lo pone siempre al final
   ([Camba, Contero y Company, 2016](https://riunet.upv.es/bitstream/10251/82267/3/CAD%202016%20preprint%20M%20Contero.pdf),
   p. 7 del PDF). Con más operaciones durarían más.
-- **Con la topología pasa lo mismo.** Un documento vacío ya sale como «1 violación», en los 36 armados y también en el
-  add-in. Con la torre de la brida como cuerpo aparte, «más de un cuerpo» dura 7 operaciones, y mientras tanto no se
-  revisa nada más.
-- **Las demás reglas dieron un solo aviso pasajero:** un R4 chico para una caja de 16 mm, hasta que otra caja la dejó en
-  6. Pero estas piezas casi no las ponen a prueba: un agujero hecho antes de rebajar su zona también podría darlo.
-- **En la semilla, que tiene defectos de verdad, no hay ninguno:** los 21 lugares siguen mal al final.
-- **Si lo que quizá solo falta terminar saliera como «pendiente» y no como violación** (esquina viva, documento vacío,
-  cuerpos sin unir; calculado con los mismos datos), habría avisos pasajeros en 1 de los 35 armados sanos. El precio: 14
-  de los 21 lugares de la semilla son esquinas vivas, y recién al terminar se sabría que son un error.
+- **Con la topología pasaba lo mismo.** Un documento vacío ya salía como «1 violación». Con la torre de la brida como
+  cuerpo aparte, «más de un cuerpo» duraba 7 operaciones, y mientras tanto no se revisaba nada más.
+
+**Lo que cambió.** Lo que quizá solo falta terminar (una esquina sin redondear, cuerpos sin unir, el documento vacío) sale
+como **pendiente**, en gris, y no frena el resto de la revisión. Solo la revisión final, que pide el diseñador, lo cuenta
+como violación.
+
+- **Pendiente no es mal hecho.** Un redondeo que no cupo y un corte que partió la pieza (errores 15 y 9 de la lista de
+  abajo) se ven igual, y siguen siendo violación. Se distinguen por la operación que hizo las caras o creó el cuerpo. La
+  demo 22 arma 18 casos de los dos tipos y acierta en los 18. Uno más no: un saliente reflejado que cae fuera de la
+  pieza sale como pendiente hasta la revisión final.
+- **No se pierde nada.** En la semilla, que tiene defectos de verdad, la revisión final encuentra los mismos 21 lugares.
+  Los 35 armados sanos la pasan limpios.
+- **El precio:** 14 de esos 21 lugares son esquinas vivas. Están a la vista como pendientes desde que aparecen, pero
+  recién la revisión final las llama error. Los otros 7 se avisan en el momento, como antes.
+- **El único aviso pasajero que queda** es un R4, chico para una caja de 16 mm hasta que otra caja la dejó en 6. Pero estas
+  piezas casi no ponen a prueba las demás reglas: un agujero hecho antes de rebajar su zona también podría darlo.
 
 Reproducir el historial da lo mismo que revisar en vivo (245 de 245 momentos). Por eso la demo sirve con piezas ajenas,
 de las que solo se tiene el archivo: se abre la pieza y se corre
