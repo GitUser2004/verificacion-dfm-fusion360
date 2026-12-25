@@ -14,8 +14,8 @@ de las que solo se tiene el archivo.
 El resultado depende del orden en que se modela, así que cada pieza se arma:
   en el boceto  con las esquinas ya dibujadas redondas;
   enseguida     redondeando cada caja apenas se corta;
-  al final      con los redondeos al final, como aconsejan Autodesk y la
-                estrategia RMS (fuentes en el README);
+  al final      con los redondeos al final, como pide la estrategia RMS y en
+                la línea de lo que aconseja Autodesk (fuentes en el README);
   por cuerpos   (solo la brida) con la torre como otro cuerpo que se une al final;
   al azar       en hasta 12 de los demás órdenes posibles, para no depender
                 de los que elegí.

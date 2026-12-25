@@ -132,9 +132,10 @@ cualquier línea del panel, sea violación o recomendación. Medido el 25-dic-20
 - **Cada caja que no nace redondeada da un aviso: la esquina viva.** En ese momento no hay cómo saber si el redondeo
   falta o si todavía no le tocó.
 - **Esperar no lo arregla.** Sirve con quien redondea enseguida; con quien deja los redondeos para el final no quita
-  ninguno. Y dejarlos para el final es lo que aconsejan
-  [Autodesk](https://www.autodesk.com/products/fusion-360/blog/get-smart-with-fusion-360-fillet-best-practices/) y la
-  estrategia RMS ([Camba, Contero y Company, 2016](https://riunet.upv.es/bitstream/10251/82267/3/CAD%202016%20preprint%20M%20Contero.pdf),
+  ninguno. Y eso es lo recomendado:
+  [Autodesk](https://www.autodesk.com/products/fusion-360/blog/get-smart-with-fusion-360-fillet-best-practices/)
+  aconseja hacerlos más adelante en el historial, y la estrategia RMS los pone siempre al final
+  ([Camba, Contero y Company, 2016](https://riunet.upv.es/bitstream/10251/82267/3/CAD%202016%20preprint%20M%20Contero.pdf),
   p. 7 del PDF). Con más operaciones durarían más.
 - **Con la topología pasa lo mismo.** Un documento vacío ya sale como «1 violación», en los 36 armados y también en el
   add-in. Con la torre de la brida como cuerpo aparte, «más de un cuerpo» dura 7 operaciones, y mientras tanto no se
