@@ -3,8 +3,8 @@
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 18 pruebas: motor, extractor y modelos
-python test_sesion.py         # 15 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 19 pruebas: motor, extractor y modelos
+python test_sesion.py         # 17 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
 python demo_agente.py ollama  # lo mismo con un modelo local (hay que instalar Ollama)
@@ -72,22 +72,43 @@ de la demo 08. Solo cuentan los 7 casos con dos o más candidatos; con uno solo 
 - Tarda unos 3.3 s por consulta; con razonamiento, unos 7 s.
 
 ```bash
-lms server start
-lms load nvidia-nemotron-3-nano-4b --gpu max -c 4096
+lms server start   # el modelo se carga solo con la primera consulta (unos 5 s más)
 ```
 
 ## Estado (24-dic-2026)
 
-**Nada de esta carpeta se ha ejecutado dentro de Fusion todavía.** El extractor, la sesión y el arranque del
-add-in se probaron con dobles; el rastreo por sensibilidad y la corrección son los de `demos/procesos.py`,
-medidos en la demo 08.
+**Corre dentro de Fusion** (2707.1.38), en documentos nuevos sin guardar: el extractor, el ciclo completo y
+el add-in con su panel, sus eventos y el Nemotron. Lo que se midió:
 
-Por comprobar en Fusion:
+| Qué | Resultado |
+|---|---|
+| Cavidad de 25 mm con radios de 4 mm (demo 17) | Las 4 esquinas y el alcance de la fresa; nada en la pieza sana |
+| Tres parámetros rotos en el soporte (demo 18) | 3 de 3 detectados y corregidos; al revertir, la misma huella en los 3 |
+| Revisar una pieza de unas 20 caras | 17 a 51 ms |
+| Saber si algo cambió, tras cada comando | 0.2 ms |
+| Aconsejar y calcular el valor, sin el modelo | 0.3 a 0.7 s |
+| Extraer en piezas de NIST de 247, 405 y 493 caras | 0.46, 0.85 y 2.5 s |
 
-- las demos 17 (extractor) y 18 (ciclo completo y add-in), y el tiempo de revisión en piezas reales;
-- que cambiar parámetros desde el evento propio funcione, y cuántos pasos de deshacer agrega;
-- que `activeCommand` valga `SelectCommand` cuando no hay un comando en curso;
-- el panel a 340 px dentro de Fusion.
+La de 493 caras supera `pausa_ms`: pasaría a revisión manual. La demo 18 usa el soporte de la demo 08, que
+es una pieza propia. Falta una pieza ajena con historial.
+
+```bash
+python demos/puente.py 17_extractor.py nist=3       # tiempos en las piezas de NIST más grandes
+python demos/puente.py 18_verificador.py            # el ciclo completo
+python demos/puente.py 18_verificador.py paso=abrir # una pieza de prueba con el add-in en marcha
+```
+
+Limitaciones encontradas:
+
+- **Aconsejar ensucia el historial de deshacer.** El primer Ctrl+Z quita la corrección aplicada; los
+  siguientes pasan por los valores de prueba. Por revisar: hacer las pruebas dentro de un comando que se
+  cancele al final, para que Fusion descarte los cambios.
+- **El rastreo solo ve lo que mueve la medida, no el límite.** Un radio chico para su fondo también se
+  arregla con menos fondo, pero el fondo no aparece como candidato.
+- **Un solo eje de herramienta.** Lo que no entra por ese eje no se mide, así que "ninguna regla violada" no
+  significa que la pieza esté bien. En una de NIST (493 caras) no salió nada por ese motivo o por otro sin
+  revisar.
+- El aspecto del panel se revisó en un navegador, no en la ventana de Fusion.
 
 Por hacer:
 

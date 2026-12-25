@@ -2,9 +2,11 @@
 
 Construye la cavidad de 25 mm de la demo 12 y el soporte fresado sano, extrae
 el contexto, lo evalúa con el perfil y cronometra cada parte. Con
-actual=true revisa el diseño abierto, sin modificarlo.
+actual=true revisa el diseño abierto, sin modificarlo. Con nist=<n> mide el
+tiempo en las n piezas de NIST con más caras (importadas: sin historial, así
+que no hay cavidades).
 
-ARGS: perfil=haas_referencia; actual=true.
+ARGS: perfil=haas_referencia; actual=true; nist=3.
 Escribe: documentos nuevos que cierra sin guardar.
 """
 
@@ -58,11 +60,37 @@ def revisar(nombre, diseno, umbrales):
             'omitidas': res.omitidas, 'ms': crono.ms}
 
 
+def piezas_nist(cuantas, umbrales):
+    """Del archivo más pesado al más liviano: el tamaño del STEP va con el número de caras."""
+    carpeta = os.path.join(DEMOS_DIR, 'referencias', 'nist', 'step', 'NIST-PMI-STEP-Files', 'AP203 geometry only')
+    archivos = sorted((f for f in os.listdir(carpeta) if f.lower().endswith('.stp')),
+                      key=lambda f: -os.path.getsize(os.path.join(carpeta, f)))
+    filas = []
+    for archivo in archivos[:cuantas]:
+        doc = APP.importManager.importToNewDocument(
+            APP.importManager.createSTEPImportOptions(os.path.join(carpeta, archivo)))
+        try:
+            diseno = adsk.fusion.Design.cast(doc.products.itemByProductType('DesignProductType'))
+            cuerpo = max((b for k in diseno.allComponents for b in k.bRepBodies if b.isSolid), key=lambda b: b.volume)
+            pieza = SimpleNamespace(rootComponent=SimpleNamespace(bRepBodies=[cuerpo]), timeline=diseno.timeline)
+            fila = revisar('{} ({} caras)'.format(archivo[:14], cuerpo.faces.count), pieza, umbrales)
+            conteo = {}
+            for v in fila['violaciones']:
+                conteo[v['regla']] = conteo.get(v['regla'], 0) + 1
+            fila.update(textos=[str(conteo)], contexto=None, violaciones=conteo)
+            filas.append(fila)
+        finally:
+            seguro(lambda: doc.close(False))
+    return filas
+
+
 def demo_extractor():
     ruta = os.path.join(os.path.dirname(DEMOS_DIR), 'perfiles', ARGS.get('perfil', 'haas_referencia') + '.json')
     with open(ruta, encoding='utf-8') as f:
         umbrales = umbrales_fresado(json.load(f))
-    if ARGS.get('actual'):
+    if ARGS.get('nist'):
+        filas = piezas_nist(int(ARGS['nist']), umbrales)
+    elif ARGS.get('actual'):
         filas = [revisar('diseño abierto', diseno_activo(), umbrales)]
     else:
         filas = []

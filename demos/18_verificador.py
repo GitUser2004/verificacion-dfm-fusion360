@@ -3,7 +3,8 @@
 paso=ciclo (por defecto): en el soporte fresado rompe un parámetro y recorre
   revisar -> aconsejar -> aplicar -> revertir con prototipo/sesion.py. Mide
   cada etapa y comprueba con la huella que la pieza vuelve a ser la misma.
-paso=abrir: deja abierto un soporte con r_caja = 1 mm y arranca el add-in.
+paso=abrir: deja abierto un soporte con una ranura honda y angosta (dos
+  parámetros culpables: consulta al modelo) y arranca el add-in.
 paso=pedir tarea=aconsejar i=0: le pide algo al add-in, por el mismo evento
   que usa el panel (tareas: revisar, aconsejar, aplicar, revertir).
 paso=estado: lo que muestra el panel.
@@ -141,7 +142,8 @@ if paso == 'ciclo':
 elif paso == 'abrir':
     _d = nuevo_diseno_parametrico()
     construir_soporte(_d)
-    _d.userParameters.itemByName('r_caja').expression = '1 mm'
+    for _n, _x in (('r_caja', '1 mm'), ('caja_prof', '19 mm'), ('caja_y', '4.5 mm')):
+        _d.userParameters.itemByName(_n).expression = _x
     _d.userParameters.add(_MARCA, VAL('1'), '', 'pieza de prueba: se puede cerrar sin guardar')
     addin().run(False)
     result = {'resumen': ['pieza abierta y add-in arrancado']}

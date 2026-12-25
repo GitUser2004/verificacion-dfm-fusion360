@@ -15,7 +15,7 @@ for _m in ('adsk', 'adsk.core', 'adsk.fusion'):   # demos/comun.py los importa a
 
 from agente.modelos import Modelo, Respaldo
 from motor.catalogo import umbrales_fresado
-from sesion import Verificador, cargar_comun, es_directo
+from sesion import Verificador, cargar_comun, es_directo, redondear
 
 DEMOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'demos')
 U = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}]}})
@@ -130,7 +130,7 @@ def test_ciclo_completo():
     assert b.v.tokens(b.e['revision'], 0) == ['cara0', 'cara1', 'cara2', 'cara3']
     b.aconsejar()
     c = b.esperar('propuesta')
-    assert c['parametro'] == 'radio' and c['de'] == '1 mm' and c['avisos'] == ['radio_recomendado']
+    assert c['parametro'] == 'radio' and c['de'] == '1 mm' and c['a'] == '3.2 mm' and c['avisos'] == ['radio_recomendado']
     assert d.valores() == {'radio': 1.0, 'fondo': 15.0, 'ancho': 30.0}   # proponer no deja nada cambiado
     b.hacer('aplicar', revision=b.e['revision'])
     assert b.e['consejo']['fase'] == 'aplicada' and d.valores()['radio'] >= 3
@@ -231,6 +231,19 @@ def test_avisa_si_la_pieza_no_vuelve():
     b.v.cerrar()
 
 
+def test_tras_deshacer_ya_no_ofrece_revertir():
+    b = probar()
+    b.aconsejar()
+    b.esperar('propuesta')
+    b.hacer('aplicar', revision=b.e['revision'])
+    assert b.e['reversible']
+    b.diseno.userParameters.itemByName('radio').expression = '1 mm'   # Ctrl+Z
+    b.v.quiza_cambio()
+    b.v.atender()
+    assert b.e['reversible'] is None
+    b.v.cerrar()
+
+
 def test_no_revierte_lo_que_el_usuario_cambio_despues():
     b = probar()
     b.aconsejar()
@@ -249,6 +262,18 @@ def test_al_aplicar_si_fusion_avisa_se_deshace():
     b.v.c.aviso_de_fusion = lambda d: ['Redondeo Error']
     b.hacer('aplicar', revision=b.e['revision'])
     assert b.e['consejo']['fase'] == 'error' and b.diseno.valores()['radio'] == 1.0 and not b.e['reversible']
+    b.v.cerrar()
+
+
+def test_redondea_hacia_el_lado_que_corrige():
+    assert redondear('2.0564371 mm', True) == '2.1 mm' and redondear('18.9905 mm', False) == '18.9 mm'
+    assert redondear('6.30 mm', True) is None and redondear('0.04 mm', False) is None
+    assert redondear('45.2 deg', True) is None and redondear('d1 / 2', True) is None
+    # Si el redondeado rompe algo (aquí, un radio mayor que 3.17 parte la pieza), queda el valor exacto.
+    b = probar(Diseno(lambda v: dict(caja(v), topologia={'cuerpos': 1 if v['radio'] <= 3.17 else 2, 'vacios': 0,
+                                                         'no_variedad': 0}), radio=1.0, fondo=15.0, ancho=30.0))
+    b.aconsejar()
+    assert b.esperar('propuesta')['a'] == '3.15 mm' and b.diseno.valores()['radio'] == 1.0
     b.v.cerrar()
 
 

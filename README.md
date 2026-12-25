@@ -37,6 +37,8 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `13_silenciosos_en_piezas` | Repite los errores silenciosos sobre el eje torneado, el soporte fresado y el soporte impreso | Documentos nuevos que cierra sin guardar; PNG y JSON en `capturas/por_error/<error>/crudas` |
 | `14_guardar_en_fusion` | Guarda en la nube de Fusion cada pieza con su error (40 archivos) | Archivos nuevos en `fusion360 / Taller / Errores silenciosos`; no repite los que ya existen |
 | `12_perfil_maquina` | Compara las reglas con y sin perfil de máquina y herramientas | Documentos nuevos que cierra sin guardar |
+| `17_extractor` | Extractor y motor del prototipo: piezas de prueba, diseño abierto o tiempos en NIST | Documentos nuevos que cierra sin guardar |
+| `18_verificador` | Ciclo completo del prototipo (revisar, aconsejar, aplicar, revertir) y manejo del add-in | Documentos nuevos que cierra sin guardar |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por

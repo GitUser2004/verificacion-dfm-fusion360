@@ -9,6 +9,7 @@ solo desde el principal, que es el único que toca el modelo.
 Quién decide qué: el motor detecta, rastrea, calcula el valor y verifica; el
 modelo de lenguaje solo elige entre los candidatos; el diseñador aprueba.
 """
+import math
 import os
 import re
 import time
@@ -52,6 +53,16 @@ def cargar_comun(carpeta, archivos=('comun.py', 'procesos.py')):
 def es_directo(expresion):
     """True si es un número con unidad. Una fórmula (d1/2) no se toca: se perdería la relación."""
     return bool(re.fullmatch(r'\s*-?\d+([.,]\d+)?\s*[a-zA-Z°"\']*\s*', expresion))
+
+
+def redondear(expresion, sube):
+    """'2.0564371 mm' -> '2.1 mm': a la décima, hacia el lado que corrige. None si no cambia o no se entiende."""
+    m = re.fullmatch(r'\s*(-?\d+(?:\.\d+)?)(\s*[a-zA-Z°"\']*)\s*', expresion)
+    if not m:
+        return None
+    x = float(m[1])
+    y = (math.ceil(x * 10 - 1e-6) if sube else math.floor(x * 10 + 1e-6)) / 10
+    return None if y == x or y == 0 else '{:g}{}'.format(y, m[2])
 
 
 def firma(diseno):
@@ -157,8 +168,10 @@ class Verificador:
             self._firma, e['mensaje'] = None, 'Abre un diseño para revisarlo'
             self._reversible = e['reversible'] = None
             return
-        if self._reversible and self._reversible['documento'] != d.parentDocument.name:
-            self._reversible = e['reversible'] = None
+        if self._reversible:   # otro documento, o el parámetro ya no tiene el valor aplicado (Ctrl+Z)
+            p = d.userParameters.itemByName(self._reversible['parametro'])
+            if self._reversible['documento'] != d.parentDocument.name or not p or p.expression != self._reversible['a']:
+                self._reversible = e['reversible'] = None
         inicio = time.perf_counter()
         self._firma = firma(d)   # antes de medir: si algo falla, no se reintenta en bucle
         ctx, res = self._evaluar(d)
@@ -252,8 +265,7 @@ class Verificador:
         candidatos = []
         for f in self._filas:
             p = d.userParameters.itemByName(f['parametro'])
-            sube = (f['cambio'] / f['delta_interno'] > 0) == (v.regla.sentido == 'min')
-            candidatos.append({'parametro': p.name, 'accion': 'aumentar' if sube else 'reducir',
+            candidatos.append({'parametro': p.name, 'accion': 'aumentar' if self._sube(v, f) else 'reducir',
                                'valor': p.expression, 'comentario': p.comment,
                                'cambio_por_1pct': f['por_1pct']})
         consejo.update(fase='pensando', candidatos=[c['parametro'] for c in candidatos],
@@ -316,8 +328,8 @@ class Verificador:
         if not intacta:
             return
         if not propuesta:
-            consejo.update(fase='sin_parametro', texto='Probé {} y ninguno lo resuelve sin romper otra regla. {}'.format(
-                ', '.join(f['parametro'] for f in self._filas), self._consejo_fijo(v)))
+            consejo.update(fase='sin_parametro', texto='Probé {}: no se resuelve sin romper otra regla. {}'.format(
+                ' y '.join(f['parametro'] for f in self._filas), self._consejo_fijo(v)))
             return
         otro = propuesta['parametro'] != elegido
         consejo.update(propuesta, fase='propuesta', fuente='motor' if otro else respuesta['fuente'],
@@ -337,7 +349,26 @@ class Verificador:
         if not r or not r['resuelve'] or r.get('avisos_de_fusion'):
             return None
         ok, avisos = self._comparar(previas, ultimas, v.regla.id)
-        return {'parametro': r['parametro'], 'de': r['de'], 'a': r['a'], 'avisos': avisos} if ok else None
+        if not ok:
+            return None
+        limpio = redondear(r['a'], self._sube(v, fila))
+        if limpio:   # nadie acota 2.0564371 mm; el valor redondeado también se verifica
+            p = d.userParameters.itemByName(r['parametro'])
+            try:
+                p.expression = limpio
+                ok, otros = self._comparar(previas, self._medir(d), v.regla.id)
+                if ok and not self.c.aviso_de_fusion(d):
+                    r['a'], avisos = limpio, otros
+            except Exception:
+                pass   # queda el valor sin redondear, que ya se verificó
+            finally:
+                p.expression = r['de']
+        return {'parametro': r['parametro'], 'de': r['de'], 'a': r['a'], 'avisos': avisos}
+
+    @staticmethod
+    def _sube(v, fila):
+        """¿Hay que aumentar el parámetro para corregir? Sale de la pendiente medida."""
+        return (fila['cambio'] / fila['delta_interno'] > 0) == (v.regla.sentido == 'min')
 
     @staticmethod
     def _comparar(previas, despues, regla):

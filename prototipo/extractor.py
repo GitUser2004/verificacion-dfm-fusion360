@@ -51,15 +51,23 @@ def _cilindros(ctx, cuerpo, arriba, c):
             ctx['radios_internos'].append(dict(fila, radio_mm=c.mm(radio)))
 
 
+def _centro(caras, c):
+    """Centro de la caja que envuelve las caras, en mm. No depende de su orden, que Fusion cambia al
+    recalcular: con un punto de la primera cara, la misma cavidad saltaba 50 mm y parecía otra."""
+    if not caras:
+        return None
+    return [c.mm((min(getattr(f.boundingBox.minPoint, e) for f in caras)
+                  + max(getattr(f.boundingBox.maxPoint, e) for f in caras)) / 2) for e in 'xyz']
+
+
 def _cavidades(ctx, diseno, cuerpo, arriba, c):
-    punto = {f.tempId: f.pointOnFace for f in cuerpo.faces}
+    cara = {f.tempId: f for f in cuerpo.faces}
     de_agujero = {i for a in ctx['agujeros'] for i in a['caras']}
     _, datos = c.revisar_cavidades_por_operacion(diseno, arriba, {'relacion_max': float('inf')})
     for fila in datos['cavidades']:
         if fila.get('nota') or not fila.get('ancho_mm'):
             ctx['no_medido'].append({'operacion': fila['operacion'], 'motivo': fila.get('nota') or 'ancho cero'})
         elif not de_agujero.issuperset(fila['caras']):   # un taladro hecho con extrusión ya está en agujeros
-            p = next((punto[i] for i in fila['caras'] if i in punto), None)
             ctx['cavidades'].append({'operacion': fila['operacion'], 'profundidad_mm': fila['profundidad_mm'],
                                      'ancho_mm': fila['ancho_mm'], 'caras': fila['caras'],
-                                     'donde': c.punto_mm(p) if p else None})
+                                     'donde': _centro([cara[i] for i in fila['caras'] if i in cara], c)})

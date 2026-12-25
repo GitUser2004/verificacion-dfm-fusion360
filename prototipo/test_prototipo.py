@@ -134,6 +134,11 @@ def cilindro(i, radio, altura, fraccion, centro, concava=True):
              'centro': centro, 'concava': concava, 'paralelo_a_herramienta': True})
 
 
+def pared(i, x):
+    return N(tempId=i, pointOnFace=(x, 0, 0), cil=None,
+             boundingBox=N(minPoint=N(x=x, y=1.0, z=-2.6), maxPoint=N(x=x, y=2.0, z=0.0)))
+
+
 def pieza_falsa(**cambios):
     """Doble de la pieza semilla (cm): una esquina viva, un redondeo, un agujero en dos caras y una ranura."""
     arista = N(tempId=50, length=1.0, isDegenerate=False, coEdges=N(count=2))
@@ -141,7 +146,7 @@ def pieza_falsa(**cambios):
     datos = dict(isSolid=True, shells=[N(isVoid=False)], edges=[arista, punta], concaveEdges=[arista],
                  faces=[cilindro(1, .1, 1.2, .25, 'a'), cilindro(2, .15, 2.8, .5, 'b'),
                         cilindro(3, .15, 2.8, .5, 'b'), cilindro(4, 2, 3, .25, 'c', concava=False),
-                        N(tempId=5, pointOnFace=(5, 0, 0), cil=None)])
+                        pared(5, 2.5), pared(6, 7.5)])
     datos.update(cambios)
     return N(**datos)
 
@@ -150,7 +155,7 @@ COMUN = N(vector_unitario=tuple, mm=lambda x: round(x * 10, 4), punto_mm=list, i
           revisar_esquinas_vivas=lambda b, e, cfg: (
               [{'arista': 50, 'caras': [5, 6], 'ubicacion_mm': [1, 1, 1]}], {}),
           revisar_cavidades_por_operacion=lambda d, e, cfg: ([], {'cavidades': [
-              {'operacion': 'Ranura', 'caras': [5], 'profundidad_mm': 26.0, 'ancho_mm': 4.0},
+              {'operacion': 'Ranura', 'caras': [5, 6], 'profundidad_mm': 26.0, 'ancho_mm': 4.0},
               {'operacion': 'Taladro', 'caras': [2, 3], 'profundidad_mm': 28.0, 'ancho_mm': 3.0},
               {'operacion': 'Socavado', 'caras': [9], 'nota': 'corte lateral', 'lateral': True}]}))
 
@@ -169,6 +174,14 @@ def test_extractor():
     assert [n['operacion'] for n in ctx['no_medido']] == ['Socavado']   # lo que no se midió queda dicho
     res = evaluar(ctx, REGLAS, U)
     assert not res.fallos and {'radio_herramienta', 'ancho_ranura', 'relacion_agujero_recomendada'} <= set(dict(ids(res)))
+
+
+def test_la_ubicacion_no_depende_del_orden_de_las_caras():
+    def donde(caras):
+        c = N(**dict(vars(COMUN), revisar_cavidades_por_operacion=lambda d, e, cfg: ([], {'cavidades': [
+            {'operacion': 'Ranura', 'caras': caras, 'profundidad_mm': 26.0, 'ancho_mm': 4.0}]})))
+        return extraer(diseno(pieza_falsa()), c)['cavidades'][0]['donde']
+    assert donde([5, 6]) == donde([6, 5]) == [50.0, 15.0, -13.0]
 
 
 def test_extractor_topologia():

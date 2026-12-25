@@ -1,0 +1,85 @@
+{
+  "id": "20261224_213308_5504b6",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "== nist_ctc_02_as (493 caras)  ms {'extraer': 2479.224, 'evaluar': 0.203}",
+      "   {}",
+      "== nist_ctc_04_as (405 caras)  ms {'extraer': 846.098, 'evaluar': 0.148}",
+      "   {'radio_herramienta': 9, 'radio_recomendado': 12}",
+      "== nist_ftc_08_as (247 caras)  ms {'extraer': 462.551, 'evaluar': 0.178}",
+      "   {'radio_herramienta': 15, 'radio_limite': 8}"
+    ],
+    "umbrales": {
+      "fresas": [
+        {
+          "nombre": "Kyocera SGS 44769 (serie 43ML)",
+          "diametro_mm": 6.0,
+          "filo_mm": 10.0,
+          "alcance_mm": 19.99,
+          "radio_punta_mm": 0.5,
+          "fuente": "[M5]"
+        }
+      ],
+      "radio_herr_mm": 3.0,
+      "relacion_max": 4.0,
+      "radio_por_profundidad": 0.3333333333333333,
+      "radio_por_profundidad_limite": 0.16666666666666666,
+      "relacion_agujero_max": 4.0,
+      "relacion_agujero_limite": 10.0
+    },
+    "piezas": [
+      {
+        "pieza": "nist_ctc_02_as (493 caras)",
+        "contexto": null,
+        "violaciones": {},
+        "textos": [
+          "{}"
+        ],
+        "fallos": [],
+        "omitidas": [],
+        "ms": {
+          "extraer": 2479.224,
+          "evaluar": 0.203
+        }
+      },
+      {
+        "pieza": "nist_ctc_04_as (405 caras)",
+        "contexto": null,
+        "violaciones": {
+          "radio_herramienta": 9,
+          "radio_recomendado": 12
+        },
+        "textos": [
+          "{'radio_herramienta': 9, 'radio_recomendado': 12}"
+        ],
+        "fallos": [],
+        "omitidas": [],
+        "ms": {
+          "extraer": 846.098,
+          "evaluar": 0.148
+        }
+      },
+      {
+        "pieza": "nist_ftc_08_as (247 caras)",
+        "contexto": null,
+        "violaciones": {
+          "radio_herramienta": 15,
+          "radio_limite": 8
+        },
+        "textos": [
+          "{'radio_herramienta': 15, 'radio_limite': 8}"
+        ],
+        "fallos": [],
+        "omitidas": [],
+        "ms": {
+          "extraer": 462.551,
+          "evaluar": 0.178
+        }
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 15697.558
+}
