@@ -15,6 +15,7 @@ for _m in ('adsk', 'adsk.core', 'adsk.fusion'):   # demos/comun.py los importa a
 
 from agente.modelos import Modelo, Respaldo
 from motor.catalogo import umbrales_fresado
+from motor.umbrales import con_ajustes
 from sesion import Verificador, cargar_comun, es_directo, redondear
 
 DEMOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'demos')
@@ -83,14 +84,15 @@ class Banco:
     """Hace de add-in y de Fusion. Los ensayos son diferidos, como un comando: corren después de atender, se
     descartan (restaura valores y memoria, cambia revisionId) y entre medio saltan eventos."""
 
-    def __init__(self, diseno, modelo=None, cerca=(), **opciones):
+    def __init__(self, diseno, modelo=None, cerca=(), umbrales=U, **opciones):
         self.diseno, self.pintados, self.ocupado, self.hay = diseno, 0, False, threading.Event()
         self.comandos, self.interrumpir, self.entremedio = [], False, lambda: None
         c = cargar_comun(DEMOS)
         c.rastrear_por_caras = lambda d, v: {'parametros_de_usuario': list(cerca)}
         c.aviso_de_fusion = lambda d: []
+        c.origen_de_caras = lambda d: ({0: ['Caja', 'Redondeo'], 1: ['Redondeo'], 2: ['Redondeo'], 3: ['Redondeo']}, {})
         c.huella_del_diseno = lambda d: (tuple(d.valores().values()), d.memoria)
-        self.v = Verificador(c, U, modelo or Respaldo(), lambda: self.diseno, self.pintar, self.hay.set,
+        self.v = Verificador(c, umbrales, modelo or Respaldo(), lambda: self.diseno, self.pintar, self.hay.set,
                              libre=lambda: not self.ocupado,
                              extraer=lambda d, c, eje: d.medidas(d.valores()),
                              ensayar=lambda *orden: self.comandos.append(orden), **opciones)
@@ -148,6 +150,7 @@ def test_ciclo_completo():
     d = b.diseno
     item, = b.e['items']   # las cuatro esquinas iguales son una sola entrada
     assert (item['regla'], item['veces'], b.e['mensaje']) == ('radio_herramienta', 4, '4 violaciones, 0 avisos')
+    assert item['operacion'] == 'Caja, Redondeo'   # de dónde sale, sin repetir
     assert b.v.tokens(b.e['revision'], 0) == ['cara0', 'cara1', 'cara2', 'cara3']
     b.aconsejar()
     c = b.esperar('propuesta')
@@ -172,7 +175,7 @@ class Elige(Modelo):
     def __init__(self, nombre):
         self.nombre, self.pedidos = nombre, []
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         self.pedidos.append(pedido)
         return {'parametro': self.nombre, 'explicacion': 'porque sí'}
 
@@ -411,15 +414,112 @@ def test_textos_de_todas_las_reglas():
            'radios_internos': [{'radio_mm': r, 'profundidad_mm': f} for r, f in ((0, 9), (1, 9), (4, 25), (4, 20))],
            'agujeros': [{'diametro_mm': 3, 'profundidad_mm': f} for f in (28, 31)],
            'cavidades': [{'operacion': 'R', 'profundidad_mm': 26, 'ancho_mm': a} for a in (4, 6)]}
+    dos_fresas = con_ajustes(U, {'fresas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}, {'diametro_mm': 12, 'alcance_mm': 40}]})
     b = probar(Diseno(lambda v: ctx))
     vistas = {i['regla'] for i in b.e['items']}
-    from sesion import TEXTOS, TOPOLOGIA
-    assert vistas == set(TEXTOS)
+    b.v.cerrar()
+    b = probar(Diseno(lambda v: ctx), umbrales=dos_fresas)
+    vistas |= {i['regla'] for i in b.e['items']}
+    from sesion import CONSEJOS, TEXTOS, TOPOLOGIA
+    assert vistas == set(TEXTOS) == set(CONSEJOS)
     b.diseno.medidas = lambda v: dict(ctx, topologia={'cuerpos': 2, 'vacios': 1, 'no_variedad': 1})
     b.hacer('revisar')
     assert len(b.e['items']) == 3 and 'Corrige la topología' in b.e['mensaje'] and len(TOPOLOGIA) == 4
     b.aconsejar()
     assert b.e['consejo']['fase'] == 'sin_parametro'
+    b.v.cerrar()
+
+
+class Traduce(Modelo):
+    """Contesta una lectura fija; si se le da un evento, espera a que lo suelten."""
+
+    def __init__(self, umbrales=(), accion='ninguna', fresas=(), espera=None):
+        self.lectura = {'umbrales': [{'umbral': u, 'numero': n} for u, n in umbrales],
+                        'fresas': {'accion': accion, 'lista': [{'diametro': d, 'alcance': a} for d, a in fresas]}}
+        self.espera = espera
+
+    def pedir(self, *a):
+        if self.espera:
+            assert self.espera.wait(5)
+        return self.lectura
+
+
+def configurar(b, texto, *fases):
+    b.hacer('configurar', texto=texto)
+    fin = time.time() + 5
+    while time.time() < fin and not (b.e['config'] and b.e['config']['fase'] in fases):
+        b.atender()
+        time.sleep(0.01)
+    assert b.e['config']['fase'] in fases, b.e['config']
+    return b.e['config']
+
+
+def test_configurar_no_cambia_nada_hasta_aceptar():
+    guardados = []
+    b = probar(modelo=Traduce(accion='reemplazar', fresas=[('2', '16')]), guardar=guardados.append)
+    antes = b.e['items']
+    c = configurar(b, 'uso una fresa de 2 mm con 16 de alcance', 'propuesta')
+    assert c['cambios'][0]['de'] == 'Ø6 (alcance 19.99)' and c['cambios'][0]['a'] == 'Ø2 (alcance 16)'
+    assert c['efecto'] == 'En esta pieza no cambia nada.'   # siguen siendo cuatro violaciones, por otra regla
+    assert b.e['items'] == antes and b.v.umbrales['radio_herr_mm'] == 3 and guardados == []
+    b.hacer('aceptar_umbrales')
+    # R1 con 15 de fondo: ya cabe la fresa, pero sigue bajo 1/6 del fondo
+    assert [i['regla'] for i in b.e['items']] == ['radio_limite'] and b.e['config'] is None
+    assert guardados == [{'fresas': [{'diametro_mm': 2, 'alcance_mm': 16}]}]
+    assert [f['clave'] for f in b.e['umbrales'] if f['cambiado']] == ['fresas']
+    b.hacer('restablecer_umbrales')
+    assert b.e['items'] == antes and guardados[-1] == {} and not any(f['cambiado'] for f in b.e['umbrales'])
+    b.v.cerrar()
+
+
+def test_los_ajustes_se_suman_y_volver_al_valor_del_perfil_no_es_ajuste():
+    b = probar(modelo=Traduce([('cavidad_aviso', '3')]))
+    configurar(b, 'cavidades hasta 3', 'propuesta')
+    b.hacer('aceptar_umbrales')
+    b.v.modelo = Traduce(accion='reemplazar', fresas=[('1', '20')])
+    assert configurar(b, 'fresa de 1 con 20', 'propuesta')['efecto'] == 'En esta pieza no cambia nada.'
+    b.hacer('descartar_umbrales')
+    b.v.modelo = Traduce([('agujero_limite', '8')])
+    configurar(b, 'agujeros hasta 8', 'propuesta')
+    b.hacer('aceptar_umbrales')
+    assert b.v.ajustes == {'relacion_max': 3, 'relacion_agujero_limite': 8}
+    b.v.modelo = Traduce([('cavidad_aviso', '4')])
+    configurar(b, 'cavidades hasta 4', 'propuesta')
+    b.hacer('aceptar_umbrales')
+    assert b.v.ajustes == {'relacion_agujero_limite': 8}
+    b.v.cerrar()
+
+
+def test_descartar_mientras_piensa_y_nada_que_cambiar():
+    suelta = threading.Event()
+    b = probar(modelo=Traduce([('cavidad_aviso', '3')], espera=suelta))
+    b.hacer('configurar', texto='cavidades hasta 3')
+    assert b.e['config']['fase'] == 'pensando'
+    b.diseno.recalcular()          # seguir modelando no cancela la traducción
+    b.v.quiza_cambio()
+    b.atender()
+    assert b.e['config']['fase'] == 'pensando'
+    b.hacer('descartar_umbrales')
+    suelta.set()
+    time.sleep(0.1)
+    b.atender()
+    assert b.e['config'] is None and b.v.umbrales['relacion_max'] == 4
+    b.hacer('aceptar_umbrales')    # un clic tardío no aplica nada
+    assert b.v.ajustes == {}
+    c = configurar(b, 'cavidades hasta 1000', 'nada')   # el modelo dice 3, que no está en el texto
+    assert c['cambios'] == [] and c['rechazos'] == [] and c['efecto'] == ''
+    b.v.modelo = Traduce([('cavidad_aviso', '1000')])
+    assert 'fuera de lo posible' in configurar(b, 'cavidades hasta 1000', 'nada')['rechazos'][0]
+    b.hacer('configurar', texto='   ')
+    b.v.cerrar()
+
+
+def test_lo_guardado_se_revisa_al_arrancar():
+    b = probar(ajustes={'relacion_max': 3, 'relacion_agujero_max': 'mucho', 'otra': 1})
+    assert b.v.umbrales['relacion_max'] == 3 and b.v.umbrales['relacion_agujero_max'] == 4 and len(b.v.ajustes) == 1
+    b.diseno = None                # sin pieza abierta también se puede configurar
+    b.v.modelo = Traduce([('cavidad_aviso', '5')])
+    assert configurar(b, 'cavidades hasta 5', 'propuesta')['efecto'] == ''
     b.v.cerrar()
 
 
@@ -443,6 +543,8 @@ def test_el_addin_arranca_atiende_y_se_detiene():
         getattr(core, n).cast = lambda a: a
     app = core.Application.get.return_value
     app.reset_mock()
+    from tempfile import TemporaryDirectory
+    carpeta = TemporaryDirectory()
     app.activeDocument = None
     ui, manejadores = app.userInterface, {}
     ui.palettes.itemById.return_value = None
@@ -463,6 +565,7 @@ def test_el_addin_arranca_atiende_y_se_detiene():
     previos = {m: sys.modules[m] for m in list(sys.modules) if m.split('.')[0] in ('motor', 'agente', 'extractor', 'sesion')}
     try:
         spec.loader.exec_module(addin)
+        addin.AJUSTES = os.path.join(carpeta.name, 'ajustes.json')   # no toca los del usuario
         addin.run(None)
         assert not ui.messageBox.called, ui.messageBox.call_args
         ui.palettes.itemById.return_value = panel
@@ -474,6 +577,13 @@ def test_el_addin_arranca_atiende_y_se_detiene():
         manejadores['tarea'].notify(N(additionalInfo=''))
         assert panel.sendInfoToHTML.call_args[0][0] == 'estado'
         assert 'Abre un' in panel.sendInfoToHTML.call_args[0][1]
+
+        # Los umbrales cambiados se guardan por perfil y vuelven al arrancar; un archivo dañado no lo impide.
+        assert addin.leer_ajustes() == {}
+        addin._verificador._fijar({'relacion_max': 3})
+        addin.guardar_ajustes('otro_perfil', {'relacion_max': 5})
+        assert addin.leer_ajustes() == {'haas_referencia': {'relacion_max': 3}, 'otro_perfil': {'relacion_max': 5}}
+        assert addin.crear_verificador().umbrales['relacion_max'] == 3
 
         # Un ensayo: el comando corre el trabajo una sola vez, se cancela desde fuera y avisa al destruirse.
         paso, orden = [], N(activate=Evento(), executePreview=Evento(), destroy=Evento())
@@ -500,8 +610,12 @@ def test_el_addin_arranca_atiende_y_se_detiene():
 
         addin.stop(None)
         assert not app.log.called, app.log.call_args
+        with open(addin.AJUSTES, 'w') as f:
+            f.write('{ esto no es json')
+        assert addin.leer_ajustes() == {} and app.log.called
     finally:
         sys.modules.update(previos)
+        carpeta.cleanup()
 
 
 if __name__ == '__main__':

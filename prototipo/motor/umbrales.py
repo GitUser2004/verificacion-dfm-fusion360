@@ -4,6 +4,7 @@ El motor es quien acepta o rechaza un cambio; de dónde venga (el diseñador, el
 modelo de lenguaje, un archivo) no importa. Fuentes completas y su grado de
 confianza: docs/validacion_reglas.md, secciones 3 y 9.
 """
+import math
 from dataclasses import dataclass
 
 
@@ -19,7 +20,7 @@ class Umbral:
 
 
 UMBRALES = {
-    'relacion_max': Umbral('Cavidad: profundidad / ancho', 'aviso', 1, 10, (3, 5),
+    'relacion_max': Umbral('Cavidad: profundidad / ancho', 'aviso', 1.5, 10, (3, 5),
                            'Hubs 4, Xometry 3 a 5, SolidWorks 3'),
     'radio_por_profundidad': Umbral('Radio interno recomendado / profundidad', 'aviso', 1 / 20, 1, (1 / 5, 1 / 3),
                                     'Hubs 1/3, SendCutSend 1/5', True),
@@ -27,7 +28,7 @@ UMBRALES = {
                                            'CNCCookbook 1/6, SendCutSend 1/5', True),
     'fresa_por_radio_max': Umbral('Diámetro de fresa / radio interno', 'aviso', 1, 2, (1.5, 1.6),
                                   'Sandvik 1.5, Xometry y Weinberg 1.54, Autodesk 1.6'),
-    'relacion_agujero_max': Umbral('Agujero: profundidad / diámetro', 'aviso', 1, 20, (2.75, 4),
+    'relacion_agujero_max': Umbral('Agujero: profundidad / diámetro', 'aviso', 1.5, 20, (2.75, 4),
                                    'SolidWorks 2.75, NPTEL 3, Hubs y Xometry 4'),
     'relacion_agujero_limite': Umbral('Agujero: profundidad / diámetro', 'violacion', 2, 40, (8, 10),
                                       'SendCutSend 8, Hubs y CNCCookbook 10; hasta 40 con broca especial'),
@@ -47,12 +48,14 @@ def revisar_ajustes(base, ajustes):
     """(ajustes aceptados, [motivo de cada rechazo]). Sirve igual para una propuesta que para un archivo guardado."""
     buenos, rechazos = {}, []
     for clave, valor in ajustes.items():
-        if clave == 'fresas':
+        if clave != 'fresas' and clave not in UMBRALES:
+            rechazos.append('{}: no es un umbral configurable'.format(clave))
+        elif not _bien_formado(clave, valor):
+            rechazos.append('{}: el valor no se entiende'.format(clave))
+        elif clave == 'fresas':
             fresas = [f for f in valor if _fresa_valida(f, rechazos)]
             if fresas and len(fresas) == len(valor):
                 buenos['fresas'] = sorted(fresas, key=lambda f: f['diametro_mm'])
-        elif clave not in UMBRALES:
-            rechazos.append('{}: no es un umbral configurable'.format(clave))
         elif not UMBRALES[clave].minimo - 1e-9 <= valor <= UMBRALES[clave].maximo + 1e-9:
             m = UMBRALES[clave]
             rechazos.append('{} = {}: fuera de lo posible ({} a {})'.format(
@@ -60,6 +63,16 @@ def revisar_ajustes(base, ajustes):
         else:
             buenos[clave] = valor
     return {k: v for k, v in buenos.items() if not _igual(base[k], v)}, rechazos
+
+
+def _bien_formado(clave, valor):
+    """Los ajustes pueden venir de un archivo editado a mano."""
+    def numero(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    if clave != 'fresas':
+        return numero(valor)
+    return isinstance(valor, list) and all(
+        isinstance(f, dict) and numero(f.get('diametro_mm')) and numero(f.get('alcance_mm')) for f in valor)
 
 
 def _fresa_valida(f, rechazos):
@@ -82,9 +95,8 @@ def texto(clave, valor):
     if clave == 'fresas':
         return ', '.join('Ø{:g} (alcance {:g}{})'.format(f['diametro_mm'], f['alcance_mm'],
                                                         ' estimado' if f.get('estimado') else '') for f in valor)
-    inverso = 1 / valor
-    if UMBRALES[clave].fraccion and abs(inverso - round(inverso)) < 1e-6 and inverso > 1:
-        return '1/{:.0f}'.format(inverso)
+    if UMBRALES[clave].fraccion and 0 < valor < 1 and abs(1 / valor - round(1 / valor)) < 1e-6:
+        return '1/{:.0f}'.format(1 / valor)
     return '{:.4g}'.format(valor)
 
 

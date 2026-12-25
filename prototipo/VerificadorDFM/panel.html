@@ -7,7 +7,9 @@
   body { font: 13px/1.4 "Segoe UI", sans-serif; margin: 10px; background: #fff; color: #222; }
   button { font: inherit; padding: 4px 10px; border: 1px solid #bbb; border-radius: 3px; background: #f6f6f6; cursor: pointer; }
   button:hover { background: #e8f0fe; }
-  button:focus-visible, input:focus-visible { outline: 2px solid #0a62c9; outline-offset: 1px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2px solid #0a62c9; outline-offset: 1px; }
+  button:disabled { opacity: .55; cursor: default; }
   button.principal { background: #0a62c9; border-color: #0a62c9; color: #fff; }
   #barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #mensaje { margin: 8px 0; font-weight: 600; }
@@ -18,6 +20,14 @@
   .suave { color: #5a5a5a; font-size: 12px; }
   .botones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .consejo { margin-top: 6px; padding: 6px 8px; background: #f1f6fd; }
+  details { margin-top: 14px; border-top: 1px solid #ddd; padding-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; }
+  textarea { box-sizing: border-box; width: 100%; font: inherit; padding: 6px 8px; margin: 4px 0; border: 1px solid #bbb;
+             border-radius: 3px; resize: vertical; }
+  .umbral { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid #eee; }
+  .umbral b { text-align: right; white-space: nowrap; }
+  .umbral.fresas { display: block; }
+  .umbral.fresas b { white-space: normal; }
 </style>
 </head>
 <body>
@@ -29,6 +39,14 @@
 <div id="general"></div>
 <div id="lista"></div>
 <div id="pie" class="suave"></div>
+<details id="umbrales">
+  <summary>Umbrales</summary>
+  <label for="texto" class="suave">Escribe tu herramienta o tu criterio. Por ejemplo: «uso una fresa de 4 mm con 12 mm de alcance».</label>
+  <textarea id="texto" rows="2" maxlength="500"></textarea>
+  <button id="interpretar">Interpretar</button>
+  <div id="config" role="status"></div>
+  <div id="tabla"></div>
+</details>
 <script>
 const $ = id => document.getElementById(id);
 const enviar = (accion, datos) => adsk.fusionSendData(accion, JSON.stringify(datos || {}));
@@ -61,7 +79,50 @@ function pintarConsejo(e) {
   return caja;
 }
 
+const NIVEL = {violacion: 'límite', aviso: 'aviso'};
+
+function pintarConfig(e) {
+  const c = e.config, caja = nodo('div', 'consejo');
+  $('config').replaceChildren();
+  $('interpretar').disabled = !!c && c.fase === 'pensando';
+  if (!c) return;
+  if (c.fase === 'pensando') caja.append(nodo('div', '', 'Interpretando…'));
+  if (c.fase === 'nada') caja.append(nodo('div', '', 'No encontré ningún umbral que cambiar en ese texto.'));
+  (c.cambios || []).forEach(x => {
+    caja.append(nodo('div', '', x.nombre + (x.nivel ? ' (' + NIVEL[x.nivel] + ')' : '') + ': de ' + x.de + ' a ' + x.a));
+    if (x.nota) caja.append(nodo('div', 'suave', x.nota));
+  });
+  (c.dudas || []).forEach(d => caja.append(nodo('div', '', d)));
+  (c.rechazos || []).forEach(r => caja.append(nodo('div', 'suave', 'No lo tomé en cuenta: ' + r)));
+  if (c.fuente === 'respaldo') caja.append(nodo('div', 'suave', 'El modelo no respondió; leí el texto por palabras clave. Revísalo con más cuidado.'));
+  if (c.efecto) caja.append(nodo('div', '', c.efecto));
+  if (c.fase !== 'pensando') {
+    const fila = nodo('div', 'botones');
+    if (c.fase === 'propuesta') fila.append(boton('Usar estos umbrales', 'aceptar_umbrales', {}, 'principal'));
+    fila.append(boton(c.fase === 'propuesta' ? 'Descartar' : 'Cerrar', 'descartar_umbrales'));
+    caja.append(fila);
+  }
+  $('config').append(caja);
+}
+
+function pintarTabla(filas) {
+  $('tabla').replaceChildren(...filas.map(f => {
+    const fila = nodo('div', 'umbral' + (f.clave === 'fresas' ? ' fresas' : '')), izq = nodo('div');
+    izq.append(nodo('div', '', f.nombre + (f.clave === 'fresas' ? '' : ' (' + NIVEL[f.nivel] + ')')),
+               nodo('div', 'suave', f.cambiado ? 'Cambiado por ti. Fuente original: ' + f.respaldo : f.respaldo));
+    fila.append(izq, nodo('b', '', f.valor));
+    return fila;
+  }));
+  if (filas.some(f => f.cambiado)) {
+    const fila = nodo('div', 'botones');
+    fila.append(boton('Volver a los del perfil', 'restablecer_umbrales'));
+    $('tabla').append(fila);
+  }
+}
+
 function pintar(e) {
+  pintarConfig(e);
+  pintarTabla(e.umbrales);
   $('auto').checked = e.auto;
   $('mensaje').textContent = e.mensaje;
   $('general').replaceChildren();
@@ -101,6 +162,7 @@ window.fusionJavaScriptHandler = {
 };
 
 $('revisar').onclick = () => enviar('revisar');
+$('interpretar').onclick = () => { if ($('texto').value.trim()) enviar('configurar', {texto: $('texto').value}); };
 $('auto').onchange = ev => enviar('automatico', {activo: ev.target.checked});
 (function listo() {
   if (!window.adsk) { setTimeout(listo, 50); return; }

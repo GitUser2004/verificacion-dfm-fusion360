@@ -6,12 +6,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace as N
 
 from agente.asesor import asesorar
+from agente.configurador import EJEMPLOS, ESQUEMA, a_ajustes, configurar, numeros
 from agente.modelos import LMStudio, Modelo, Respaldo
-from agente.segundo_plano import AsesorEnSegundoPlano
+from agente.segundo_plano import EnSegundoPlano
 from demo_agente import evaluar_modelo, resumen
 from extractor import extraer
 from motor.catalogo import REGLAS, umbrales_fresado
 from motor.nucleo import evaluar
+from motor.umbrales import UMBRALES, comparar, con_ajustes, revisar_ajustes, tabla, texto
 
 U = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}]}})
 SANA = {'radios_internos': [], 'cavidades': [], 'agujeros': [], 'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}
@@ -62,6 +64,17 @@ def test_cavidad():
     assert ('alcance_herramienta', 'violacion') in cavidad(25, 30)     # la fresa llega a 19.99
     r = cavidad(26, 4)                                                 # no entra ninguna fresa
     assert ('ancho_ranura', 'violacion') in r and 'alcance_herramienta' not in dict(r)
+
+
+def test_con_varias_fresas_la_que_llega_puede_no_caber_en_la_esquina():
+    dos = con_ajustes(U, {'fresas': [{'diametro_mm': 2, 'alcance_mm': 6}, {'diametro_mm': 6, 'alcance_mm': 20}]})
+    def f(radio, fondo):
+        r = {'radio_mm': radio, 'profundidad_mm': fondo}
+        return [v.regla.id for v in evaluar(con(radios_internos=[r]), REGLAS, dos).violaciones if v.regla.nivel == 'violacion']
+    assert f(2, 15) == ['radio_limite', 'alcance_en_radio']   # en R2 solo entra la de 2, que llega a 6
+    assert f(3.5, 15) == []                                    # entra la de 6
+    assert 'alcance_en_radio' not in f(4, 30)                  # ninguna llega: lo dice alcance_herramienta
+    assert 'alcance_en_radio' not in f(0.5, 5)                 # ninguna cabe: lo dice radio_herramienta
 
 
 def test_agujero():
@@ -212,7 +225,7 @@ class Lento(Modelo):
     def __init__(self):
         self.empezo, self.soltar = threading.Event(), threading.Event()
 
-    def pedir(self, sistema, pedido, esquema):
+    def pedir(self, sistema, pedido, esquema, ejemplos=()):
         self.empezo.set()
         assert self.soltar.wait(5)
         return {'parametro': pedido['candidatos'][0]['parametro'], 'explicacion': ''}
@@ -220,12 +233,12 @@ class Lento(Modelo):
 
 def test_segundo_plano_no_bloquea_y_descarta_lo_viejo():
     modelo, llego, avisos = Lento(), threading.Event(), []
-    a = AsesorEnSegundoPlano(modelo, lambda v, r: (avisos.append((v, r['parametro'])), llego.set()))
+    a = EnSegundoPlano(lambda v, r: (avisos.append((v, r['parametro'])), llego.set()))
     inicio = time.perf_counter()
-    a.pedir({}, dos('viejo'))
+    a.pedir(lambda: asesorar(modelo, {}, dos('viejo')))
     assert modelo.empezo.wait(5)
-    a.pedir({}, dos('medio'))
-    ultima = a.pedir({}, dos('nuevo'))
+    a.pedir(lambda: asesorar(modelo, {}, dos('medio')))
+    ultima = a.pedir(lambda: asesorar(modelo, {}, dos('nuevo')))
     assert time.perf_counter() - inicio < 1 and not avisos   # el modelo sigue ocupado y nadie esperó
     modelo.soltar.set()
     assert llego.wait(5)
@@ -241,19 +254,103 @@ def test_segundo_plano_cancelar_y_aviso_que_falla():
         if len(avisos) == 1:
             raise RuntimeError('panel cerrado')
         llego.set()
-    a = AsesorEnSegundoPlano(modelo, avisar)
-    a.pedir({}, dos('cancelado'))
+    a = EnSegundoPlano(avisar)
+    a.pedir(lambda: asesorar(modelo, {}, dos('cancelado')))
     assert modelo.empezo.wait(5)
     a.cancelar()
     modelo.soltar.set()
-    a.pedir({}, dos('x'))
+    a.pedir(lambda: asesorar(modelo, {}, dos('x')))
     fin = time.time() + 5
     while not avisos and time.time() < fin:
         time.sleep(0.01)
-    a.pedir({}, dos('y'))
+    a.pedir(lambda: asesorar(modelo, {}, dos('y')))
     assert llego.wait(5)
     a.cerrar()
     assert avisos == ['x', 'y']
+
+
+def leer(texto, umbrales=(), accion='ninguna', fresas=()):
+    """Lo que el motor acepta cuando el modelo contesta eso para ese texto."""
+    lectura = {'umbrales': [{'umbral': u, 'numero': n} for u, n in umbrales],
+               'fresas': {'accion': accion, 'lista': [{'diametro': d, 'alcance': a} for d, a in fresas]}}
+    return a_ajustes(lectura, texto, U)
+
+
+def pares(ajustes):
+    return [(f['diametro_mm'], f['alcance_mm']) for f in ajustes['fresas']]
+
+
+def test_numeros_escritos_de_muchas_formas():
+    def v(t):
+        return [round(x * e, 4) for x, e in numeros(t)]
+    assert v('una fresa pequeña') == [] and v('tres fresas: 4, 6 y 10 mm') == [4, 6, 10]
+    assert v('3,5 veces') == [3.5] and v('un cuarto del fondo') == [0.25] and v('la quinta parte') == [0.2]
+    assert v('cinco veces el ancho') == [5] and v('25 % del fondo') == [0.25] and v('relación 6:1') == [6]
+    assert v('1 1/4 pulgadas') == [31.75] and v('media pulgada con 38 mm') == [12.7, 38]
+    assert v('de 1/8, 1/4 y 1/2 pulgada, 20 mm de alcance') == [3.175, 6.35, 12.7, 20]
+
+
+def test_un_umbral_inventado_no_pasa():
+    # el número no está en el texto
+    assert leer('Usa una fresa pequeña', accion='reemplazar', fresas=[('4', '')])[0] == {}
+    ajustes, rechazos, inventados = leer('Avisa en cavidades desde 3', [('cavidad_aviso', '3'), ('agujero_limite', '8')])
+    assert ajustes == {'relacion_max': 3} and not rechazos and inventados == ['agujero_limite = 8']
+    # el número está, el concepto no: 5 y 12 son de agujeros, no una fresa de 5
+    ajustes, _, inventados = leer('agujeros: aviso en 5, límite en 12', [('agujero_aviso', '5'), ('agujero_limite', '12')],
+                                  'agregar', [('5', '')])
+    assert ajustes == {'relacion_agujero_max': 5, 'relacion_agujero_limite': 12} and len(inventados) == 1
+
+
+def test_fuera_de_rango_se_rechaza_y_se_explica():
+    ajustes, rechazos, _ = leer('pon todas las cavidades y agujeros en 1000',
+                                [('cavidad_aviso', '1000'), ('agujero_limite', '1000')])
+    assert ajustes == {} and len(rechazos) == 2 and 'fuera de lo posible (1.5 a 10)' in rechazos[0]
+    assert leer('fresa de 500 mm', accion='reemplazar', fresas=[('500', '')])[0] == {}
+
+
+def test_fresas():
+    assert pares(leer('fresa de 1/4 de pulgada, 20 mm útiles', accion='reemplazar', fresas=[('1/4', '20')])[0]) == [(6.35, 20)]
+    ajustes, _, _ = leer('también una fresa de 3', accion='agregar', fresas=[('3', '')])
+    assert pares(ajustes) == [(3, 9), (6, 19.99)] and ajustes['fresas'][0]['estimado']   # 3 x D, y se dice
+    assert 'estimado en 3 veces' in comparar(U, ajustes)[0]['nota']
+    assert pares(leer('fresas de 4 y 6 mm', accion='reemplazar', fresas=[('4', ''), ('6', '')])[0]) == [(4, 12), (6, 19.99)]
+    ajustes, rechazos, _ = leer('ya no tengo la fresa de 6', accion='quitar', fresas=[('6', '')])
+    assert ajustes == {} and rechazos == ['Tiene que quedar al menos una fresa']
+    assert leer('sigo con la fresa de 6', accion='reemplazar', fresas=[('6', '')])[0] == {}   # nada que cambiar
+
+
+def test_configurar_con_modelo_y_sin_modelo():
+    r = configurar(Fijo({'umbrales': [], 'fresas': {'accion': 'reemplazar', 'lista': [
+        {'diametro': '6', 'alcance': '7'}, {'diametro': '2', 'alcance': '7'}]}}), 'una fresa de 6 y otra de 2 con alcance 7', U)
+    assert r['fuente'] == 'Fijo' and 'quedó en 2 fresas' in r['dudas'][0]
+    caido = configurar(Fijo(TimeoutError('sin red')), 'fresa de 4 mm con 12 mm de alcance', U)
+    assert caido['fuente'] == 'respaldo' and pares(caido['ajustes']) == [(4, 12)] and 'sin red' in caido['error']
+    raro = configurar(Fijo({'otra': 'cosa'}), 'avisa si la cavidad pasa de 3', U)   # no cumple el esquema
+    assert raro['fuente'] == 'respaldo' and raro['ajustes'] == {'relacion_max': 3}
+
+
+def test_los_ejemplos_del_modelo_pasan_las_mismas_validaciones():
+    for frase, respuesta in EJEMPLOS:
+        assert set(respuesta) == set(ESQUEMA['required'])
+        _, rechazos, inventados = a_ajustes(respuesta, frase, U)
+        assert not rechazos and not inventados, (frase, rechazos, inventados)
+
+
+def test_catalogo_de_umbrales():
+    assert set(UMBRALES) < set(U)
+    for clave, m in UMBRALES.items():
+        assert m.minimo <= m.fuentes[0] <= m.fuentes[1] <= m.maximo and m.respaldo
+        assert m.minimo <= U[clave] <= m.maximo
+    assert texto('radio_por_profundidad', 1 / 3) == '1/3' and texto('relacion_max', 3.5) == '3.5'
+    assert 'Las fuentes dan de 3 a 5' in comparar(U, {'relacion_max': 8})[0]['nota']
+    assert not comparar(U, {'relacion_max': 5})[0]['nota']
+    u = con_ajustes(U, {'fresas': [{'diametro_mm': 4, 'alcance_mm': 12}]})
+    assert u['radio_herr_mm'] == 2 and U['radio_herr_mm'] == 3
+    assert [f['clave'] for f in tabla(u, {'fresas'}) if f['cambiado']] == ['fresas'] and len(tabla(u)) == 7
+    buenos, rechazos = revisar_ajustes(U, {'relacion_max': 4, 'color': 1, 'relacion_agujero_max': 0})
+    assert buenos == {} and len(rechazos) == 2   # igual al vigente, desconocido y fuera de rango
+    malos = {'relacion_max': 'cuatro', 'relacion_agujero_max': float('nan'), 'fresas': [{'diametro_mm': 6}]}
+    assert revisar_ajustes(U, malos)[0] == {} and len(revisar_ajustes(U, malos)[1]) == 3   # archivo dañado
 
 
 def test_lmstudio_contra_servidor_falso():

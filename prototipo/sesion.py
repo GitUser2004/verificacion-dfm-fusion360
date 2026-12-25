@@ -21,10 +21,13 @@ import time
 from collections import deque
 from types import ModuleType, SimpleNamespace
 
-from agente.segundo_plano import AsesorEnSegundoPlano
+from agente.asesor import asesorar
+from agente.configurador import configurar
+from agente.segundo_plano import EnSegundoPlano
 from extractor import extraer
 from motor.catalogo import REGLAS
 from motor.nucleo import evaluar
+from motor.umbrales import comparar, con_ajustes, revisar_ajustes, tabla
 
 TEXTOS = {
     'radio_herramienta': 'Radio interno de {medido:g} mm: más cerrado que la fresa (R{umbral:g})',
@@ -32,9 +35,21 @@ TEXTOS = {
     'radio_recomendado': 'Radio interno de {medido:g} mm: más cerrado que lo recomendado',
     'ancho_ranura': 'Cavidad de {medido:g} mm de ancho: no entra ninguna fresa del perfil',
     'alcance_herramienta': 'Cavidad de {medido:g} mm de fondo: la fresa no llega',
+    'alcance_en_radio': 'Radio interno de {radio_mm:g} mm a {medido:g} mm de fondo: la fresa que cabe ahí no llega',
     'relacion_cavidad': 'Cavidad profunda: {profundidad_mm:g} mm de fondo por {ancho_mm:g} de ancho',
     'relacion_agujero': 'Agujero D{diametro_mm:g} x {profundidad_mm:g} mm: pide una broca especial',
     'relacion_agujero_recomendada': 'Agujero D{diametro_mm:g} x {profundidad_mm:g} mm: más hondo que lo recomendado',
+}
+CONSEJOS = {   # cuando no hay un parámetro que mover
+    'radio_herramienta': 'Cambia el radio en la operación que lo crea.',
+    'radio_limite': 'Agranda el radio o reduce el fondo.',
+    'radio_recomendado': 'Agranda el radio o reduce el fondo.',
+    'alcance_en_radio': 'Reduce el fondo, agranda el radio o usa una fresa más larga.',
+    'ancho_ranura': 'Agranda la ranura o usa una fresa más chica.',
+    'alcance_herramienta': 'Reduce el fondo o usa una fresa más larga.',
+    'relacion_cavidad': 'Reduce el fondo o agranda el ancho: depende de la función de la pieza.',
+    'relacion_agujero': 'Agranda el agujero, reduce su fondo o usa una broca especial.',
+    'relacion_agujero_recomendada': 'Agranda el agujero o reduce su fondo.',
 }
 TOPOLOGIA = {
     'sin_cuerpo': ('No hay un cuerpo sólido en el componente raíz', 'El verificador revisa un solo cuerpo, en la raíz.'),
@@ -103,18 +118,31 @@ def contar(n, uno, varios):
     return '{} {}'.format(n, uno if n == 1 else varios)
 
 
+def cuenta(res):
+    graves = sum(v.regla.nivel == 'violacion' for v in res.violaciones)
+    return '{}, {}'.format(contar(graves, 'violación', 'violaciones'),
+                           contar(len(res.violaciones) - graves, 'aviso', 'avisos')) \
+        if res.violaciones else 'Ninguna regla violada'
+
+
 class Verificador:
     def __init__(self, c, umbrales, modelo, obtener_diseno, pintar, despertar, libre=lambda: True,
-                 eje=(0, 0, 1), pausa_ms=1500, reglas=REGLAS, extraer=extraer, ensayar=directo):
-        self.c, self.umbrales, self.reglas, self.eje = c, umbrales, reglas, eje
+                 eje=(0, 0, 1), pausa_ms=1500, reglas=REGLAS, extraer=extraer, ensayar=directo,
+                 ajustes=None, guardar=lambda ajustes: None):
+        self.c, self.reglas, self.eje, self.modelo, self.guardar = c, reglas, eje, modelo, guardar
+        self.base, self.ajustes = umbrales, revisar_ajustes(umbrales, ajustes or {})[0]   # el archivo también se revisa
+        self.umbrales = con_ajustes(umbrales, self.ajustes)
         self.obtener_diseno, self.pintar, self.despertar, self.libre = obtener_diseno, pintar, despertar, libre
         self.pausa_ms, self.extraer, self.ensayar, self._ensayo = pausa_ms, extraer, ensayar, None
-        self.asesor = AsesorEnSegundoPlano(modelo, lambda v, r: self.encolar('consejo', version=v, respuesta=r))
+        self.asesor = EnSegundoPlano(lambda v, r: self.encolar('consejo', version=v, respuesta=r))
+        self.traductor = EnSegundoPlano(lambda v, r: self.encolar('umbrales', version=v, respuesta=r))
+        self._lectura, self._propuestos = None, {}
         self._cola, self._atendiendo, self._firma = deque(), False, None
         self._violaciones, self._tokens, self._filas, self._pedido = [], [], [], None
         self._reversible = None
         self.estado = {'revision': 0, 'documento': None, 'mensaje': 'Sin revisar', 'items': [], 'no_medido': [],
-                       'ms': None, 'auto': True, 'consejo': None, 'reversible': None}
+                       'ms': None, 'auto': True, 'consejo': None, 'reversible': None,
+                       'umbrales': tabla(self.umbrales, self.ajustes), 'config': None}
 
     # ------------------------------------------------------------- entradas
 
@@ -158,6 +186,7 @@ class Verificador:
     def cerrar(self):
         self._cola.clear()
         self.asesor.cerrar()
+        self.traductor.cerrar()
 
     # ------------------------------------------------------------- revisión
 
@@ -206,11 +235,18 @@ class Verificador:
         tokens = {f.tempId: f.entityToken for b in d.rootComponent.bRepBodies for f in b.faces} \
             if self._violaciones else {}
         self._tokens = [[tokens[i] for v in g for i in v.hallazgo.caras if i in tokens] for g in grupos]
+        try:
+            origen = self.c.origen_de_caras(d)[0] if res.violaciones else {}
+        except Exception:
+            origen = {}   # sin historial no hay operación de origen
+        items = []
+        for g, t in zip(grupos, self._tokens):
+            nombres = [n for v in g for i in v.hallazgo.caras for n in origen.get(i, ())]
+            item = dict(self._item(g[0]), veces=len(g), caras=len(t))
+            item['operacion'] = item['operacion'] or ', '.join(dict.fromkeys(nombres)) or None
+            items.append(item)
         ms = round((time.perf_counter() - inicio) * 1000)
-        graves = sum(v.regla.nivel == 'violacion' for v in res.violaciones)
-        mensaje = '{}, {}'.format(contar(graves, 'violación', 'violaciones'),
-                                 contar(len(res.violaciones) - graves, 'aviso', 'avisos')) \
-            if res.violaciones else 'Ninguna regla violada'
+        mensaje = cuenta(res)
         if res.fallos:
             mensaje += '. No corrieron: ' + ', '.join(r for r, _ in res.fallos)
         if res.omitidas:
@@ -219,7 +255,7 @@ class Verificador:
             e['auto'] = False
             mensaje += '. Tardó {} ms: pasé a revisión manual'.format(ms)
         e.update(documento=d.parentDocument.name, ms=ms, mensaje=mensaje, no_medido=ctx.get('no_medido', []),
-                 items=[dict(self._item(g[0]), veces=len(g), caras=len(t)) for g, t in zip(grupos, self._tokens)])
+                 items=items)
 
     def _item(self, v):
         r = v.resumen()
@@ -245,6 +281,53 @@ class Verificador:
         self.estado['auto'] = bool(activo)
         if activo:
             self._revisar()
+
+    # -------------------------------------------------------------- umbrales
+
+    def _configurar(self, texto):
+        """Lo que escribió el diseñador, a traducir en segundo plano. No cambia nada todavía."""
+        texto = texto.strip()[:500]
+        if not texto:
+            return
+        self.estado['config'] = {'fase': 'pensando', 'texto': texto}
+        vigentes = self.umbrales
+        self._lectura = self.traductor.pedir(lambda: configurar(self.modelo, texto, vigentes))
+
+    def _umbrales(self, version, respuesta):
+        """Llegó la traducción, ya revisada por el motor: se muestra con su efecto y se espera la aprobación."""
+        config = self.estado['config']
+        if version != self._lectura or not config:
+            return
+        self._lectura, self._propuestos = None, respuesta['ajustes']
+        config.update(fase='propuesta' if self._propuestos else 'nada', rechazos=respuesta['rechazos'],
+                      dudas=respuesta['dudas'], fuente=respuesta['fuente'],
+                      cambios=comparar(self.umbrales, self._propuestos), efecto='')
+        d = self.obtener_diseno()
+        if self._propuestos and d:
+            ctx, antes = self._evaluar(d)
+            despues = evaluar(ctx, self.reglas, con_ajustes(self.umbrales, self._propuestos))
+            a, b = ('ninguna alerta' if not r.violaciones else cuenta(r).replace(', ', ' y ') for r in (antes, despues))
+            config['efecto'] = 'En esta pieza no cambia nada.' if a == b else 'En esta pieza: de {} a {}.'.format(a, b)
+
+    def _aceptar_umbrales(self):
+        config = self.estado['config']
+        if config and config['fase'] == 'propuesta':
+            self._fijar(dict(self.ajustes, **self._propuestos))
+
+    def _descartar_umbrales(self):
+        self.traductor.cancelar()
+        self._lectura, self._propuestos, self.estado['config'] = None, {}, None
+
+    def _restablecer_umbrales(self):
+        self._fijar({})
+
+    def _fijar(self, ajustes):
+        self._descartar_umbrales()
+        self.ajustes = revisar_ajustes(self.base, ajustes)[0]   # lo que volvió al valor del perfil deja de ser ajuste
+        self.umbrales = con_ajustes(self.base, self.ajustes)
+        self.estado['umbrales'] = tabla(self.umbrales, self.ajustes)
+        self._revisar()
+        self.guardar(self.ajustes)
 
     # --------------------------------------------------------------- consejo
 
@@ -332,15 +415,15 @@ class Verificador:
                                'valor': p.expression, 'comentario': p.comment, 'cambio_por_1pct': f['por_1pct']})
         nombres = [c['parametro'] for c in candidatos]
         consejo.update(fase='pensando', candidatos=nombres, texto='Eligiendo entre: ' + ', '.join(nombres))
-        self._pedido = self.asesor.pedir(dict(v.resumen(), que_pasa=self._item(v)['texto']), candidatos)
+        violacion = dict(v.resumen(), que_pasa=self._item(v)['texto'])
+        self._pedido = self.asesor.pedir(lambda: asesorar(self.modelo, violacion, candidatos))
 
     def _consejo_fijo(self, v):
         if v.regla.id == 'topologia':
             return TOPOLOGIA[v.hallazgo.extra['tipo']][1]
         if v.hallazgo.medido == 0:
             return 'Agrega un redondeo de al menos R{:.3g} mm en esa arista.'.format(self._objetivo(v))
-        return {'corregir': 'Cambia el radio en la operación que lo crea.',
-                'elegir': 'Reduce el fondo o agranda el ancho: depende de la función de la pieza.'}[v.regla.respuesta]
+        return CONSEJOS[v.regla.id]
 
     def _sensibilidad(self, d, violacion):
         """Parámetros que acercan la medida a su límite, el más influyente primero."""

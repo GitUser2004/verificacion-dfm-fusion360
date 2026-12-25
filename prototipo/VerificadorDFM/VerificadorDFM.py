@@ -5,7 +5,8 @@ que tiene toda la lógica y se prueba sin Fusion. Necesita la carpeta del
 proyecto completa (usa demos/comun.py, demos/procesos.py y perfiles/).
 
 Arranque: Shift+S > Add-Ins > "+" > elegir esta carpeta > Run.
-Opciones: config.json (perfil, modelo, eje de herramienta, pausa_ms).
+Opciones: config.json (perfil, modelo, eje de herramienta, pausa_ms). Los umbrales
+que el diseñador cambia desde el panel quedan en ajustes.json, por perfil.
 """
 import json
 import os
@@ -22,6 +23,7 @@ ID_BARRA = 'SolidScriptsAddinsPanel'
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PROTOTIPO = os.path.dirname(AQUI)
 PROYECTO = os.path.dirname(PROTOTIPO)
+AJUSTES = os.path.join(AQUI, 'ajustes.json')
 
 _app = _ui = _verificador = None
 _manejadores = []  # Fusion solo guarda referencias débiles
@@ -98,6 +100,25 @@ def tarea_pedida(args):
         _verificador.atender()
 
 
+def leer_ajustes():
+    """{perfil: {umbral: valor}}. Un archivo dañado no impide arrancar: se avisa y se usa el perfil."""
+    try:
+        with open(AJUSTES, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+    except ValueError:
+        _app.log('[{}] {} no se pudo leer; uso los umbrales del perfil'.format(NOMBRE, AJUSTES))
+        return {}
+
+
+def guardar_ajustes(perfil, ajustes):
+    todos = dict(leer_ajustes(), **{perfil: ajustes})
+    with open(AJUSTES + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(todos, f, ensure_ascii=False, indent=2)
+    os.replace(AJUSTES + '.tmp', AJUSTES)
+
+
 def crear_verificador():
     if PROTOTIPO not in sys.path:
         sys.path.insert(0, PROTOTIPO)
@@ -114,7 +135,9 @@ def crear_verificador():
     return Verificador(cargar_comun(os.path.join(PROYECTO, 'demos')), umbrales, crear(config['modelo']),
                        obtener_diseno, pintar, despertar=lambda: _app.fireCustomEvent(ID_EVENTO),
                        libre=lambda: _ui.activeCommand == 'SelectCommand',
-                       eje=config['eje'], pausa_ms=config['pausa_ms'], ensayar=ensayar)
+                       eje=config['eje'], pausa_ms=config['pausa_ms'], ensayar=ensayar,
+                       ajustes=leer_ajustes().get(config['perfil']),
+                       guardar=lambda ajustes: guardar_ajustes(config['perfil'], ajustes))
 
 
 def senalar(tokens):
@@ -146,7 +169,8 @@ def desde_html(args):
     datos = json.loads(mensaje.data) if mensaje.data else {}
     if mensaje.action == 'senalar':
         senalar(_verificador.tokens(**datos))
-    elif mensaje.action in ('revisar', 'automatico', 'aconsejar', 'aplicar', 'revertir'):
+    elif mensaje.action in ('revisar', 'automatico', 'aconsejar', 'aplicar', 'revertir', 'configurar',
+                            'aceptar_umbrales', 'descartar_umbrales', 'restablecer_umbrales'):
         _verificador.encolar(mensaje.action, **datos)
 
 

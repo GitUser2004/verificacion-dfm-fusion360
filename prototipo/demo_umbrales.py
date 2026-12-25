@@ -2,7 +2,7 @@
 
     python demo_umbrales.py                                  # lectura simple, sin modelo
     python demo_umbrales.py lmstudio:<modelo>@<puerto>       # frases de desarrollo
-    python demo_umbrales.py lmstudio:<modelo>@<puerto> prueba   # las reservadas: solo para medir
+    python demo_umbrales.py lmstudio:<modelo>@<puerto> prueba_2   # reservadas: solo para medir
     ... razonar                                              # con razonamiento (LM Studio)
 
 Se compara el estado final de los umbrales, después de las validaciones del
@@ -11,13 +11,15 @@ motor, con el esperado:
   incompleta   todo lo que propone es correcto, pero falta algo
   equivocada   propone al menos un cambio que no se pidió: es lo que el
                diseñador tendría que notar antes de aprobar
+'sin protección' es la nota que tendría la misma respuesta del modelo si el
+motor la aceptara tal cual, sin revisar el texto ni los rangos.
 """
 import json
 import os
 import sys
 import time
 
-from agente.configurador import a_ajustes, configurar, leer_sin_modelo
+from agente.configurador import CLAVES, a_ajustes, configurar, leer_sin_modelo, numeros
 from agente.modelos import crear
 from motor.umbrales import ALCANCE_ESTIMADO, con_ajustes, texto
 
@@ -52,6 +54,27 @@ def calificar(obtenido, meta):
     return 'incompleta' if all(obtenido[k] == meta[k] for k in cambios) else 'equivocada'
 
 
+def sin_proteccion(lectura, frase):
+    """La respuesta del modelo aplicada tal cual (las pulgadas sí se convierten: eso no es una protección)."""
+    escalas = dict(numeros(frase))
+
+    def n(x):
+        hallados = numeros(x, sueltos=True)
+        return round(hallados[0][0] * escalas.get(hallados[0][0], 1.0), 4) if hallados else None
+    ajustes = {CLAVES[c['umbral']]: n(c['numero']) for c in lectura['umbrales'] if n(c['numero'])}
+    f = lectura['fresas']
+    lista = [(n(x['diametro']), n(x['alcance'])) for x in f['lista'] if n(x['diametro'])]
+    if f['accion'] == 'quitar':
+        fresas = [y for y in BASE['fresas'] if y['diametro_mm'] not in [d for d, _ in lista]]
+    elif f['accion'] in ('agregar', 'reemplazar') and lista:
+        fresas = (BASE['fresas'] if f['accion'] == 'agregar' else []) + [
+            {'diametro_mm': d, 'alcance_mm': a or (FRESA['alcance_mm'] if d == 6 else round(d * ALCANCE_ESTIMADO, 2))}
+            for d, a in lista]
+    else:
+        fresas = None
+    return con_ajustes(BASE, dict(ajustes, **({'fresas': fresas} if fresas else {})))
+
+
 def medir(leer, casos):
     filas = []
     for c in casos:
@@ -59,19 +82,22 @@ def medir(leer, casos):
         r = leer(c['texto'])
         final = con_ajustes(BASE, r['ajustes'])
         filas.append(dict(r, texto=c['texto'], nota=calificar(estado(final), esperado(c)),
+                          cruda=calificar(estado(sin_proteccion(r['lectura'], c['texto'])), esperado(c)),
                           s=round(time.perf_counter() - inicio, 2)))
     return filas
 
 
 def sin_modelo(t):
-    ajustes, rechazos = a_ajustes(leer_sin_modelo(t), t, BASE)
-    return {'ajustes': ajustes, 'rechazos': rechazos, 'fuente': 'sin modelo'}
+    lectura = leer_sin_modelo(t)
+    ajustes, rechazos, inventados = a_ajustes(lectura, t, BASE)
+    return {'ajustes': ajustes, 'rechazos': rechazos, 'inventados': inventados, 'lectura': lectura, 'fuente': 'sin modelo'}
 
 
 def resumen(filas):
-    notas = [f['nota'] for f in filas]
-    return {'frases': len(filas), **{n: notas.count(n) for n in ('exacta', 'incompleta', 'equivocada')},
-            'frenadas_por_el_motor': sum(bool(f['rechazos']) for f in filas),
+    def notas(campo):
+        return {n: sum(f[campo] == n for f in filas) for n in ('exacta', 'incompleta', 'equivocada')}
+    return {'frases': len(filas), **notas('nota'), 'sin_proteccion': notas('cruda'),
+            'con_algo_inventado': sum(bool(f['inventados']) for f in filas),
             'cayeron_en_respaldo': sum(f['fuente'] == 'respaldo' for f in filas),
             's_media': round(sum(f['s'] for f in filas) / len(filas), 2), 's_max': max(f['s'] for f in filas)}
 
@@ -84,8 +110,9 @@ def cargar(grupo):
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     args = sys.argv[1:]
-    grupo = 'prueba' if 'prueba' in args else 'desarrollo'
-    nombre = next((a for a in args if a not in ('prueba', 'razonar')), None)
+    grupos = ('desarrollo', 'prueba', 'prueba_2')
+    grupo = next((a for a in args if a in grupos), 'desarrollo')
+    nombre = next((a for a in args if a not in grupos + ('razonar',)), None)
     if nombre:
         modelo = crear(nombre)
         modelo.razonar = 'razonar' in args
@@ -95,10 +122,13 @@ if __name__ == '__main__':
     filas = medir(leer, cargar(grupo))
     for f in filas:
         print('{:10} {:5} {}'.format(f['nota'], f['s'], f['texto']), flush=True)
-        if f['ajustes'] or f['rechazos'] or f['nota'] != 'exacta':
-            print('                 -> {}{}'.format(
+        if f['ajustes'] or f['rechazos'] or f['inventados'] or f['nota'] != 'exacta':
+            print('                 -> {}{}{}'.format(
                 '; '.join('{} = {}'.format(k, texto(k, v)) for k, v in f['ajustes'].items()) or 'sin cambios',
-                '  | rechazado: ' + '; '.join(f['rechazos']) if f['rechazos'] else ''))
+                '  | rechazado: ' + '; '.join(f['rechazos']) if f['rechazos'] else '',
+                '  | inventado: ' + '; '.join(f['inventados']) if f['inventados'] else ''))
+        for duda in f.get('dudas', ()):
+            print('                 duda:', duda)
         if f.get('error'):
             print('                 error:', f['error'][:200])
     print(nombre or 'sin modelo', grupo, resumen(filas))

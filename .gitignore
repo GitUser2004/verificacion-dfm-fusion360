@@ -7,3 +7,6 @@ __pycache__/
 *.zip
 
 # Los manuales de Haas (PDF) no se publican: ver docs/manuales/.gitignore
+
+# Umbrales que cada diseñador cambia desde el panel del add-in
+ajustes.json
