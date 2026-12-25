@@ -88,7 +88,7 @@ el add-in con su panel, sus eventos y el Nemotron. Lo que se midió:
 | Cuatro parámetros rotos en el soporte (demo 18) | 4 de 4 detectados y corregidos; al revertir, la misma huella en los 4 |
 | Ctrl+Z después de aconsejar y aplicar, en el add-in | El primero quita la corrección; el segundo ya es el último cambio del diseñador |
 | Probar valores en el eje de la demo 09 (demo 19) | La pieza vuelve idéntica; cambiando y devolviendo el parámetro, no |
-| Revisar una pieza de unas 20 caras | 17 a 51 ms |
+| Revisar una pieza de unas 20 caras | 17 a 58 ms |
 | Saber si algo cambió, tras cada comando | 0.2 ms |
 | Aconsejar y calcular el valor con 8 parámetros, sin el modelo | 0.9 a 1.1 s |
 | Extraer en piezas de NIST de 247, 405 y 493 caras | 0.46, 0.85 y 2.5 s |
