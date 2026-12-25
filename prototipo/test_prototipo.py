@@ -15,6 +15,7 @@ from extractor import extraer
 from motor.catalogo import REGLAS, umbrales_fresado
 from motor.nucleo import evaluar
 from motor.umbrales import UMBRALES, comparar, con_ajustes, revisar_ajustes, tabla, texto
+from pasajeros import aviso, seguir, vida
 
 U = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}]}})
 SANA = {'radios_internos': [], 'cavidades': [], 'agujeros': [], 'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}
@@ -415,6 +416,52 @@ def test_diferencia_entre_modelos_no_es_azar():
     assert azar([1, 0, 1], [1, 0, 1]) == 1 and azar([1, 0], [0, 1]) == 1   # iguales, o se compensan
     assert azar([1] * 5, [0] * 5) == azar([0] * 5, [1] * 5) == 0.0625     # 5 a 0: todavía puede ser suerte
     assert azar([1] * 9 + [0], [0] * 9 + [1]) < 0.05
+
+
+def esquina(x, radio=0.0, y=0.0):
+    """El aviso que da el motor por una esquina interna en (x, y), de una caja de 18 mm de fondo."""
+    ctx = con(radios_internos=[{'radio_mm': radio, 'profundidad_mm': 18, 'donde': (x, y, -9)}])
+    return [aviso(v) for v in evaluar(ctx, REGLAS, U).violaciones]
+
+
+def honda(centro):
+    ctx = con(cavidades=[{'operacion': 'Ranura', 'profundidad_mm': 19, 'ancho_mm': 4.5, 'donde': centro}])
+    return [aviso(v) for v in evaluar(ctx, REGLAS, U).violaciones if v.regla.id == 'relacion_cavidad']
+
+
+def pasos_de(avisos):
+    return [(a['reglas'], a['desde'], a['hasta']) for a in avisos]
+
+
+def test_aviso_que_se_va_solo_y_aviso_que_queda():
+    assert pasos_de(seguir([[], esquina(0), esquina(0), []])) == [(['radio_herramienta'], 1, 3)]
+    assert pasos_de(seguir([[], esquina(0), esquina(0)])) == [(['radio_herramienta'], 1, None)]
+
+
+def test_un_redondeo_demasiado_chico_no_es_un_aviso_que_se_fue():
+    # La esquina viva pasa a R1 y después a R4: el punto se corre y cambia la regla, pero el lugar sigue mal.
+    r = seguir([esquina(0), esquina(0.4, 1.0, 0.4), esquina(1.7, 4.0, 1.7), []])
+    assert pasos_de(r) == [(['radio_herramienta', 'radio_recomendado'], 0, 3)]
+
+
+def test_entre_dos_esquinas_cercanas_se_va_la_corregida():
+    r = seguir([esquina(0) + esquina(4), esquina(4)])
+    assert [(a['donde'][0], a['hasta']) for a in r] == [(0, 1), (4, None)]
+
+
+def test_otra_esquina_lejos_es_otro_aviso():
+    assert pasos_de(seguir([esquina(0), esquina(30)])) == [(['radio_herramienta'], 0, 1), (['radio_herramienta'], 1, None)]
+
+
+def test_la_cavidad_se_reconoce_por_su_operacion_aunque_cambie_de_centro():
+    assert pasos_de(seguir([honda((0, 0, 0)), honda((40, 0, 0))])) == [(['relacion_cavidad'], 0, None)]
+
+
+def test_la_vida_de_un_aviso_se_cuenta_en_operaciones_y_no_en_bocetos():
+    es_operacion = [False, False, True, False, True, True]   # paso 0 (vacío), boceto, extrusión, boceto, corte, redondeo
+    a, b = seguir([[], [], esquina(0), esquina(0), esquina(0) + esquina(30), []])
+    assert (vida(a, es_operacion), vida(b, es_operacion)) == (2, 1)
+    assert vida(seguir([esquina(0)])[0], [True]) is None     # no se fue
 
 
 if __name__ == '__main__':
