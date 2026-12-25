@@ -1,38 +1,48 @@
 {
-  "id": "20261224_213353_02191b",
+  "id": "20261224_215600_555291",
   "ok": true,
   "result": {
     "resumen": [
       "== r_caja = 1 mm (radio_herramienta)",
       "   sana: Ninguna regla violada",
       "   rota: [['radio_herramienta', 'violacion', 'Radio interno de 1 mm: más cerrado que la fresa (R3)', 4, 4]]",
-      "   consejo: {'i': 0, 'fase': 'propuesta', 'texto': 'Cambiar r_caja de 1 mm a 3.2 mm', 'candidatos': ['r_caja'], 'parametro': 'r_caja', 'de': '1 mm', 'a': '3.2 mm', 'avisos': ['radio_recomendado'], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
+      "   consejo: {'i': 0, 'fase': 'propuesta', 'texto': 'Cambiar r_caja de 1 mm a 3.2 mm', 'ms_pruebas': 1050, 'candidatos': ['r_caja'], 'parametro': 'r_caja', 'de': '1 mm', 'a': '3.2 mm', 'avisos': ['radio_recomendado'], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
       "   mensaje: 4 violaciones, 0 avisos",
       "   intacta_tras_aconsejar: True",
       "   aplicada: ['aplicada', 'r_caja quedó en 3.2 mm. Verificado.', '0 violaciones, 4 avisos', ['radio_recomendado']]",
       "   revertida: Revertido. 4 violaciones, 0 avisos",
       "   intacta_tras_revertir: True",
-      "   ms: {'revisar': 36.471, 'quiza_cambio': 0.116, 'aconsejar': 139.664, 'proponer': 238.546, 'aplicar': 121.397, 'revertir': 71.047}",
+      "   ms: {'revisar': 57.737, 'quiza_cambio': 0.124, 'aconsejar': 783.598, 'proponer': 274.187, 'aplicar': 169.438, 'revertir': 64.024}",
       "== d_agujero = 1.5 mm (relacion_agujero)",
       "   sana: Ninguna regla violada",
       "   rota: [['relacion_agujero', 'violacion', 'Agujero D1.5 x 20 mm: pide una broca especial', 4, 4]]",
-      "   consejo: {'i': 0, 'fase': 'propuesta', 'texto': 'Cambiar d_agujero de 1.5 mm a 2.1 mm', 'candidatos': ['d_agujero'], 'parametro': 'd_agujero', 'de': '1.5 mm', 'a': '2.1 mm', 'avisos': ['relacion_agujero_recomendada'], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
+      "   consejo: {'i': 0, 'fase': 'propuesta', 'texto': 'Cambiar d_agujero de 1.5 mm a 2.1 mm', 'ms_pruebas': 1051, 'candidatos': ['d_agujero'], 'parametro': 'd_agujero', 'de': '1.5 mm', 'a': '2.1 mm', 'avisos': ['relacion_agujero_recomendada'], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
       "   mensaje: 4 violaciones, 0 avisos",
       "   intacta_tras_aconsejar: True",
       "   aplicada: ['aplicada', 'd_agujero quedó en 2.1 mm. Verificado.', '0 violaciones, 4 avisos', ['relacion_agujero_recomendada']]",
       "   revertida: Revertido. 4 violaciones, 0 avisos",
       "   intacta_tras_revertir: True",
-      "   ms: {'revisar': 36.9, 'quiza_cambio': 0.118, 'aconsejar': 383.405, 'proponer': 268.215, 'aplicar': 137.102, 'revertir': 52.668}",
+      "   ms: {'revisar': 22.816, 'quiza_cambio': 0.132, 'aconsejar': 783.32, 'proponer': 271.66, 'aplicar': 103.324, 'revertir': 57.832}",
       "== caja_y = 5 mm (ancho_ranura)",
       "   sana: Ninguna regla violada",
       "   rota: [['radio_herramienta', 'violacion', 'Esquina interna viva: una fresa siempre deja radio', 2, 4], ['ancho_ranura', 'violacion', 'Cavidad de 5 mm de ancho: no entra ninguna fresa del perfil', 1, 2]]",
-      "   consejo: {'i': 1, 'fase': 'propuesta', 'texto': 'Cambiar caja_y de 5 mm a 6.30 mm', 'candidatos': ['caja_y'], 'parametro': 'caja_y', 'de': '5 mm', 'a': '6.30 mm', 'avisos': [], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
+      "   consejo: {'i': 1, 'fase': 'propuesta', 'texto': 'Cambiar caja_y de 5 mm a 6.30 mm', 'ms_pruebas': 886, 'candidatos': ['caja_y'], 'parametro': 'caja_y', 'de': '5 mm', 'a': '6.30 mm', 'avisos': [], 'fuente': 'motor', 'explicacion': 'Es el único parámetro que mueve esta medida.'}",
       "   mensaje: 3 violaciones, 0 avisos",
       "   intacta_tras_aconsejar: True",
       "   aplicada: ['aplicada', 'caja_y quedó en 6.30 mm. Verificado.', '2 violaciones, 0 avisos', ['radio_herramienta']]",
       "   revertida: Revertido. 3 violaciones, 0 avisos",
       "   intacta_tras_revertir: True",
-      "   ms: {'revisar': 23.062, 'quiza_cambio': 0.116, 'aconsejar': 468.026, 'proponer': 170.528, 'aplicar': 158.835, 'revertir': 62.649}"
+      "   ms: {'revisar': 23.624, 'quiza_cambio': 0.142, 'aconsejar': 767.495, 'proponer': 122.178, 'aplicar': 111.969, 'revertir': 120.15}",
+      "== caja_prof = 19 mm (radio_recomendado)",
+      "   sana: Ninguna regla violada",
+      "   rota: [['radio_recomendado', 'aviso', 'Radio interno de 4 mm: se recomienda un tercio del fondo', 4, 4]]",
+      "   consejo: {'i': 0, 'fase': 'propuesta', 'texto': 'Cambiar caja_prof de 19 mm a 11 mm', 'ms_pruebas': 1142, 'candidatos': ['caja_prof', 'r_caja'], 'parametro': 'caja_prof', 'de': '19 mm', 'a': '11 mm', 'avisos': [], 'fuente': 'Respaldo', 'explicacion': 'Es el parámetro que más mueve esta medida.'}",
+      "   mensaje: 0 violaciones, 4 avisos",
+      "   intacta_tras_aconsejar: True",
+      "   aplicada: ['aplicada', 'caja_prof quedó en 11 mm. Verificado.', 'Ninguna regla violada', []]",
+      "   revertida: Revertido. 0 violaciones, 4 avisos",
+      "   intacta_tras_revertir: True",
+      "   ms: {'revisar': 30.432, 'quiza_cambio': 0.134, 'aconsejar': 891.293, 'proponer': 254.147, 'aplicar': 131.273, 'revertir': 61.467}"
     ],
     "casos": [
       {
@@ -54,6 +64,7 @@
           "i": 0,
           "fase": "propuesta",
           "texto": "Cambiar r_caja de 1 mm a 3.2 mm",
+          "ms_pruebas": 1050,
           "candidatos": [
             "r_caja"
           ],
@@ -79,12 +90,12 @@
         "revertida": "Revertido. 4 violaciones, 0 avisos",
         "intacta_tras_revertir": true,
         "ms": {
-          "revisar": 36.471,
-          "quiza_cambio": 0.116,
-          "aconsejar": 139.664,
-          "proponer": 238.546,
-          "aplicar": 121.397,
-          "revertir": 71.047
+          "revisar": 57.737,
+          "quiza_cambio": 0.124,
+          "aconsejar": 783.598,
+          "proponer": 274.187,
+          "aplicar": 169.438,
+          "revertir": 64.024
         }
       },
       {
@@ -106,6 +117,7 @@
           "i": 0,
           "fase": "propuesta",
           "texto": "Cambiar d_agujero de 1.5 mm a 2.1 mm",
+          "ms_pruebas": 1051,
           "candidatos": [
             "d_agujero"
           ],
@@ -131,12 +143,12 @@
         "revertida": "Revertido. 4 violaciones, 0 avisos",
         "intacta_tras_revertir": true,
         "ms": {
-          "revisar": 36.9,
-          "quiza_cambio": 0.118,
-          "aconsejar": 383.405,
-          "proponer": 268.215,
-          "aplicar": 137.102,
-          "revertir": 52.668
+          "revisar": 22.816,
+          "quiza_cambio": 0.132,
+          "aconsejar": 783.32,
+          "proponer": 271.66,
+          "aplicar": 103.324,
+          "revertir": 57.832
         }
       },
       {
@@ -165,6 +177,7 @@
           "i": 1,
           "fase": "propuesta",
           "texto": "Cambiar caja_y de 5 mm a 6.30 mm",
+          "ms_pruebas": 886,
           "candidatos": [
             "caja_y"
           ],
@@ -188,17 +201,67 @@
         "revertida": "Revertido. 3 violaciones, 0 avisos",
         "intacta_tras_revertir": true,
         "ms": {
-          "revisar": 23.062,
-          "quiza_cambio": 0.116,
-          "aconsejar": 468.026,
-          "proponer": 170.528,
-          "aplicar": 158.835,
-          "revertir": 62.649
+          "revisar": 23.624,
+          "quiza_cambio": 0.142,
+          "aconsejar": 767.495,
+          "proponer": 122.178,
+          "aplicar": 111.969,
+          "revertir": 120.15
+        }
+      },
+      {
+        "parametro": "caja_prof",
+        "a": "19 mm",
+        "regla": "radio_recomendado",
+        "sana": "Ninguna regla violada",
+        "rota": [
+          [
+            "radio_recomendado",
+            "aviso",
+            "Radio interno de 4 mm: se recomienda un tercio del fondo",
+            4,
+            4
+          ]
+        ],
+        "detectada": true,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar caja_prof de 19 mm a 11 mm",
+          "ms_pruebas": 1142,
+          "candidatos": [
+            "caja_prof",
+            "r_caja"
+          ],
+          "parametro": "caja_prof",
+          "de": "19 mm",
+          "a": "11 mm",
+          "avisos": [],
+          "fuente": "Respaldo",
+          "explicacion": "Es el parámetro que más mueve esta medida."
+        },
+        "mensaje": "0 violaciones, 4 avisos",
+        "intacta_tras_aconsejar": true,
+        "aplicada": [
+          "aplicada",
+          "caja_prof quedó en 11 mm. Verificado.",
+          "Ninguna regla violada",
+          []
+        ],
+        "revertida": "Revertido. 0 violaciones, 4 avisos",
+        "intacta_tras_revertir": true,
+        "ms": {
+          "revisar": 30.432,
+          "quiza_cambio": 0.134,
+          "aconsejar": 891.293,
+          "proponer": 254.147,
+          "aplicar": 131.273,
+          "revertir": 61.467
         }
       }
     ]
   },
   "stdout": "",
   "error": null,
-  "elapsed_ms": 20713.399
+  "elapsed_ms": 47019.413
 }

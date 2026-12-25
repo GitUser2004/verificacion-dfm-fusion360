@@ -52,7 +52,8 @@ function pintarConsejo(e) {
   if (c.fase === 'propuesta') {
     caja.append(nodo('div', 'suave', c.explicacion));
     if (c.avisos.length) caja.append(nodo('div', 'suave', 'Deja avisos nuevos: ' + c.avisos.join(', ').replaceAll('_', ' ')));
-    caja.append(nodo('div', 'suave', 'Elegido por: ' + (c.fuente === 'respaldo' || c.fuente === 'Respaldo' ? 'motor' : c.fuente)));
+    const quien = {motor: 'el motor', Respaldo: 'el motor', respaldo: 'el motor, porque el modelo no respondió'};
+    caja.append(nodo('div', 'suave', 'Elegido por ' + (quien[c.fuente] || c.fuente)));
     const fila = nodo('div', 'botones');
     fila.append(boton('Aplicar', 'aplicar', {revision: e.revision}, 'principal'));
     caja.append(fila);

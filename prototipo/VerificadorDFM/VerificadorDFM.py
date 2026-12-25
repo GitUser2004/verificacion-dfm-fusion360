@@ -17,6 +17,7 @@ import adsk.fusion
 
 NOMBRE = 'VerificadorDFM'
 ID_PANEL, ID_BOTON, ID_EVENTO = 'verificadorDFMPanel', 'verificadorDFMBoton', 'verificadorDFMTarea'
+ID_ENSAYO, TERMINAR = 'verificadorDFMEnsayo', 'terminar'
 ID_BARRA = 'SolidScriptsAddinsPanel'
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PROTOTIPO = os.path.dirname(AQUI)
@@ -25,9 +26,11 @@ PROYECTO = os.path.dirname(PROTOTIPO)
 _app = _ui = _verificador = None
 _manejadores = []  # Fusion solo guarda referencias débiles
 _conexiones = []   # (evento, manejador) para desconectar en stop()
+_ensayo = None     # (trabajo, al_terminar) del comando que se está creando
+_del_ensayo = []   # manejadores del último ensayo; su comando ya no existe cuando llega el siguiente
 
 
-def conectar(evento, clase, funcion):
+def conectar(evento, clase, funcion, efimero=False):
     class Manejador(clase):
         def notify(self, args):
             try:
@@ -37,6 +40,9 @@ def conectar(evento, clase, funcion):
 
     manejador = Manejador()
     evento.add(manejador)
+    if efimero:
+        _del_ensayo.append(manejador)
+        return
     _manejadores.append(manejador)
     _conexiones.append((evento, manejador))
 
@@ -50,6 +56,46 @@ def pintar(estado):
     panel = _ui.palettes.itemById(ID_PANEL)
     if panel and panel.isVisible:
         panel.sendInfoToHTML('estado', json.dumps(estado, ensure_ascii=False))
+
+
+def ensayar(trabajo, al_terminar):
+    """Corre 'trabajo' en la vista previa de un comando que se cancela: Fusion descarta los cambios, la
+    pieza vuelve exacta y no queda nada en Ctrl+Z (demo 19). Es diferido: empieza al volver de aquí."""
+    global _ensayo
+    _ensayo = (trabajo, al_terminar)
+    if not _ui.commandDefinitions.itemById(ID_ENSAYO).execute():
+        al_terminar()
+
+
+def ensayo_creado(args):
+    global _ensayo
+    orden = adsk.core.CommandCreatedEventArgs.cast(args).command
+    orden.isRepeatable = False
+    orden.isExecutedWhenPreEmpted = False  # si otro comando lo interrumpe, se cancela
+    orden.isAutoExecute = False            # sin entradas se ejecutaría solo y los cambios quedarían
+    if not _ensayo:
+        return
+    (trabajo, al_terminar), _ensayo = _ensayo, None
+    pendiente = [trabajo]
+    _del_ensayo.clear()
+
+    def previa(_):
+        if pendiente:  # la vista previa puede repetirse
+            pendiente.pop()()
+            _app.fireCustomEvent(ID_EVENTO, TERMINAR)  # un comando no puede cancelarse desde sus propios eventos
+
+    conectar(orden.activate, adsk.core.CommandEventHandler,
+             lambda a: pendiente and a.command.doExecutePreview(), efimero=True)
+    conectar(orden.executePreview, adsk.core.CommandEventHandler, previa, efimero=True)
+    conectar(orden.destroy, adsk.core.CommandEventHandler, lambda a: al_terminar(), efimero=True)
+
+
+def tarea_pedida(args):
+    if args.additionalInfo == TERMINAR:
+        if _ui.activeCommand == ID_ENSAYO:
+            _ui.terminateActiveCommand()
+    else:
+        _verificador.atender()
 
 
 def crear_verificador():
@@ -68,7 +114,7 @@ def crear_verificador():
     return Verificador(cargar_comun(os.path.join(PROYECTO, 'demos')), umbrales, crear(config['modelo']),
                        obtener_diseno, pintar, despertar=lambda: _app.fireCustomEvent(ID_EVENTO),
                        libre=lambda: _ui.activeCommand == 'SelectCommand',
-                       eje=config['eje'], pausa_ms=config['pausa_ms'])
+                       eje=config['eje'], pausa_ms=config['pausa_ms'], ensayar=ensayar)
 
 
 def senalar(tokens):
@@ -132,9 +178,10 @@ def quitar_interfaz():
     control = barra.controls.itemById(ID_BOTON) if barra else None
     if control:
         control.deleteMe()
-    definicion = _ui.commandDefinitions.itemById(ID_BOTON)
-    if definicion:
-        definicion.deleteMe()
+    for id_orden in (ID_BOTON, ID_ENSAYO):
+        definicion = _ui.commandDefinitions.itemById(id_orden)
+        if definicion:
+            definicion.deleteMe()
 
 
 def run(context):
@@ -145,8 +192,10 @@ def run(context):
         quitar_interfaz()
         _app.unregisterCustomEvent(ID_EVENTO)  # por si una corrida anterior quedó a medias
         _verificador = crear_verificador()
-        conectar(_app.registerCustomEvent(ID_EVENTO), adsk.core.CustomEventHandler,
-                 lambda a: _verificador.atender())
+        conectar(_app.registerCustomEvent(ID_EVENTO), adsk.core.CustomEventHandler, tarea_pedida)
+        ensayo = _ui.commandDefinitions.addButtonDefinition(ID_ENSAYO, 'Verificador DFM: probar valores',
+                                                            'Prueba correcciones y descarta los cambios')
+        conectar(ensayo.commandCreated, adsk.core.CommandCreatedEventHandler, ensayo_creado)
         definicion = _ui.commandDefinitions.addButtonDefinition(ID_BOTON, 'Verificador DFM',
                                                                 'Muestra el panel del verificador')
         conectar(definicion.commandCreated, adsk.core.CommandCreatedEventHandler, boton_creado)
@@ -171,6 +220,7 @@ def stop(context):
                 pass  # el evento de un panel o comando ya borrado
         _conexiones.clear()
         _manejadores.clear()
+        _del_ensayo.clear()
         if _verificador:
             _verificador.cerrar()
             _verificador = None

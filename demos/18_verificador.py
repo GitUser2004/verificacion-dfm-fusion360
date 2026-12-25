@@ -7,7 +7,8 @@ paso=abrir: deja abierto un soporte con una ranura honda y angosta (dos
   parámetros culpables: consulta al modelo) y arranca el add-in.
 paso=pedir tarea=aconsejar i=0: le pide algo al add-in, por el mismo evento
   que usa el panel (tareas: revisar, aconsejar, aplicar, revertir).
-paso=estado: lo que muestra el panel.
+paso=estado: lo que muestra el panel, los parámetros y la huella de la pieza.
+paso=deshacer: un Ctrl+Z.
 paso=cerrar: detiene el add-in y cierra la pieza de paso=abrir sin guardar.
 
 ARGS: paso, tarea, i, modelo=respaldo, perfil=haas_referencia.
@@ -18,6 +19,7 @@ import json
 import os
 import sys
 import threading
+import types
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:  # Solo para el editor; dentro de Fusion estos nombres los inyecta puente.py.
@@ -25,12 +27,13 @@ if TYPE_CHECKING:  # Solo para el editor; dentro de Fusion estos nombres los iny
 
 _PROYECTO = os.path.dirname(DEMOS_DIR)
 _ADDIN = os.path.join(_PROYECTO, 'prototipo', 'VerificadorDFM')
-_MARCA = 'soporte_de_la_demo_18'  # parámetro que identifica la pieza de paso=abrir
+_ABIERTAS = sys.modules.setdefault('demo18_piezas', types.ModuleType('demo18_piezas')).__dict__.setdefault('docs', [])
 
 CASOS = [  # (parámetro, valor que rompe, regla que debe saltar)
     ('r_caja', '1 mm', 'radio_herramienta'),
     ('d_agujero', '1.5 mm', 'relacion_agujero'),
     ('caja_y', '5 mm', 'ancho_ranura'),
+    ('caja_prof', '19 mm', 'radio_recomendado'),  # sirve subir el radio o bajar el fondo
 ]
 
 
@@ -132,6 +135,8 @@ def estado_actual():
     panel = UI.palettes.itemById('verificadorDFMPanel')
     diseno = seguro(diseno_activo)
     return {'estado': v.estado, 'parametros': {p.name: p.expression for p in diseno.userParameters} if diseno else None,
+            'huella': huella_del_diseno(diseno) if diseno else None,
+            'caras_senalables': [sum(len(diseno.findEntityByToken(t)) for t in ts) for ts in v._tokens] if diseno else [],
             'comando_activo': UI.activeCommand, 'panel_visible': bool(panel and panel.isVisible),
             'resumen': [json.dumps(v.estado, ensure_ascii=False), 'comando activo: ' + UI.activeCommand]}
 
@@ -144,7 +149,8 @@ elif paso == 'abrir':
     construir_soporte(_d)
     for _n, _x in (('r_caja', '1 mm'), ('caja_prof', '19 mm'), ('caja_y', '4.5 mm')):
         _d.userParameters.itemByName(_n).expression = _x
-    _d.userParameters.add(_MARCA, VAL('1'), '', 'pieza de prueba: se puede cerrar sin guardar')
+    _ABIERTAS.append(_d.parentDocument)
+    _d.userParameters.itemByName('paso_y').expression = '39 mm'  # último cambio 'del diseñador', para contar Ctrl+Z
     addin().run(False)
     result = {'resumen': ['pieza abierta y add-in arrancado']}
 elif paso == 'pedir':
@@ -158,12 +164,11 @@ elif paso == 'pedir':
     result = {'resumen': ['pedido: ' + ARGS['tarea']]}
 elif paso == 'estado':
     result = estado_actual()
+elif paso == 'deshacer':
+    UI.commandDefinitions.itemById('UndoCommand').execute()
+    result = {'resumen': ['deshacer pedido']}
 else:
     seguro(lambda: addin().stop())
-    _cerradas = 0
-    for _doc in [d for d in APP.documents]:
-        _dis = seguro(lambda: adsk.fusion.Design.cast(_doc.products.itemByProductType('DesignProductType')))
-        if _dis and _dis.userParameters.itemByName(_MARCA) and not _doc.isSaved:
-            _doc.close(False)
-            _cerradas += 1
-    result = {'resumen': ['add-in detenido, piezas de prueba cerradas: {}'.format(_cerradas)]}
+    _cerradas = [d.close(False) for d in _ABIERTAS if d.isValid and not d.isSaved]
+    _ABIERTAS.clear()
+    result = {'resumen': ['add-in detenido, piezas de prueba cerradas: {}'.format(len(_cerradas))]}

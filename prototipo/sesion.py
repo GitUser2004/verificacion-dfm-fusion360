@@ -8,6 +8,11 @@ solo desde el principal, que es el único que toca el modelo.
 
 Quién decide qué: el motor detecta, rastrea, calcula el valor y verifica; el
 modelo de lenguaje solo elige entre los candidatos; el diseñador aprueba.
+
+Para aconsejar hay que mover parámetros y medir. Eso se hace en un 'ensayo':
+el add-in lo corre en una transacción de Fusion que se descarta, así la pieza
+vuelve exacta y no quedan pasos en Ctrl+Z (demo 19). Como es diferido, cada
+ensayo tiene un 'después', y mientras dura no se atiende nada más.
 """
 import math
 import os
@@ -38,6 +43,15 @@ TOPOLOGIA = {
     'aristas_no_variedad': ('Hay aristas donde la pieza se toca sin espesor',
                             'Separa los rasgos que se tocan, o haz que se solapen de verdad.'),
 }
+
+
+TODOS = 12   # con más parámetros directos que estos, primero se prueban los de la operación de origen
+
+
+def directo(trabajo, al_terminar):
+    """Ensayo sin transacción, para piezas desechables (demo 18). El add-in pasa el suyo."""
+    trabajo()
+    al_terminar()
 
 
 def cargar_comun(carpeta, archivos=('comun.py', 'procesos.py')):
@@ -91,10 +105,10 @@ def contar(n, uno, varios):
 
 class Verificador:
     def __init__(self, c, umbrales, modelo, obtener_diseno, pintar, despertar, libre=lambda: True,
-                 eje=(0, 0, 1), pausa_ms=1500, reglas=REGLAS, extraer=extraer):
+                 eje=(0, 0, 1), pausa_ms=1500, reglas=REGLAS, extraer=extraer, ensayar=directo):
         self.c, self.umbrales, self.reglas, self.eje = c, umbrales, reglas, eje
         self.obtener_diseno, self.pintar, self.despertar, self.libre = obtener_diseno, pintar, despertar, libre
-        self.pausa_ms, self.extraer = pausa_ms, extraer
+        self.pausa_ms, self.extraer, self.ensayar, self._ensayo = pausa_ms, extraer, ensayar, None
         self.asesor = AsesorEnSegundoPlano(modelo, lambda v, r: self.encolar('consejo', version=v, respuesta=r))
         self._cola, self._atendiendo, self._firma = deque(), False, None
         self._violaciones, self._tokens, self._filas, self._pedido = [], [], [], None
@@ -110,6 +124,8 @@ class Verificador:
 
     def quiza_cambio(self):
         """Tras cada comando: si la pieza cambió, pide una revisión."""
+        if self._ensayo:   # los cambios son del ensayo
+            return
         d = self.obtener_diseno()
         if self.estado['auto'] and d and firma(d) != self._firma:
             self.encolar('revisar')
@@ -120,10 +136,15 @@ class Verificador:
             return
         self._atendiendo = True
         try:
-            while self._cola:
-                tarea, datos = self._cola.popleft()
-                if tarea == 'revisar' and any(t == 'revisar' for t, _ in self._cola):
-                    continue
+            while self._cola or self._ensayo:
+                if self._ensayo:
+                    if not self._ensayo['listo']:   # hay valores de prueba puestos: nadie más mira la pieza
+                        return
+                    tarea, datos = 'cerrar_ensayo', {}
+                else:
+                    tarea, datos = self._cola.popleft()
+                    if tarea == 'revisar' and any(t == 'revisar' for t, _ in self._cola):
+                        continue
                 try:
                     getattr(self, '_' + tarea)(**datos)
                 except Exception as e:
@@ -144,14 +165,19 @@ class Verificador:
         ctx = self.extraer(diseno, self.c, self.eje)
         return ctx, evaluar(ctx, self.reglas, self.umbrales)
 
-    def _medir(self, diseno):
-        return [self._plana(v) for v in self._evaluar(diseno)[1].violaciones]
+    def _medir(self, diseno, base=None):
+        return [self._plana(v, base) for v in self._evaluar(diseno)[1].violaciones]
 
-    @staticmethod
-    def _plana(v):
-        """La violación con los nombres que usan el rastreo y la corrección de procesos.py."""
+    def _plana(self, v, base=None):
+        """La violación con los nombres que usan el rastreo y la corrección de procesos.py.
+
+        'base' es el límite al empezar a probar. Se compara la distancia al límite, no la medida: así cuenta
+        igual subir el radio que bajar el fondo que lo exige, y la relación sigue siendo recta (como
+        cociente, la secante se pasaba y pedía mucho más de lo necesario)."""
+        limite = self._objetivo(v)
+        base = limite if base is None else base
         return {'regla': v.regla.id, 'nivel': v.regla.nivel, 'sentido': v.regla.sentido,
-                'medido': v.hallazgo.medido, 'umbral': v.limite, 'unidad': v.regla.unidad,
+                'medido': v.hallazgo.medido - limite + base, 'umbral': base, 'unidad': v.regla.unidad,
                 'ubicacion_mm': list(v.hallazgo.donde or (0, 0, 0)), 'caras': list(v.hallazgo.caras)}
 
     def _revisar(self, conservar_consejo=False):
@@ -238,38 +264,74 @@ class Verificador:
             return None
         return d
 
+    def _ensayar(self, d, trabajo, despues):
+        """Corre 'trabajo' (mueve parámetros), descarta los cambios y sigue con despues(diseño, resultado)."""
+        e = self._ensayo = {'listo': False, 'huella': self.c.huella_del_diseno(d), 'despues': despues}
+
+        def probar():
+            inicio = time.perf_counter()
+            try:
+                e['resultado'] = trabajo()
+            except Exception as error:
+                e['error'] = error
+            consejo = self.estado['consejo']
+            consejo['ms_pruebas'] = consejo.get('ms_pruebas', 0) + round((time.perf_counter() - inicio) * 1000)
+
+        def al_terminar():
+            e['listo'] = True
+            self.despertar()
+        try:
+            self.ensayar(probar, al_terminar)
+        except Exception:
+            self._ensayo = None
+            raise
+
+    def _cerrar_ensayo(self):
+        e, self._ensayo = self._ensayo, None
+        d = self.obtener_diseno()
+        if not d or self.c.huella_del_diseno(d) != e['huella']:
+            self._revisar()
+            self.estado['mensaje'] = ('ATENCIÓN: después de probar, la pieza no quedó igual. Si no la cambiaste tú, '
+                                      'usa Deshacer (Ctrl+Z). ' + self.estado['mensaje'])
+            return
+        self._firma = firma(d)
+        if 'error' in e:
+            raise e['error']
+        if 'resultado' not in e:
+            self.estado['consejo'].update(fase='error', texto='Otro comando interrumpió la prueba. Vuelve a intentar.')
+            return
+        e['despues'](d, e['resultado'])
+
     def _aconsejar(self, revision, i):
         if revision != self.estado['revision'] or not 0 <= i < len(self._violaciones):
             return
         v = self._violaciones[i]
-        consejo = {'i': i, 'fase': 'sin_parametro', 'texto': self._consejo_fijo(v)}
-        if v.regla.id == 'topologia' or v.hallazgo.medido == 0:
-            self.asesor.cancelar()   # no hay parámetro que mover: basta el motor
-            self._pedido = None
-            self.estado['consejo'] = consejo
+        self.asesor.cancelar()
+        self._pedido = None
+        if v.regla.id == 'topologia' or v.hallazgo.medido == 0:   # no hay parámetro que mover: basta el motor
+            self.estado['consejo'] = {'i': i, 'fase': 'sin_parametro', 'texto': self._consejo_fijo(v)}
             return
         d = self._diseno_vigente()
         if not d:
             return
-        antes = self.c.huella_del_diseno(d)
-        try:
-            self._filas = self._sensibilidad(d, self._plana(v))
-        finally:
-            intacta = self._tras_probar(d, antes)
-        if not intacta:
-            return
-        self.estado['consejo'] = consejo
-        if not self._filas:
-            consejo['texto'] = 'Ningún parámetro de usuario con valor directo mueve esta medida. ' + consejo['texto']
+        self.estado['consejo'] = {'i': i, 'fase': 'probando', 'texto': 'Probando qué parámetros la corrigen…'}
+        self._ensayar(d, lambda: self._sensibilidad(d, self._plana(v)), self._elegir)
+
+    def _elegir(self, d, filas):
+        """Con los parámetros que sirven ya medidos, el modelo elige uno en segundo plano."""
+        consejo = self.estado['consejo']
+        v, self._filas = self._violaciones[consejo['i']], filas
+        if not filas:
+            consejo.update(fase='sin_parametro', texto='Ningún parámetro de usuario con valor directo la corrige. '
+                           + self._consejo_fijo(v))
             return
         candidatos = []
-        for f in self._filas:
+        for f in filas:
             p = d.userParameters.itemByName(f['parametro'])
             candidatos.append({'parametro': p.name, 'accion': 'aumentar' if self._sube(v, f) else 'reducir',
-                               'valor': p.expression, 'comentario': p.comment,
-                               'cambio_por_1pct': f['por_1pct']})
-        consejo.update(fase='pensando', candidatos=[c['parametro'] for c in candidatos],
-                       texto='Eligiendo entre: ' + ', '.join(c['parametro'] for c in candidatos))
+                               'valor': p.expression, 'comentario': p.comment, 'cambio_por_1pct': f['por_1pct']})
+        nombres = [c['parametro'] for c in candidatos]
+        consejo.update(fase='pensando', candidatos=nombres, texto='Eligiendo entre: ' + ', '.join(nombres))
         self._pedido = self.asesor.pedir(dict(v.resumen(), que_pasa=self._item(v)['texto']), candidatos)
 
     def _consejo_fijo(self, v):
@@ -281,22 +343,25 @@ class Verificador:
                 'elegir': 'Reduce el fondo o agranda el ancho: depende de la función de la pieza.'}[v.regla.respuesta]
 
     def _sensibilidad(self, d, violacion):
-        """Parámetros que mueven la medida. Primero los de la operación de origen; si ninguno sirve, el resto."""
+        """Parámetros que acercan la medida a su límite, el más influyente primero."""
         directos = [p for p in d.userParameters if es_directo(p.expression)]
-        try:
-            cerca = set(self.c.rastrear_por_caras(d, dict(violacion))['parametros_de_usuario'])
-        except Exception:
-            cerca = set()   # el rastreo por caras no cubre todas las operaciones
-        for grupo in ([p for p in directos if p.name in cerca], [p for p in directos if p.name not in cerca]):
+        grupos = [directos]
+        if len(directos) > TODOS:   # cada parámetro cuesta un recálculo
+            try:
+                cerca = set(self.c.rastrear_por_caras(d, dict(violacion))['parametros_de_usuario'])
+            except Exception:
+                cerca = set()   # el rastreo por caras no cubre todas las operaciones
+            grupos = [[p for p in directos if p.name in cerca], [p for p in directos if p.name not in cerca]]
+        for grupo in grupos:
             filas = self.c.rastrear_por_sensibilidad(SimpleNamespace(userParameters=grupo),
-                                                     lambda: self._medir(d), violacion)
+                                                     lambda: self._medir(d, violacion['umbral']), violacion)
             filas = [f for f in filas if f['efecto'] == 'mueve']
             if filas:
                 return filas
         return []
 
     def _tras_probar(self, d, huella):
-        """Las pruebas mueven parámetros y los devuelven; en Fusion eso no garantiza la misma pieza (demo 09)."""
+        """Devolver el valor no garantiza la misma pieza (demo 09): se compara con la huella anterior."""
         self._firma = firma(d)
         if self.c.huella_del_diseno(d) == huella:
             return True
@@ -307,8 +372,7 @@ class Verificador:
 
     def _consejo(self, version, respuesta):
         """Llegó la elección del modelo: el motor calcula el valor y lo verifica."""
-        consejo = self.estado['consejo']
-        if version != self._pedido or not consejo:
+        if version != self._pedido or not self.estado['consejo']:
             return
         self._pedido = None
         d = self._diseno_vigente()
@@ -316,36 +380,36 @@ class Verificador:
             if self.estado['consejo']:
                 self.estado['consejo'].update(fase='error', texto=self.estado['mensaje'])
             return
-        v = self._violaciones[consejo['i']]
-        elegido, antes, propuesta = respuesta['parametro'], self.c.huella_del_diseno(d), None
-        try:
-            for f in sorted(self._filas, key=lambda f: f['parametro'] != elegido):   # el elegido va primero
-                propuesta = self._probar(d, v, f)
-                if propuesta:
-                    break
-        finally:
-            intacta = self._tras_probar(d, antes)
-        if not intacta:
-            return
-        if not propuesta:
-            consejo.update(fase='sin_parametro', texto='Probé {}: no se resuelve sin romper otra regla. {}'.format(
-                ' y '.join(f['parametro'] for f in self._filas), self._consejo_fijo(v)))
-            return
-        otro = propuesta['parametro'] != elegido
-        consejo.update(propuesta, fase='propuesta', fuente='motor' if otro else respuesta['fuente'],
-                       texto='Cambiar {parametro} de {de} a {a}'.format(**propuesta),
-                       explicacion='{} no lo resolvía sin romper otra regla.'.format(elegido) if otro
-                       else respuesta.get('explicacion') or 'Es el parámetro que más mueve esta medida.')
+        self._proponer(d, respuesta, sorted(self._filas, key=lambda f: f['parametro'] != respuesta['parametro']))
+
+    def _proponer(self, d, respuesta, filas):
+        """Prueba el elegido y, si no sirve, los demás. Un ensayo por parámetro: cada uno parte de la pieza intacta."""
+        consejo, elegido = self.estado['consejo'], respuesta['parametro']
+        v, resto = self._violaciones[consejo['i']], filas[1:]
+
+        def seguir(d, propuesta):
+            if not propuesta and resto:
+                self._proponer(d, respuesta, resto)
+            elif not propuesta:
+                consejo.update(fase='sin_parametro', texto='Probé {}: no se resuelve sin romper otra regla. {}'.format(
+                    ' y '.join(f['parametro'] for f in self._filas), self._consejo_fijo(v)))
+            else:
+                otro = propuesta['parametro'] != elegido
+                consejo.update(propuesta, fase='propuesta', fuente='motor' if otro else respuesta['fuente'],
+                               texto='Cambiar {parametro} de {de} a {a}'.format(**propuesta),
+                               explicacion='{} no lo resolvía sin romper otra regla.'.format(elegido) if otro
+                               else respuesta.get('explicacion') or 'Es el parámetro que más mueve esta medida.')
+        self._ensayar(d, lambda: self._probar(d, v, filas[0]), seguir)
 
     def _probar(self, d, v, fila):
         """Calcula el valor, lo aplica, mide y lo devuelve. None si no resuelve o rompe algo."""
-        previas, ultimas = self._medir(d), []
+        plana, ultimas = self._plana(v), []
+        previas = self._medir(d, plana['umbral'])
 
         def medir():
-            ultimas[:] = self._medir(d)
+            ultimas[:] = self._medir(d, plana['umbral'])
             return ultimas
-        objetivo = dict(self._plana(v), umbral=self._objetivo(v))
-        r = self.c.sugerir_correccion(d, medir, objetivo, fila, previas)
+        r = self.c.sugerir_correccion(d, medir, plana, fila, previas)
         if not r or not r['resuelve'] or r.get('avisos_de_fusion'):
             return None
         ok, avisos = self._comparar(previas, ultimas, v.regla.id)

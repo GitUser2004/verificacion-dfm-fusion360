@@ -80,17 +80,20 @@ def caja(v):
 
 
 class Banco:
-    """Hace de add-in: 'despertar' marca el evento y 'correr' es el hilo principal."""
+    """Hace de add-in y de Fusion. Los ensayos son diferidos, como un comando: corren después de atender, se
+    descartan (restaura valores y memoria, cambia revisionId) y entre medio saltan eventos."""
 
     def __init__(self, diseno, modelo=None, cerca=(), **opciones):
         self.diseno, self.pintados, self.ocupado, self.hay = diseno, 0, False, threading.Event()
+        self.comandos, self.interrumpir, self.entremedio = [], False, lambda: None
         c = cargar_comun(DEMOS)
         c.rastrear_por_caras = lambda d, v: {'parametros_de_usuario': list(cerca)}
         c.aviso_de_fusion = lambda d: []
         c.huella_del_diseno = lambda d: (tuple(d.valores().values()), d.memoria)
         self.v = Verificador(c, U, modelo or Respaldo(), lambda: self.diseno, self.pintar, self.hay.set,
                              libre=lambda: not self.ocupado,
-                             extraer=lambda d, c, eje: d.medidas(d.valores()), **opciones)
+                             extraer=lambda d, c, eje: d.medidas(d.valores()),
+                             ensayar=lambda *orden: self.comandos.append(orden), **opciones)
         self.hacer('revisar')
 
     def pintar(self, estado):
@@ -98,9 +101,27 @@ class Banco:
         json.dumps(estado)   # el panel lo recibe como JSON
         self.pintados += 1
 
+    def atender(self):
+        self.v.atender()
+        while self.comandos:
+            trabajo, al_terminar = self.comandos.pop(0)
+            d = self.diseno
+            antes, memoria = [(p, p._v, p._formula) for p in d.userParameters], d.memoria
+            if not self.interrumpir:
+                trabajo()
+            self.v.quiza_cambio()   # commandTerminated del comando anterior, con valores de prueba puestos
+            self.v.atender()
+            for p, v, formula in antes:
+                p._v, p._formula = v, formula
+            d.memoria, d.revision = memoria, d.revision + 1
+            self.entremedio()
+            al_terminar()
+            self.v.quiza_cambio()
+            self.v.atender()
+
     def hacer(self, tarea, **datos):
         self.v.encolar(tarea, **datos)
-        self.v.atender()
+        self.atender()
 
     def aconsejar(self, i=0):
         self.hacer('aconsejar', revision=self.e['revision'], i=i)
@@ -108,7 +129,7 @@ class Banco:
     def esperar(self, *fases):
         fin = time.time() + 5
         while time.time() < fin:
-            self.v.atender()
+            self.atender()
             if self.e['consejo'] and self.e['consejo']['fase'] in fases:
                 return self.e['consejo']
             self.hay.wait(0.05)
@@ -162,13 +183,11 @@ def test_el_motor_descarta_la_eleccion_que_rompe_otra_regla():
     modelo = Elige('fondo')
     b = probar(Diseno(medidas, radio=4.0, fondo=26.0, ancho=5.9), modelo=modelo)
     i = next(i for i, x in enumerate(b.e['items']) if x['regla'] == 'radio_limite')
-    b.v._sensibilidad = lambda d, v, f=b.v._sensibilidad: f(d, v) + [
-        {'parametro': 'fondo', 'efecto': 'mueve', 'cambio': -1.0, 'delta_interno': 1.0, 'por_1pct': -0.1}]
     b.aconsejar(i)
     c = b.esperar('propuesta')
     assert c['parametro'] == 'radio' and c['fuente'] == 'motor' and 'fondo' in c['explicacion']
-    assert modelo.pedidos[0]['candidatos'][0]['comentario'] == 'comentario de radio'
-    assert modelo.pedidos[0]['candidatos'][0]['accion'] == 'aumentar'
+    vistos = {c['parametro']: (c['accion'], c['comentario']) for c in modelo.pedidos[0]['candidatos']}
+    assert vistos == {'radio': ('aumentar', 'comentario de radio'), 'fondo': ('reducir', 'comentario de fondo')}
     b.v.cerrar()
 
 
@@ -219,15 +238,72 @@ def test_con_un_comando_activo_no_toca_la_pieza():
     b.v.cerrar()
 
 
-def test_avisa_si_la_pieza_no_vuelve():
-    b = probar()
-
-    def recalcular(d=b.diseno):   # como en la demo 09: el boceto salta y no regresa
+def salta(d):
+    """Como en la demo 09: al mover un parámetro el boceto salta, y devolver el valor no lo regresa."""
+    def recalcular():
         d.revision += 1
         d.memoria = 1
-    b.diseno.recalcular = recalcular
+    d.recalcular = recalcular
+
+
+def test_probar_no_deja_rastro_aunque_el_boceto_salte():
+    b = probar()
+    salta(b.diseno)
+    b.aconsejar()
+    assert b.esperar('propuesta')['a'] == '3.2 mm'
+    assert b.diseno.memoria == 0 and b.diseno.valores()['radio'] == 1.0 and '4 violaciones' in b.e['mensaje']
+    b.v.cerrar()
+
+
+def test_avisa_si_la_pieza_no_vuelve():
+    b = probar()
+    b.entremedio = lambda: setattr(b.diseno, 'memoria', 1)   # alguien la cambió mientras se probaba
     b.aconsejar()
     assert b.e['mensaje'].startswith('ATENCIÓN') and b.e['consejo'] is None
+    b.v.cerrar()
+
+
+def test_si_otro_comando_interrumpe_no_se_cuelga():
+    b = probar()
+    b.interrumpir = True
+    b.aconsejar()
+    assert b.e['consejo']['fase'] == 'error' and 'interrumpió' in b.e['consejo']['texto']
+    b.interrumpir = False
+    b.aconsejar()
+    assert b.esperar('propuesta')['parametro'] == 'radio'
+    b.v.cerrar()
+
+
+def test_durante_un_ensayo_nadie_mas_mira_la_pieza():
+    b = probar()
+    b.v.encolar('aconsejar', revision=b.e['revision'], i=0)
+    b.v.atender()                       # el comando queda pedido, sin correr
+    assert b.e['consejo']['fase'] == 'probando' and len(b.comandos) == 1
+    revision = b.e['revision']
+    b.v.encolar('revisar')              # clic en 'Revisar ahora' justo entonces
+    b.v.atender()
+    assert b.e['revision'] == revision and len(b.v._cola) == 1
+    b.atender()                         # termina el ensayo y recién ahí revisa
+    assert b.e['revision'] == revision + 1 and b.e['consejo'] is None
+    b.v.cerrar()
+
+
+def test_ve_los_parametros_que_mueven_el_limite():
+    # Radio de 4 con 20 de fondo: el recomendado es un tercio del fondo. Sirve más radio o menos fondo.
+    modelo = Elige('fondo')
+    b = probar(Diseno(lambda v: dict(caja(v), cavidades=[]), radio=4.0, fondo=20.0, ancho=30.0), modelo=modelo)
+    assert [i['regla'] for i in b.e['items']] == ['radio_recomendado']
+    b.aconsejar()
+    c = b.esperar('propuesta')
+    assert sorted(c['candidatos']) == ['fondo', 'radio'] and c['texto'] == 'Cambiar fondo de 20 mm a 11 mm'
+    b.v.cerrar()
+
+
+def test_con_muchos_parametros_prueba_primero_los_de_la_operacion():
+    b = probar(Diseno(caja, radio=1.0, fondo=15.0, ancho=30.0, **{'p{}'.format(n): 1.0 for n in range(12)}),
+               cerca=('radio',))
+    b.aconsejar()
+    assert b.esperar('propuesta')['parametro'] == 'radio'
     b.v.cerrar()
 
 
@@ -337,6 +413,15 @@ def test_textos_de_todas_las_reglas():
     b.v.cerrar()
 
 
+class Evento(list):
+    """Un evento de Fusion: guarda manejadores y los dispara."""
+    add = list.append
+
+    def disparar(self, args=None):
+        for m in list(self):
+            m.notify(args)
+
+
 def test_el_addin_arranca_atiende_y_se_detiene():
     """Con un Fusion simulado: atrapa errores de conexión, no reemplaza probarlo en Fusion."""
     import importlib.util
@@ -353,6 +438,12 @@ def test_el_addin_arranca_atiende_y_se_detiene():
     ui.palettes.itemById.return_value = None
     panel = ui.palettes.add.return_value
     app.registerCustomEvent.return_value.add = lambda h: manejadores.update(tarea=h)
+    definiciones = {}
+    ui.commandDefinitions.itemById.side_effect = definiciones.get
+
+    def definir(i, *_):
+        return definiciones.setdefault(i, MagicMock(commandCreated=Evento()))
+    ui.commandDefinitions.addButtonDefinition.side_effect = definir
     panel.incomingFromHTML.add = lambda h: manejadores.update(html=h)
     ui.commandTerminated.add = lambda h: manejadores.update(comando=h)
 
@@ -370,9 +461,33 @@ def test_el_addin_arranca_atiende_y_se_detiene():
                               ('aconsejar', '{"revision": 9, "i": 0}'), ('aplicar', '{"revision": 9}'), ('revertir', '{}')):
             manejadores['html'].notify(N(action=accion, data=datos))
         assert app.fireCustomEvent.call_count == 5   # señalar no cambia el modelo: va directo
-        manejadores['tarea'].notify(None)
+        manejadores['tarea'].notify(N(additionalInfo=''))
         assert panel.sendInfoToHTML.call_args[0][0] == 'estado'
         assert 'Abre un' in panel.sendInfoToHTML.call_args[0][1]
+
+        # Un ensayo: el comando corre el trabajo una sola vez, se cancela desde fuera y avisa al destruirse.
+        paso, orden = [], N(activate=Evento(), executePreview=Evento(), destroy=Evento())
+        orden.doExecutePreview = lambda: orden.executePreview.disparar()
+        addin.ensayar(lambda: paso.append('trabajo'), lambda: paso.append('fin'))
+        definicion = definiciones[addin.ID_ENSAYO]
+        assert definicion.execute.called and paso == []
+        definicion.commandCreated.disparar(N(command=orden))
+        assert orden.isAutoExecute is False and orden.isExecutedWhenPreEmpted is False
+        for _ in range(2):   # puede reactivarse
+            orden.activate.disparar(N(command=orden))
+        assert paso == ['trabajo'] and app.fireCustomEvent.call_args[0] == (addin.ID_EVENTO, 'terminar')
+        ui.activeCommand = 'SelectCommand'   # si ya no es el nuestro, no se cancela el del usuario
+        manejadores['tarea'].notify(N(additionalInfo='terminar'))
+        assert not ui.terminateActiveCommand.called
+        ui.activeCommand = addin.ID_ENSAYO
+        manejadores['tarea'].notify(N(additionalInfo='terminar'))
+        assert ui.terminateActiveCommand.called
+        orden.destroy.disparar()
+        assert paso == ['trabajo', 'fin']
+        definicion.execute.return_value = False   # Fusion no aceptó el comando: no se queda esperando
+        addin.ensayar(lambda: paso.append('no'), lambda: paso.append('fin'))
+        assert paso == ['trabajo', 'fin', 'fin']
+
         addin.stop(None)
         assert not app.log.called, app.log.call_args
     finally:

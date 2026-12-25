@@ -1,0 +1,45 @@
+Demo 19: probar valores con dos métodos y contar los Ctrl+Z hasta el cambio marcador (24-dic-2026, Fusion 2707.1.38)
+
+== soporte, directo
+antes                        4 mm       (1, 19, 102875.398, 21213.097)
+dentro, con 4.04 mm          4.04 mm    (1, 19, 102878.159, 21212.41)
+dentro, con 3 mm             3 mm       (1, 19, 102815.31, 21230.265)
+dentro, devuelto             4 mm       (1, 19, 102875.398, 21213.097) 67.5 ms
+ahora {'r_caja': '4 mm', 'paso_y': '39 mm'} (1, 19, 102875.398, 21213.097) [SelectCommand]
+Ctrl+Z 1: ahora {'r_caja': '3 mm', 'paso_y': '39 mm'} (1, 19, 102815.31, 21230.265) [SelectCommand]
+Ctrl+Z 2: ahora {'r_caja': '4.04 mm', 'paso_y': '39 mm'} (1, 19, 102878.159, 21212.41) [SelectCommand]
+Ctrl+Z 3: ahora {'r_caja': '4 mm', 'paso_y': '39 mm'} (1, 19, 102875.398, 21213.097) [SelectCommand]
+Ctrl+Z 4: ahora {'r_caja': '4 mm', 'paso_y': '40 mm'} (1, 19, 102875.398, 21213.097) [SelectCommand]
+-> llegó al marcador con 4
+
+== soporte, vista
+antes                        4 mm       (1, 19, 102875.398, 21213.097)
+dentro, con 4.04 mm          4.04 mm    (1, 19, 102878.159, 21212.41)
+dentro, con 3 mm             3 mm       (1, 19, 102815.31, 21230.265)
+dentro, devuelto             4 mm       (1, 19, 102875.398, 21213.097) 80.8 ms
+destroy                      4 mm       (1, 19, 102875.398, 21213.097)
+ahora {'r_caja': '4 mm', 'paso_y': '39 mm'} (1, 19, 102875.398, 21213.097) [SelectCommand]
+Ctrl+Z 1: ahora {'r_caja': '4 mm', 'paso_y': '40 mm'} (1, 19, 102875.398, 21213.097) [SelectCommand]
+-> llegó al marcador con 1
+
+== eje, directo
+antes                        1.5 mm     (1, 17, 80916.547, 14310.174)
+dentro, con 1.515 mm         1.515 mm   (1, 17, 80912.732, 14312.434)
+dentro, con 15 mm            15 mm      (2, 16, 79198.882, 15200.815)
+dentro, devuelto             1.5 mm     (1, 19, 80742.189, 14916.501) 86.8 ms
+ahora {'ranura_prof': '1.5 mm', 'l3': '41 mm'} (1, 19, 80742.189, 14916.501) [SelectCommand]
+Ctrl+Z 1: ahora {'ranura_prof': '15 mm', 'l3': '41 mm'} (2, 16, 79198.882, 15200.815) [SelectCommand]
+Ctrl+Z 2: ahora {'ranura_prof': '1.515 mm', 'l3': '41 mm'} (1, 17, 80912.732, 14312.434) [SelectCommand]
+Ctrl+Z 3: ahora {'ranura_prof': '1.5 mm', 'l3': '41 mm'} (1, 17, 80916.547, 14310.174) [SelectCommand]
+Ctrl+Z 4: ahora {'ranura_prof': '1.5 mm', 'l3': '50 mm'} (1, 17, 83743.981, 14875.661) [SelectCommand]
+-> llegó al marcador con 4
+
+== eje, vista
+antes                        1.5 mm     (1, 17, 80916.547, 14310.174)
+dentro, con 1.515 mm         1.515 mm   (1, 17, 80912.732, 14312.434)
+dentro, con 15 mm            15 mm      (2, 16, 79198.882, 15200.815)
+dentro, devuelto             1.5 mm     (1, 19, 80742.189, 14916.501) 105.6 ms
+destroy                      1.5 mm     (1, 17, 80916.547, 14310.174)
+ahora {'ranura_prof': '1.5 mm', 'l3': '41 mm'} (1, 17, 80916.547, 14310.174) [SelectCommand]
+Ctrl+Z 1: ahora {'ranura_prof': '1.5 mm', 'l3': '50 mm'} (1, 17, 83743.981, 14875.661) [SelectCommand]
+-> llegó al marcador con 1
