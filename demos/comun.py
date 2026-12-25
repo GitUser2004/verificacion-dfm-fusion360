@@ -128,18 +128,43 @@ def cfg_desde_args(args):
 
 # -------------------------------------------------------------- historial
 
-def recorrer_historial(diseno):
-    """Una fila por elemento del historial con lo que la API deja leer."""
+def items_del_historial(diseno):
+    """[(índice, item)] con lo que hay dentro de los grupos. Un grupo cerrado es
+    un solo elemento del historial, sin entidad: sus operaciones no se verían."""
     historial = diseno.timeline
-    filas = []
+    items = []
     for i in range(historial.count):
         item = historial.item(i)
+        if seguro(lambda: item.isGroup, False):               # [FUSION]
+            items += [item.item(k) for k in range(item.count)]  # [FUSION] TimelineGroup
+        else:
+            items.append(item)
+    return list(enumerate(items))
+
+
+@contextlib.contextmanager
+def grupos_abiertos(diseno):
+    """Para mover el marcador: con un grupo cerrado, salta de una vez todo lo
+    que tiene dentro. Leer la posición y devolverla, siempre aquí dentro."""
+    cerrados = [g for g in diseno.timeline.timelineGroups if g.isCollapsed]  # [FUSION]
+    for grupo in cerrados:
+        grupo.isCollapsed = False
+    try:
+        yield
+    finally:
+        for grupo in cerrados:
+            grupo.isCollapsed = True
+
+
+def recorrer_historial(diseno):
+    """Una fila por elemento del historial con lo que la API deja leer."""
+    filas = []
+    for i, item in items_del_historial(diseno):
         entidad = seguro(lambda: item.entity)                 # [FUSION] TimelineObject.entity
-        es_grupo = bool(seguro(lambda: item.isGroup, False))  # [FUSION]
         filas.append({
             'indice': i,                                              # [FUSION] posición en el historial
             'nombre': seguro(lambda: item.name),                      # [FUSION]
-            'tipo': tipo_corto(entidad) if entidad else ('Grupo' if es_grupo else None),  # [FUSION]
+            'tipo': tipo_corto(entidad),                              # [FUSION]
             'tiene_entidad_api': entidad is not None,                 # [FUSION] null = sin API pública
             'salud': SALUD.get(seguro(lambda: item.healthState)),     # [FUSION] healthState
             'mensaje': seguro(lambda: item.errorOrWarningMessage) or None,  # [FUSION] tal cual, con HTML
@@ -159,10 +184,8 @@ def resumen_salud(filas):
 
 def entidades_del_historial(diseno):
     """[(indice, item, entidad)] de los elementos calculados (no revertidos)."""
-    historial = diseno.timeline
     salida = []
-    for i in range(historial.count):
-        item = historial.item(i)
+    for i, item in items_del_historial(diseno):
         if seguro(lambda: item.isRolledBack, False):  # [FUSION]
             continue
         entidad = seguro(lambda: item.entity)         # [FUSION]
@@ -805,7 +828,8 @@ def indicadores_geometricos(diseno, cfg):
     """Mide lo que Fusion no reporta. Devuelve (datos, alertas)."""
     solidos = [c for c in diseno.rootComponent.bRepBodies if c.isSolid]
     datos, alertas = indicadores_de_cuerpos(solidos, cfg)
-    sin_efecto = operaciones_sin_efecto(diseno)                     # [CALCULO]
+    with grupos_abiertos(diseno):
+        sin_efecto = operaciones_sin_efecto(diseno)                 # [CALCULO]
     datos['operaciones_sin_efecto'] = sin_efecto
     if sin_efecto:
         alertas.append('sin efecto: ' + ', '.join(sin_efecto))      # [REGLA]

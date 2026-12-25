@@ -660,8 +660,9 @@ def rastrear_por_caras(diseno, violacion):
     trazar([violacion], origen, params, bocetos)
     # Las caras de un patrón o una simetría figuran como del patrón, no de la
     # operación copiada: hay que seguir sus entradas para llegar a ella.
-    fuentes = [f for f in operaciones_copiadas(diseno, violacion['operaciones'])
-               if f not in violacion['operaciones']]
+    with grupos_abiertos(diseno):
+        fuentes = [f for f in operaciones_copiadas(diseno, violacion['operaciones'])
+                   if f not in violacion['operaciones']]
     candidatos = list(violacion['parametros_candidatos'])
     for fuente in fuentes:
         candidatos += [dict(p, origen=fuente) for p in params.get(fuente, [])]

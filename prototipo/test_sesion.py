@@ -624,6 +624,32 @@ def test_el_addin_arranca_atiende_y_se_detiene():
         carpeta.cleanup()
 
 
+def test_un_grupo_cerrado_del_historial_no_oculta_lo_que_tiene_dentro():
+    """Fusion lo entrega como un solo elemento sin entidad: el verificador dejaba de ver los cortes de adentro."""
+    def historial(*items):
+        return N(count=len(items), item=lambda i: items[i])
+
+    def operacion(nombre):
+        return N(name=nombre, isGroup=False, isRolledBack=False, entity=N(name=nombre, objectType='x'))
+    grupo = N(name='Grupo', isGroup=True, isRolledBack=False, entity=None,
+              **vars(historial(operacion('Ranura'), operacion('Redondeo'))))
+    diseno, c = N(timeline=historial(operacion('Bloque'), grupo, operacion('Agujero'))), cargar_comun(DEMOS)
+    todas = ['Bloque', 'Ranura', 'Redondeo', 'Agujero']
+    assert [(i, item.name) for i, item, _ in c.entidades_del_historial(diseno)] == list(enumerate(todas))
+    assert [(f['indice'], f['nombre']) for f in c.recorrer_historial(diseno)] == list(enumerate(todas))
+
+
+def test_para_mover_el_marcador_se_abren_los_grupos_y_se_vuelven_a_cerrar():
+    cerrado, abierto, c = N(isCollapsed=True), N(isCollapsed=False), cargar_comun(DEMOS)
+    try:
+        with c.grupos_abiertos(N(timeline=N(timelineGroups=[cerrado, abierto]))):
+            assert not cerrado.isCollapsed and not abierto.isCollapsed
+            raise KeyError   # aunque falle lo de adentro
+    except KeyError:
+        pass
+    assert cerrado.isCollapsed and not abierto.isCollapsed
+
+
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     pruebas = [n for n in list(globals()) if n.startswith('test_')]

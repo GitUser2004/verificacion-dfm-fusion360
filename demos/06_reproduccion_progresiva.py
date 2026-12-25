@@ -101,4 +101,5 @@ def reproducir():
     return {'resumen': resumen, 'pasos': pasos, 'apariciones': apariciones}
 
 
-result = reproducir()
+with grupos_abiertos(diseno_activo()):
+    result = reproducir()

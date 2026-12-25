@@ -69,7 +69,7 @@ def revisar_salud():
         validez = validez_basica(cuerpo) if cuerpo else None   # [FUSION] salvo dos conteos [CALCULO]
 
     # [FUSION] Filtros directos sobre los datos anteriores.
-    sin_entidad = [f for f in filas if not f['tiene_entidad_api'] and f['tipo'] != 'Grupo']
+    sin_entidad = [f for f in filas if not f['tiene_entidad_api']]
     sueltos = [b for b in bocetos if b['totalmente_restringido'] is False]
 
     resumen = ['Diseño: {}'.format(diseno.parentDocument.name),
