@@ -1,0 +1,50 @@
+"""Los modelos que puede usar el asesor. Todos tienen el mismo método, así que se intercambian."""
+import json
+import urllib.request
+
+
+class Modelo:
+    def pedir(self, sistema, pedido, esquema):
+        """Devuelve un dict que cumple 'esquema'. Lanza excepción si no puede."""
+        raise NotImplementedError
+
+
+class Respaldo(Modelo):
+    """Sin modelo: el primer candidato, el que más mueve la medida. Es la vara a superar."""
+
+    def pedir(self, sistema, pedido, esquema):
+        return {'parametro': pedido['candidatos'][0]['parametro'], 'explicacion': ''}
+
+
+class Ollama(Modelo):
+    """Modelo local. No probado: Ollama no está instalado en esta PC."""
+
+    def __init__(self, modelo='qwen3.5:4b', url='http://localhost:11434'):
+        self.modelo, self.url = modelo, url
+
+    def pedir(self, sistema, pedido, esquema):
+        cuerpo = {'model': self.modelo, 'stream': False, 'format': esquema, 'think': False,
+                  'options': {'temperature': 0},
+                  'messages': [{'role': 'system', 'content': sistema},
+                               {'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}]}
+        req = urllib.request.Request(self.url + '/api/chat', json.dumps(cuerpo).encode('utf-8'),
+                                     {'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(json.load(r)['message']['content'])
+
+
+class Haiku(Modelo):
+    """Claude Haiku 5.5 por la API. No probado: falta iniciar sesión (ant auth login) o una clave."""
+
+    def __init__(self, modelo='claude-haiku-5-5'):
+        import anthropic   # se importa aquí: sin la librería, los demás modelos siguen funcionando
+        self.cliente, self.modelo = anthropic.Anthropic(), modelo
+
+    def pedir(self, sistema, pedido, esquema):
+        r = self.cliente.messages.create(
+            model=self.modelo, max_tokens=2000, system=sistema,
+            messages=[{'role': 'user', 'content': json.dumps(pedido, ensure_ascii=False)}],
+            output_config={'effort': 'low', 'format': {'type': 'json_schema', 'schema': esquema}})
+        if r.stop_reason != 'end_turn':
+            raise RuntimeError('stop_reason ' + str(r.stop_reason))
+        return json.loads(next(b.text for b in r.content if b.type == 'text'))

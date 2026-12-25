@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px "Segoe UI", sans-serif; margin: 8px; background: #fff; color: #222; }
+  button { display: block; width: 100%; text-align: left; margin: 0 0 4px; padding: 6px 8px;
+           border: 1px solid #ccc; border-left: 4px solid #d7191c; background: #fafafa; cursor: pointer; }
+  button:hover { background: #eef4ff; }
+  #estado, #seleccion { color: #666; margin-top: 8px; }
+  progress { width: 100%; margin-top: 8px; }
+</style>
+</head>
+<body>
+<b>Errores</b>
+<progress id="barra" value="0" max="1" hidden></progress>
+<div id="estado"></div>
+<div id="seleccion"></div>
+<div id="lista">Sin datos.</div>
+<script>
+let items = [], recibidos = [];
+const $ = id => document.getElementById(id);
+const enviar = (accion, datos) => adsk.fusionSendData(accion, JSON.stringify(datos || {}));
+
+async function clic(i) {
+  const t0 = performance.now();
+  const r = await enviar('senalar', {i, token: items[i].token});
+  const ms = Math.round(performance.now() - t0);
+  $('estado').textContent = `ida y vuelta ${ms} ms · ${r}`;
+  enviar('medida', {i, ms_ida_y_vuelta: ms, respuesta: r});
+}
+
+function pintar(lista) {
+  items = lista;
+  $('lista').innerHTML = '';
+  lista.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.textContent = v.texto;
+    b.onclick = () => clic(i);
+    $('lista').appendChild(b);
+  });
+  enviar('lista_pintada', {n: lista.length});
+}
+
+window.fusionJavaScriptHandler = {
+  handle(accion, datos) {
+    if (accion === 'lista') pintar(JSON.parse(datos));
+    else if (accion === 'simular_clic') clic(Number(datos));
+    else if (accion === 'seleccion') $('seleccion').textContent = 'Seleccionado: ' + (datos || 'nada');
+    else if (accion === 'progreso') {
+      const [n, total] = datos.split('/').map(Number);
+      $('barra').hidden = false; $('barra').max = total; $('barra').value = n;
+      $('estado').textContent = 'revisando ' + datos;
+      recibidos.push(performance.now());
+    } else if (accion === 'fin_progreso') {
+      const huecos = recibidos.slice(1).map((t, i) => Math.round(t - recibidos[i]));
+      enviar('huecos_progreso', {etiqueta: datos, mensajes: recibidos.length, ms_entre_mensajes: huecos});
+      recibidos = []; $('barra').hidden = true;
+    }
+    return 'OK';
+  }
+};
+
+function listo() {
+  if (!window.adsk) { setTimeout(listo, 50); return; }
+  enviar('listo', {ancho: innerWidth, alto: innerHeight, navegador: navigator.userAgent});
+}
+listo();
+</script>
+</body>
+</html>

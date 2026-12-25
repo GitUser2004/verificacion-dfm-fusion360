@@ -1,0 +1,248 @@
+{"evento": "boton_creado", "id": "sondaInterfazBoton", "barra": "Add-ins", "visible": true, "t": "15:08:28.051"}
+{"evento": "boton_creado", "id": "sondaInterfazDialogo", "barra": "Add-ins", "visible": true, "t": "15:08:28.053"}
+{"evento": "panel_visible", "acoplado": 4, "ancho": 320, "alto": 522, "en_el_lienzo": true, "t": "15:08:28.176"}
+{"evento": "sonda_iniciada", "t": "15:08:28.176"}
+{"evento": "html_listo", "datos": {"ancho": 314, "alto": 455, "navegador": "Neutron/2707.1.23"}, "t": "15:08:28.420"}
+{"evento": "html_lista_pintada", "datos": {"n": 25}, "t": "15:08:31.454"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:31.455"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:08:38.873"}
+{"evento": "senalar", "indice": 0, "ok": true, "seleccion": 1, "ms_python": 576.86, "t": "15:08:39.437"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:39.447"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:39.448"}
+{"evento": "html_medida", "datos": {"i": 0, "ms_ida_y_vuelta": 579, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 576.86}"}, "t": "15:08:39.449"}
+{"evento": "seleccion", "tipos": [], "t": "15:08:41.342"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:08:41.344"}
+{"evento": "senalar", "indice": 3, "ok": true, "seleccion": 1, "ms_python": 565.8, "t": "15:08:41.906"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:41.911"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:41.912"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:41.912"}
+{"evento": "html_medida", "datos": {"i": 3, "ms_ida_y_vuelta": 570, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 565.8}"}, "t": "15:08:41.954"}
+{"evento": "seleccion", "tipos": [], "t": "15:08:44.006"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:08:44.008"}
+{"evento": "senalar", "indice": 8, "ok": true, "seleccion": 1, "ms_python": 561.83, "t": "15:08:44.567"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:44.575"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:44.576"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:08:44.577"}
+{"evento": "html_medida", "datos": {"i": 8, "ms_ida_y_vuelta": 565, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 561.83}"}, "t": "15:08:44.577"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:33.578"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:33.580"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:34.143"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:34.145"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:34.708"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:34.711"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:35.277"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:35.281"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:35.284"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:35.285"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:35.288"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:35.289"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.316"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.317"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.369"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.370"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.370"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.371"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.379"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.380"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.380"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.380"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.381"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:35.382"}
+{"evento": "sonda_detenida", "t": "15:10:42.111"}
+{"evento": "boton_creado", "id": "sondaInterfazBoton", "barra": "Add-ins", "visible": true, "t": "15:10:44.852"}
+{"evento": "boton_creado", "id": "sondaInterfazDialogo", "barra": "Add-ins", "visible": true, "t": "15:10:44.853"}
+{"evento": "panel_visible", "acoplado": 4, "ancho": 320, "alto": 522, "en_el_lienzo": true, "t": "15:10:44.951"}
+{"evento": "sonda_iniciada", "t": "15:10:44.951"}
+{"evento": "html_listo", "datos": {"ancho": 314, "alto": 455, "navegador": "Neutron/2707.1.23"}, "t": "15:10:45.197"}
+{"evento": "html_lista_pintada", "datos": {"n": 25}, "t": "15:10:48.367"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:48.367"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:50.910"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:10:50.913"}
+{"evento": "senalar", "indice": 3, "ok": true, "seleccion": 1, "ms_python": 6.42, "t": "15:10:50.915"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:50.922"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:50.923"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:50.971"}
+{"evento": "html_medida", "datos": {"i": 3, "ms_ida_y_vuelta": 10, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 6.42}"}, "t": "15:10:50.972"}
+{"evento": "dialogo_abierto", "t": "15:10:54.633"}
+{"evento": "seleccion", "tipos": [], "t": "15:10:54.639"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:10:54.742"}
+{"evento": "senalar", "indice": 8, "ok": true, "seleccion": 1, "ms_python": 4.06, "t": "15:11:05.318"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:05.325"}
+{"evento": "html_medida", "datos": {"i": 8, "ms_ida_y_vuelta": 7, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 4.06}"}, "t": "15:11:05.326"}
+{"evento": "dialogo_cerrado", "razon": "PreEmptedTerminationReason", "t": "15:11:09.263"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:23.718"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:23.719"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.221"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.222"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.223"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.733"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.734"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:24.735"}
+{"evento": "html_huecos_progreso", "datos": {"etiqueta": "sin_doEvents", "mensajes": 8, "ms_entre_mensajes": [499, 501, 500, 500, 501, 501, 501]}, "t": "15:11:25.241"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:25.242"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:25.243"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:25.745"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:25.745"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:25.746"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:26.749"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:26.750"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:27.752"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:27.754"}
+{"evento": "html_huecos_progreso", "datos": {"etiqueta": "con_doEvents", "mensajes": 8, "ms_entre_mensajes": [512, 508, 503, 503, 501, 502, 502]}, "t": "15:11:27.759"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:11:27.759"}
+{"evento": "sonda_detenida", "t": "15:12:02.407"}
+{"evento": "boton_creado", "id": "sondaInterfazBoton", "barra": "Add-ins", "visible": true, "t": "15:12:05.298"}
+{"evento": "boton_creado", "id": "sondaInterfazDialogo", "barra": "Add-ins", "visible": true, "t": "15:12:05.299"}
+{"evento": "panel_visible", "acoplado": 4, "ancho": 320, "alto": 522, "en_el_lienzo": true, "t": "15:12:05.411"}
+{"evento": "sonda_iniciada", "t": "15:12:05.411"}
+{"evento": "html_listo", "datos": {"ancho": 314, "alto": 455, "navegador": "Neutron/2707.1.23"}, "t": "15:12:05.696"}
+{"evento": "html_lista_pintada", "datos": {"n": 25}, "t": "15:12:08.950"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:08.950"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.179"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.181"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.182"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.182"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.183"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.183"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.184"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.185"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.185"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.186"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.187"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.187"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.188"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.189"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.189"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.190"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.190"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.191"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.191"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.192"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.193"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.193"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.194"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.194"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.194"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.195"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.195"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.195"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.196"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.196"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.196"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.196"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.197"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.198"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.199"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.199"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.200"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.201"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.201"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.202"}
+{"evento": "html_huecos_progreso", "datos": {"etiqueta": "largo_sin_doEvents", "mensajes": 40, "ms_entre_mensajes": [500, 501, 500, 500, 501, 501, 500, 501, 501, 501, 500, 500, 500, 501, 501, 500, 501, 501, 501, 501, 501, 501, 501, 501, 500, 501, 500, 501, 501, 500, 501, 501, 500, 501, 500, 501, 501, 501, 501]}, "t": "15:12:33.202"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:33.203"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:42.569"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:42.570"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:43.573"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:43.575"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:44.580"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:44.582"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:45.588"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:45.589"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:46.594"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:46.596"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:47.600"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:47.601"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:48.610"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:48.611"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:49.617"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:49.618"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:50.623"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:51.126"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:51.127"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:52.132"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:52.133"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:53.138"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:53.139"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:54.145"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:54.146"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:55.167"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:55.167"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:56.172"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:56.173"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:57.177"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:57.178"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:58.183"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:58.184"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:59.188"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:12:59.189"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:00.194"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:00.195"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:01.200"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:01.201"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:01.704"}
+{"evento": "html_huecos_progreso", "datos": {"etiqueta": "largo_con_doEvents", "mensajes": 40, "ms_entre_mensajes": [501, 503, 501, 505, 502, 506, 502, 505, 502, 505, 501, 504, 506, 505, 502, 504, 502, 503, 503, 503, 504, 502, 504, 503, 504, 518, 502, 502, 503, 502, 504, 502, 503, 503, 504, 502, 504, 503, 503]}, "t": "15:13:01.708"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:13:01.709"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:03.019"}
+{"evento": "senalar", "indice": 0, "ok": true, "seleccion": 1, "ms_python": 42.56, "t": "15:32:03.032"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:03.044"}
+{"evento": "html_medida", "datos": {"i": 0, "ms_ida_y_vuelta": 49, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 42.56}"}, "t": "15:32:03.045"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:03.801"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:03.803"}
+{"evento": "senalar", "indice": 1, "ok": true, "seleccion": 1, "ms_python": 4.24, "t": "15:32:03.804"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:03.805"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:03.806"}
+{"evento": "html_medida", "datos": {"i": 1, "ms_ida_y_vuelta": 5, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 4.24}"}, "t": "15:32:03.806"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:04.605"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:04.607"}
+{"evento": "senalar", "indice": 2, "ok": true, "seleccion": 1, "ms_python": 4.43, "t": "15:32:04.608"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:04.612"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:04.613"}
+{"evento": "html_medida", "datos": {"i": 2, "ms_ida_y_vuelta": 6, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 4.43}"}, "t": "15:32:04.613"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:05.068"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:05.070"}
+{"evento": "senalar", "indice": 3, "ok": true, "seleccion": 1, "ms_python": 3.75, "t": "15:32:05.071"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:05.072"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:05.072"}
+{"evento": "html_medida", "datos": {"i": 3, "ms_ida_y_vuelta": 5, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 3.75}"}, "t": "15:32:05.073"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:05.504"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:05.506"}
+{"evento": "senalar", "indice": 6, "ok": true, "seleccion": 1, "ms_python": 3.46, "t": "15:32:05.507"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:05.510"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:05.511"}
+{"evento": "html_medida", "datos": {"i": 6, "ms_ida_y_vuelta": 4, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 3.46}"}, "t": "15:32:05.511"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:06.644"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:06.646"}
+{"evento": "senalar", "indice": 12, "ok": true, "seleccion": 1, "ms_python": 3.71, "t": "15:32:06.647"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:06.648"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:06.648"}
+{"evento": "html_medida", "datos": {"i": 12, "ms_ida_y_vuelta": 5, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 3.71}"}, "t": "15:32:06.649"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:06.952"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:06.955"}
+{"evento": "senalar", "indice": 14, "ok": true, "seleccion": 1, "ms_python": 6.16, "t": "15:32:06.957"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:06.961"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:06.961"}
+{"evento": "html_medida", "datos": {"i": 14, "ms_ida_y_vuelta": 7, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 6.16}"}, "t": "15:32:06.962"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:07.731"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:07.733"}
+{"evento": "senalar", "indice": 21, "ok": true, "seleccion": 1, "ms_python": 4.11, "t": "15:32:07.734"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:07.739"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:07.740"}
+{"evento": "html_medida", "datos": {"i": 21, "ms_ida_y_vuelta": 6, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 4.11}"}, "t": "15:32:07.740"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:08.834"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:08.836"}
+{"evento": "senalar", "indice": 22, "ok": true, "seleccion": 1, "ms_python": 4.73, "t": "15:32:08.838"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:08.843"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:08.843"}
+{"evento": "html_medida", "datos": {"i": 22, "ms_ida_y_vuelta": 6, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 4.73}"}, "t": "15:32:08.844"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:09.314"}
+{"evento": "seleccion", "tipos": ["BRepFace"], "t": "15:32:09.316"}
+{"evento": "senalar", "indice": 23, "ok": true, "seleccion": 1, "ms_python": 5.12, "t": "15:32:09.318"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:09.319"}
+{"evento": "html_response", "datos": {"data": "OK"}, "t": "15:32:09.320"}
+{"evento": "html_medida", "datos": {"i": 23, "ms_ida_y_vuelta": 7, "respuesta": "{\"ok\": true, \"seleccion\": 1, \"ms_python\": 5.12}"}, "t": "15:32:09.320"}
+{"evento": "panel_cerrado", "t": "15:32:10.080"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:10.807"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:13.420"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:27.141"}
+{"evento": "seleccion", "tipos": [], "t": "15:32:28.910"}
+{"evento": "sonda_detenida", "t": "15:32:32.776"}

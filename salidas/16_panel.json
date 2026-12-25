@@ -1,0 +1,18 @@
+{
+  "id": "20261221_151208_c2c094",
+  "ok": true,
+  "result": {
+    "elementos": 25,
+    "ms": {
+      "calcular_lista": 129.553,
+      "enviar_al_panel": 0.674
+    },
+    "respuesta_inmediata": "",
+    "resumen": [
+      "25 errores enviados al panel {'calcular_lista': 129.553, 'enviar_al_panel': 0.674}"
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 175.784
+}

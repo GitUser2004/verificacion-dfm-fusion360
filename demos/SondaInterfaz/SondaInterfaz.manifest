@@ -1,0 +1,11 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "8f2b6d1a-3c4e-4a57-9b0d-5e1f7a2c9d43",
+  "author": "",
+  "description": { "": "Prueba de la interfaz: panel HTML, botones y diálogo" },
+  "version": "0.1",
+  "runOnStartup": false,
+  "supportedOS": "windows",
+  "editEnabled": true
+}

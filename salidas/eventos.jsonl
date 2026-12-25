@@ -48,3 +48,41 @@
 {"evento": "commandStarting", "comando": "SelectCommand", "t": "21:42:09.569"}
 {"evento": "commandCreated", "comando": "SelectCommand", "t": "21:42:09.576"}
 {"evento": "sonda_detenida", "t": "21:42:27.176"}
+{"evento": "sonda_iniciada", "salida": "C:\\taller\\secondv\\salidas\\eventos.jsonl", "t": "15:17:27.050"}
+{"evento": "commandStarting", "comando": "CurrentlyOpenDocumentsCommand", "t": "15:32:13.410"}
+{"evento": "commandCreated", "comando": "CurrentlyOpenDocumentsCommand", "t": "15:32:13.416"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "PreEmpted", "ms_foto": 12.26, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:13.434"}
+{"evento": "documentActivated", "documento": "Untitled", "t": "15:32:13.498"}
+{"evento": "documentActivated", "documento": "Untitled", "t": "15:32:13.578"}
+{"evento": "commandTerminated", "comando": "CurrentlyOpenDocumentsCommand", "razon": "Completed", "ms_foto": 2.35, "cambios": ["cuerpos (modificado)", "bocetos (modificado)"], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:13.586"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "15:32:13.593"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "15:32:13.603"}
+{"evento": "commandStarting", "comando": "PanCommand", "t": "15:32:15.171"}
+{"evento": "commandCreated", "comando": "PanCommand", "t": "15:32:15.173"}
+{"evento": "commandTerminated", "comando": "PanCommand", "razon": "Completed", "ms_foto": 1.13, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:15.929"}
+{"evento": "commandStarting", "comando": "PanCommand", "t": "15:32:17.196"}
+{"evento": "commandCreated", "comando": "PanCommand", "t": "15:32:17.197"}
+{"evento": "commandTerminated", "comando": "PanCommand", "razon": "Completed", "ms_foto": 0.89, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:17.383"}
+{"evento": "commandStarting", "comando": "PanCommand", "t": "15:32:17.401"}
+{"evento": "commandCreated", "comando": "PanCommand", "t": "15:32:17.402"}
+{"evento": "commandTerminated", "comando": "PanCommand", "razon": "Completed", "ms_foto": 0.76, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:17.405"}
+{"evento": "commandStarting", "comando": "ExitApplicationCommand", "t": "15:32:25.060"}
+{"evento": "commandStarting", "comando": "CloseDocumentCommand", "t": "15:32:25.062"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "Cancelled", "ms_foto": 0.65, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:27.142"}
+{"evento": "commandCreated", "comando": "CloseDocumentCommand", "t": "15:32:27.144"}
+{"evento": "commandStarting", "comando": "CurrentlyOpenDocumentsCommand", "t": "15:32:27.170"}
+{"evento": "commandCreated", "comando": "CurrentlyOpenDocumentsCommand", "t": "15:32:27.171"}
+{"evento": "documentActivated", "documento": "Untitled", "t": "15:32:27.209"}
+{"evento": "documentActivated", "documento": "Untitled", "t": "15:32:27.247"}
+{"evento": "commandTerminated", "comando": "CurrentlyOpenDocumentsCommand", "razon": "Completed", "ms_foto": 0.81, "cambios": ["cuerpos (modificado)", "bocetos (modificado)"], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:27.252"}
+{"evento": "commandTerminated", "comando": "CloseDocumentCommand", "razon": "Completed", "ms_foto": 1.26, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:27.300"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "15:32:27.304"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "15:32:27.311"}
+{"evento": "commandStarting", "comando": "CloseDocumentCommand", "t": "15:32:27.312"}
+{"evento": "commandTerminated", "comando": "SelectCommand", "razon": "Cancelled", "ms_foto": 0.68, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:28.911"}
+{"evento": "commandCreated", "comando": "CloseDocumentCommand", "t": "15:32:28.912"}
+{"evento": "commandTerminated", "comando": "CloseDocumentCommand", "razon": "Completed", "ms_foto": 0.89, "cambios": [], "historial": 14, "marcador": 14, "salud": {"Healthy": 14}, "editando": "Component", "t": "15:32:28.955"}
+{"evento": "commandStarting", "comando": "SelectCommand", "t": "15:32:28.957"}
+{"evento": "commandCreated", "comando": "SelectCommand", "t": "15:32:28.963"}
+{"evento": "commandCreated", "comando": "ExitApplicationCommand", "t": "15:32:29.545"}
+{"evento": "sonda_detenida", "t": "15:32:32.680"}

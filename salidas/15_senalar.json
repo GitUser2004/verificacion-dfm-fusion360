@@ -1,0 +1,141 @@
+{
+  "id": "20261221_150703_0ba3f0",
+  "ok": true,
+  "result": {
+    "violacion": "radio_interno_minimo: 0.0 mm",
+    "caras": 2,
+    "violaciones_totales": 25,
+    "tecnicas": [
+      {
+        "tecnica": "seleccion",
+        "ms": {
+          "aplicar": 3.191,
+          "redibujar": 64.553
+        },
+        "cambia": {
+          "seleccion": [
+            0,
+            2
+          ]
+        },
+        "captura": true,
+        "error": null
+      },
+      {
+        "tecnica": "copia_grafica",
+        "ms": {
+          "aplicar": 5.572,
+          "redibujar": 62.586
+        },
+        "cambia": {
+          "grupos_graficos": [
+            0,
+            1
+          ]
+        },
+        "captura": true,
+        "error": null
+      },
+      {
+        "tecnica": "etiqueta",
+        "ms": {
+          "aplicar": 5.446,
+          "redibujar": 10.565
+        },
+        "cambia": {
+          "grupos_graficos": [
+            0,
+            1
+          ]
+        },
+        "captura": true,
+        "error": null
+      },
+      {
+        "tecnica": "apariencia",
+        "ms": {
+          "aplicar": 10.325,
+          "redibujar": 54.491
+        },
+        "cambia": {
+          "apariencias": [
+            1,
+            2
+          ],
+          "caras_pintadas": [
+            0,
+            2
+          ]
+        },
+        "captura": true,
+        "error": null
+      },
+      {
+        "tecnica": "transparencia",
+        "ms": {
+          "aplicar": 1.503,
+          "redibujar": 57.064
+        },
+        "cambia": {
+          "opacidad": [
+            1.0,
+            0.35
+          ]
+        },
+        "captura": true,
+        "error": null
+      },
+      {
+        "tecnica": "camara",
+        "ms": {
+          "aplicar": 1.794,
+          "redibujar": 18.881
+        },
+        "cambia": {},
+        "captura": true,
+        "error": null
+      }
+    ],
+    "recalculo": {
+      "parametro": "bloque_x",
+      "antes": {
+        "historial": 14,
+        "revision_cuerpo": "8c0423cf-2e20-426a-8d6d-7a389104a137",
+        "apariencias": 2,
+        "caras_pintadas": 2,
+        "opacidad": 0.35,
+        "grupos_graficos": 2,
+        "seleccion": 0
+      },
+      "despues": {
+        "historial": 14,
+        "revision_cuerpo": "d5651972-c6cd-4acc-b20c-0c25830c49c5",
+        "apariencias": 2,
+        "caras_pintadas": 2,
+        "opacidad": 0.35,
+        "grupos_graficos": 2,
+        "seleccion": 0
+      },
+      "cambia": {
+        "revision_cuerpo": [
+          "8c0423cf-2e20-426a-8d6d-7a389104a137",
+          "d5651972-c6cd-4acc-b20c-0c25830c49c5"
+        ]
+      },
+      "caras_reencontradas_por_ficha": 2
+    },
+    "resumen": [
+      "radio_interno_minimo: 0.0 mm (2 caras)",
+      "seleccion      {'aplicar': 3.191, 'redibujar': 64.553}  cambia={'seleccion': [0, 2]}  error=None",
+      "copia_grafica  {'aplicar': 5.572, 'redibujar': 62.586}  cambia={'grupos_graficos': [0, 1]}  error=None",
+      "etiqueta       {'aplicar': 5.446, 'redibujar': 10.565}  cambia={'grupos_graficos': [0, 1]}  error=None",
+      "apariencia     {'aplicar': 10.325, 'redibujar': 54.491}  cambia={'apariencias': [1, 2], 'caras_pintadas': [0, 2]}  error=None",
+      "transparencia  {'aplicar': 1.503, 'redibujar': 57.064}  cambia={'opacidad': [1.0, 0.35]}  error=None",
+      "camara         {'aplicar': 1.794, 'redibujar': 18.881}  cambia={}  error=None",
+      "tras recalcular: {'parametro': 'bloque_x', 'antes': {'historial': 14, 'revision_cuerpo': '8c0423cf-2e20-426a-8d6d-7a389104a137', 'apariencias': 2, 'caras_pintadas': 2, 'opacidad': 0.35, 'grupos_graficos': 2, 'seleccion': 0}, 'despues': {'historial': 14, 'revision_cuerpo': 'd5651972-c6cd-4acc-b20c-0c25830c49c5', 'apariencias': 2, 'caras_pintadas': 2, 'opacidad': 0.35, 'grupos_graficos': 2, 'seleccion': 0}, 'cambia': {'revision_cuerpo': ['8c0423cf-2e20-426a-8d6d-7a389104a137', 'd5651972-c6cd-4acc-b20c-0c25830c49c5']}, 'caras_reencontradas_por_ficha': 2}"
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 6387.234
+}
