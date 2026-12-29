@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from types import SimpleNamespace as N
 
 from agente.asesor import asesorar
+from agente.configurador import a_ajustes
 from agente.configurador import EJEMPLOS, ESQUEMA, a_ajustes, configurar, numeros
 from agente.modelos import LMStudio, Modelo, Respaldo
 from agente.segundo_plano import EnSegundoPlano
@@ -156,16 +157,23 @@ def test_un_solo_candidato_no_consulta_al_modelo():
     assert r['parametro'] == 'a' and r['fuente'] == 'motor' and 'error' not in r
 
 
-def test_descarta_la_explicacion_que_contradice_al_motor():
-    def explicar(texto, accion):
-        return asesorar(Fijo({'parametro': 'b', 'explicacion': texto}), {},
-                        [{'parametro': 'a'}, {'parametro': 'b', 'accion': accion}])['explicacion']
-    mala = 'Aumentar la profundidad del agujero reduce la relación'   # la dijo Nemotron 3 Nano 4B
-    assert explicar(mala, 'reducir') == '' and explicar(mala, 'aumentar') == mala
-    buena = 'Reduce el agujero para aumentar la pared'
-    assert explicar(buena, 'reducir') == buena and explicar(buena, 'aumentar') == ''
-    assert explicar('Afecta menos al resto de la pieza', 'reducir') and explicar('Reducir l3 acorta el eje', 'reducir')
-    assert explicar('Reducir el margen para que quede a 0.2 mm del borde', 'reducir') == ''
+def test_el_modelo_solo_desempata():
+    claros = [{'parametro': 'a', 'cambio_por_1pct': 0.01}, {'parametro': 'b', 'cambio_por_1pct': -0.05}]
+    r = asesorar(Fijo(AssertionError('no debía consultarse')), {}, claros)
+    assert r['parametro'] == 'b' and r['fuente'] == 'motor' and 'error' not in r   # el de más efecto, no el primero
+    empate = claros + [{'parametro': 'c', 'cambio_por_1pct': 0.049}]
+    modelo = Fijo({'parametro': 'c'})
+    assert asesorar(modelo, {}, empate)['parametro'] == 'c'
+    fuera = asesorar(Fijo({'parametro': 'a'}), {}, empate)   # 'a' no estaba empatado
+    assert fuera['parametro'] == 'b' and fuera['fuente'] == 'respaldo'
+
+
+def test_una_recomendacion_no_queda_como_limite():
+    def leer(texto, umbral):
+        lectura = {'umbrales': [{'umbral': umbral, 'numero': '1/4'}], 'fresas': {'accion': 'ninguna', 'lista': []}}
+        return a_ajustes(lectura, texto, U)[0]
+    assert list(leer('Sugiero un radio de 1/4 del fondo', 'radio_minimo')) == ['radio_por_profundidad']
+    assert list(leer('Nunca un radio menor de 1/4 del fondo', 'radio_minimo')) == ['radio_por_profundidad_limite']
 
 
 def test_respaldo_reproduce_la_demo_08():
@@ -376,7 +384,7 @@ def test_configurar_con_modelo_y_sin_modelo():
             'accion': 'reemplazar' if fresas else 'ninguna', 'lista': [{'diametro': d, 'alcance': ''} for d in fresas]}}),
             texto, U)['dudas']
     assert 'parece una pregunta' in con_dudas('¿Qué fresa va para un radio de 3 mm?', fresas=['3'])[0]
-    assert 'quedó como límite' in con_dudas('Sugiero radios de un cuarto del fondo', [('radio_minimo', '1/4')])[0]
+    assert 'quedó como límite' in con_dudas('Sugiero radios de un cuarto del fondo como mínimo', [('radio_minimo', '1/4')])[0]
     assert con_dudas('El radio tiene que ser un cuarto del fondo', [('radio_minimo', '1/4')]) == []
     assert con_dudas('¿Qué hora es?') == []   # sin cambio no hay de qué dudar
     caido = configurar(Fijo(TimeoutError('sin red')), 'fresa de 4 mm con 12 mm de alcance', U)
@@ -448,7 +456,7 @@ def test_lmstudio_contra_servidor_falso():
         finally:
             s.shutdown()
             s.server_close()
-        assert r == {'parametro': 'b', 'explicacion': 'más ancho', 'fuente': 'LMStudio'}
+        assert (r['parametro'], r['fuente']) == ('b', 'LMStudio')
         assert [ruta for ruta, _ in pedidos] == rutas
         assert pedidos[-1][1]['response_format']['type'] == 'json_schema' and pedidos[-1][1]['reasoning_effort'] == 'none'
         if not cargado and con_api:   # lo justo de memoria, y se descarga solo

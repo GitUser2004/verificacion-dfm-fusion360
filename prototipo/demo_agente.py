@@ -53,7 +53,7 @@ def evaluar_modelo(modelo, invertir=False):
         inicio = time.perf_counter()
         r = asesorar(modelo, c['violacion'], c['candidatos'])
         filas.append(dict(c, elegido=r['parametro'], fuente=r['fuente'], error=r.get('error'),
-                          explicacion=r['explicacion'], descartada=r.get('descartada'), s=round(time.perf_counter() - inicio, 2)))
+                          explicacion=r['explicacion'], s=round(time.perf_counter() - inicio, 2)))
     return filas
 
 
@@ -63,7 +63,6 @@ def resumen(filas):
     return {'casos': len(filas), 'aciertos': ok(filas),
             'con_eleccion': len(con_eleccion), 'aciertos_con_eleccion': ok(con_eleccion),
             'cayeron_en_respaldo': sum(f['fuente'] == 'respaldo' for f in filas),
-            'explicaciones_descartadas': sum(bool(f['descartada']) for f in filas),
             's_media': round(sum(f['s'] for f in filas) / len(filas), 2), 's_max': max(f['s'] for f in filas)}
 
 
@@ -78,8 +77,6 @@ if __name__ == '__main__':
             [c['parametro'] for c in f['candidatos']]))
         if f['explicacion']:
             print('     {} s: {}'.format(f['s'], f['explicacion']))
-        if f['descartada']:
-            print('     DESCARTADA por el motor:', f['descartada'])
         if f['error']:
             print('     respaldo por:', f['error'])
     print(nombre, resumen(filas))

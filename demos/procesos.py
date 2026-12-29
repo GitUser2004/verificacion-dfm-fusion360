@@ -675,6 +675,7 @@ def rastrear_por_caras(diseno, violacion):
             if nombre in nombres_usuario and nombre not in usuarios:
                 usuarios.append(nombre)
     return {'operaciones': violacion['operaciones'], 'operaciones_copiadas': fuentes,
+            'cotas': list(dict.fromkeys(c['nombre'] for c in candidatos)),
             'parametros_de_modelo': len(candidatos), 'parametros_de_usuario': usuarios}
 
 
@@ -755,7 +756,7 @@ def sugerir_correccion(diseno, medir, violacion, fila, previas):
         return None
     if fila.get('efecto') != 'mueve' or not fila.get('cambio'):
         return None
-    p = diseno.userParameters.itemByName(fila['parametro'])
+    p = diseno.allParameters.itemByName(fila['parametro'])   # de usuario o una cota del modelo
     expresion, x0, m0 = p.expression, p.value, violacion['medido']  # expresión y valor [FUSION]
     objetivo = violacion['umbral'] * (1.05 if violacion['sentido'] == 'min' else 0.95)  # [REGLA] umbral + 5 %
     pendiente = fila['cambio'] / fila['delta_interno']              # [CALCULO]

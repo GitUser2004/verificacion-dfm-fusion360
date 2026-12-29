@@ -1,5 +1,19 @@
 # Prototipo: primera versión del verificador
 
+## Versión 2 (rama `version-2`, 28-dic-2026)
+
+Mismo motor de reglas. **Probada solo sin Fusion** (40 y 38 pruebas). Las cifras de más abajo son de la versión 1.
+
+- **Del defecto a la cota:** sigue cara, operación y cota, así que corrige también cotas de boceto y de operación,
+  no solo parámetros de usuario. De una fórmula sube al parámetro del que depende.
+- **El motor elige el parámetro;** el modelo solo desempata. Las explicaciones son del motor.
+- **«Sugiero» o «lo ideal»** quedan como recomendación y no como límite.
+- **Ranuras:** el consejo dice el ancho mínimo que pide el radio.
+- **Registro:** cada revisión se anota en `VerificadorDFM/registro.jsonl`.
+- **Modelo:** Qwen3.5 4B.
+
+Falta: comprobarlo en Fusion, y revisar solo lo que cambió (antes hay que medir dónde se va el tiempo).
+
 Desde esta carpeta, sin Fusion:
 
 ```bash

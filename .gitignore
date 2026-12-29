@@ -10,3 +10,6 @@ __pycache__/
 
 # Umbrales que cada diseñador cambia desde el panel del add-in
 ajustes.json
+
+# Registro local de avisos del add-in
+registro.jsonl

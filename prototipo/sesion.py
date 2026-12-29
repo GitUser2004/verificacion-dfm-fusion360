@@ -70,6 +70,7 @@ TOPOLOGIA = {
 
 GRAVEDAD = ('violacion', 'aviso', 'pendiente')
 TODOS = 12   # con más parámetros directos que estos, primero se prueban los de la operación de origen
+MIDE_RADIOS = next(r.medir for r in REGLAS if r.id == 'radio_herramienta')
 
 
 def directo(trabajo, al_terminar):
@@ -137,8 +138,9 @@ def cuenta(violaciones):
 class Verificador:
     def __init__(self, c, umbrales, modelo, obtener_diseno, pintar, despertar, libre=lambda: True,
                  eje=(0, 0, 1), pausa_ms=1500, reglas=REGLAS, extraer=extraer, ensayar=directo,
-                 ajustes=None, guardar=lambda ajustes: None):
+                 ajustes=None, guardar=lambda ajustes: None, anotar=lambda fila: None):
         self.c, self.reglas, self.eje, self.modelo, self.guardar = c, reglas, eje, modelo, guardar
+        self.anotar = anotar
         self.base, self.ajustes = umbrales, revisar_ajustes(umbrales, ajustes or {})[0]   # el archivo también se revisa
         self.umbrales = con_ajustes(umbrales, self.ajustes)
         self.obtener_diseno, self.pintar, self.despertar, self.libre = obtener_diseno, pintar, despertar, libre
@@ -238,7 +240,7 @@ class Verificador:
             self._reversible = e['reversible'] = None
             return
         if self._reversible:   # otro documento, o el parámetro ya no tiene el valor aplicado (Ctrl+Z)
-            p = d.userParameters.itemByName(self._reversible['parametro'])
+            p = d.allParameters.itemByName(self._reversible['parametro'])
             if self._reversible['documento'] != d.parentDocument.name or not p or p.expression != self._reversible['a']:
                 self._reversible = e['reversible'] = None
         inicio = time.perf_counter()
@@ -270,6 +272,11 @@ class Verificador:
             mensaje += '. Tardó {} ms: pasé a revisión manual'.format(ms)
         e.update(documento=d.parentDocument.name, ms=ms, mensaje=mensaje, no_medido=ctx.get('no_medido', []),
                  items=items)
+        try:
+            self.anotar({'documento': e['documento'], 'marcador': self._firma[1], 'ms': ms, 'final': final,
+                         'avisos': [[i['regla'], i['nivel'], i['operacion'], i['veces']] for i in items]})
+        except Exception:
+            pass   # el registro es para medir después: si no se puede escribir, la revisión sigue
 
     def _item(self, v):
         r = v.resumen()
@@ -424,14 +431,15 @@ class Verificador:
         consejo = self.estado['consejo']
         v, self._filas = self._violaciones[consejo['i']], filas
         if not filas:
-            consejo.update(fase='sin_parametro', texto='Ningún parámetro de usuario con valor directo la corrige. '
+            consejo.update(fase='sin_parametro', texto='Ninguna cota con valor directo la corrige. '
                            + self._consejo_fijo(v))
             return
         candidatos = []
         for f in filas:
-            p = d.userParameters.itemByName(f['parametro'])
+            p = d.allParameters.itemByName(f['parametro'])
             candidatos.append({'parametro': p.name, 'accion': 'aumentar' if self._sube(v, f) else 'reducir',
-                               'valor': p.expression, 'comentario': p.comment, 'cambio_por_1pct': f['por_1pct']})
+                               'valor': p.expression, 'comentario': p.comment, 'operacion': self._origen(p),
+                               'cambio_por_1pct': f['por_1pct']})
         nombres = [c['parametro'] for c in candidatos]
         consejo.update(fase='pensando', candidatos=nombres, texto='Eligiendo entre: ' + ', '.join(nombres))
         violacion = dict(v.resumen(), que_pasa=self._item(v)['texto'])
@@ -441,20 +449,29 @@ class Verificador:
         if v.regla.id == 'topologia':
             return TOPOLOGIA[v.hallazgo.extra['tipo']][1]
         if v.hallazgo.medido == 0:
-            return ('Agrega un redondeo de al menos R{:.3g} mm en esa arista. Si ya tiene uno, no cabe: agranda la '
-                    'cavidad o reduce el radio.').format(self._objetivo(v))
+            r = self._objetivo(v)
+            return ('Agrega un redondeo de al menos R{:.3g} mm en esa arista. Si ya tiene uno, no cabe: en una ranura '
+                    'hacen falta al menos {:.3g} mm de ancho.').format(r, 2 * r)
+        if v.regla.medir is MIDE_RADIOS and v.regla.sentido == 'min':
+            return '{} En una ranura hacen falta al menos {:.3g} mm de ancho.'.format(
+                CONSEJOS[v.regla.id], 2 * self._objetivo(v))
         return CONSEJOS[v.regla.id]
 
     def _sensibilidad(self, d, violacion):
-        """Parámetros que acercan la medida a su límite, el más influyente primero."""
-        directos = [p for p in d.userParameters if es_directo(p.expression)]
-        grupos = [directos]
-        if len(directos) > TODOS:   # cada parámetro cuesta un recálculo
-            try:
-                cerca = set(self.c.rastrear_por_caras(d, dict(violacion))['parametros_de_usuario'])
-            except Exception:
-                cerca = set()   # el rastreo por caras no cubre todas las operaciones
-            grupos = [[p for p in directos if p.name in cerca], [p for p in directos if p.name not in cerca]]
+        """Cotas y parámetros que acercan la medida a su límite, el más influyente primero.
+
+        Primero se sigue la cadena cara -> operación -> cotas. Los parámetros de usuario que no salen de ahí
+        también se prueban: el límite puede depender de otra operación (el fondo que exige el radio)."""
+        try:
+            r = self.c.rastrear_por_caras(d, dict(violacion))
+            nombres = r.get('cotas', []) + r['parametros_de_usuario']
+        except Exception:
+            nombres = []   # el rastreo por caras no cubre todas las operaciones
+        propios = self._editables(d, nombres)
+        ya = {p.name for p in propios}
+        resto = [p for p in d.userParameters if es_directo(p.expression) and p.name not in ya]
+        # cada parámetro cuesta un recálculo: si son muchos, primero los de la cadena
+        grupos = [propios + resto] if len(propios) + len(resto) <= TODOS else [propios, resto]
         for grupo in grupos:
             filas = self.c.rastrear_por_sensibilidad(SimpleNamespace(userParameters=grupo),
                                                      lambda: self._medir(d, violacion['umbral']), violacion)
@@ -462,6 +479,26 @@ class Verificador:
             if filas:
                 return filas
         return []
+
+    @staticmethod
+    def _editables(d, nombres):
+        """Los parámetros con valor directo detrás de esos nombres: de una fórmula se sube a lo que la alimenta."""
+        cola, vistos, salida = deque(nombres), set(), []
+        while cola:
+            nombre = cola.popleft()
+            p = None if nombre in vistos else d.allParameters.itemByName(nombre)
+            vistos.add(nombre)
+            if not p:
+                continue
+            if es_directo(p.expression):
+                salida.append(p)
+            else:
+                cola.extend(q.name for q in p.dependencyParameters)
+        return salida
+
+    def _origen(self, p):
+        """La operación o el boceto de una cota. Un parámetro de usuario no tiene."""
+        return self.c.nombre_creador(getattr(p, 'createdBy', None))
 
     def _tras_probar(self, d, huella):
         """Devolver el valor no garantiza la misma pieza (demo 09): se compara con la huella anterior."""
@@ -498,8 +535,11 @@ class Verificador:
                     ' y '.join(f['parametro'] for f in self._filas), self._consejo_fijo(v)))
             else:
                 otro = propuesta['parametro'] != elegido
+                origen = self._origen(d.allParameters.itemByName(propuesta['parametro']))
                 consejo.update(propuesta, fase='propuesta', fuente='motor' if otro else respuesta['fuente'],
-                               texto='Cambiar {parametro} de {de} a {a}'.format(**propuesta),
+                               texto='Cambiar {}{} de {} a {}'.format(
+                                   propuesta['parametro'], ' ({})'.format(origen) if origen else '',
+                                   propuesta['de'], propuesta['a']),
                                explicacion='{} no lo resolvía sin romper otra regla.'.format(elegido) if otro
                                else respuesta.get('explicacion') or 'Es el parámetro que más mueve esta medida.')
         self._ensayar(d, lambda: self._probar(d, v, filas[0]), seguir)
@@ -520,7 +560,7 @@ class Verificador:
             return None
         limpio = redondear(r['a'], self._sube(v, fila))
         if limpio:   # nadie acota 2.0564371 mm; el valor redondeado también se verifica
-            p = d.userParameters.itemByName(r['parametro'])
+            p = d.allParameters.itemByName(r['parametro'])
             try:
                 p.expression = limpio
                 ok, otros = self._comparar(previas, self._medir(d), v.regla.id)
@@ -556,7 +596,7 @@ class Verificador:
         if not d:
             return
         regla = self._violaciones[consejo['i']].regla.id
-        p, huella, previas = d.userParameters.itemByName(consejo['parametro']), self.c.huella_del_diseno(d), self._medir(d)
+        p, huella, previas = d.allParameters.itemByName(consejo['parametro']), self.c.huella_del_diseno(d), self._medir(d)
         avisaba = set(self.c.aviso_de_fusion(d))   # solo cuentan las advertencias que cause este cambio
         try:
             p.expression = consejo['a']
@@ -583,7 +623,7 @@ class Verificador:
             self.estado['mensaje'] = 'Termina el comando activo y vuelve a intentar'
             return
         d = self.obtener_diseno()
-        p = d.userParameters.itemByName(r['parametro']) if d and d.parentDocument.name == r['documento'] else None
+        p = d.allParameters.itemByName(r['parametro']) if d and d.parentDocument.name == r['documento'] else None
         self._reversible = self.estado['reversible'] = None
         if not p or p.expression != r['a']:
             self._revisar()

@@ -27,6 +27,7 @@ class Parametro:
 
     def __init__(self, diseno, nombre, mm, comentario='', formula=None):
         self.diseno, self.name, self.comment, self.unit = diseno, nombre, comentario, 'mm'
+        self.dependencyParameters = []
         self._v, self._formula = mm / 10, formula
 
     value = property(lambda s: s._v)
@@ -53,8 +54,11 @@ class Lista(list):
 class Diseno:
     """Caja redondeada. 'medidas' convierte los parámetros (mm) en contexto del motor."""
 
-    def __init__(self, medidas, **parametros):
+    def __init__(self, medidas, modelo=(), **parametros):
         self.medidas, self.revision, self.memoria = medidas, 0, 0
+        self.cotas = [Parametro(self, n, v) for n, v in dict(modelo).items()]   # cotas de boceto u operación
+        for p in self.cotas:
+            p.createdBy = N(name='Redondeo1')
         self.userParameters = Lista(Parametro(self, n, v, 'comentario de ' + n) for n, v in parametros.items())
         self.parentDocument, self.timeline = N(name='Pieza'), N(markerPosition=3)
         self.unitsManager = N(formatInternalValue=lambda v, u, con: '{:.6g} {}'.format(v * 10, u))
@@ -67,8 +71,12 @@ class Diseno:
         return N(bRepBodies=[N(revisionId=self.revision,
                                faces=[N(tempId=i, entityToken='cara{}'.format(i)) for i in range(4)])])
 
+    @property
+    def allParameters(self):
+        return Lista(self.userParameters + self.cotas)
+
     def valores(self):
-        return {p.name: p.value * 10 for p in self.userParameters}
+        return {p.name: p.value * 10 for p in self.allParameters}
 
 
 def caja(v):
@@ -88,7 +96,7 @@ class Banco:
         self.diseno, self.pintados, self.ocupado, self.hay = diseno, 0, False, threading.Event()
         self.comandos, self.interrumpir, self.entremedio = [], False, lambda: None
         c = cargar_comun(DEMOS)
-        c.rastrear_por_caras = lambda d, v: {'parametros_de_usuario': list(cerca)}
+        c.rastrear_por_caras = lambda d, v: {'parametros_de_usuario': list(cerca), 'cotas': [p.name for p in d.cotas]}
         c.aviso_de_fusion = lambda d: []
         c.origen_de_caras = lambda d: ({0: ['Caja', 'Redondeo'], 1: ['Redondeo'], 2: ['Redondeo'], 3: ['Redondeo']}, {})
         c.huella_del_diseno = lambda d: (tuple(d.valores().values()), d.memoria)
@@ -108,7 +116,7 @@ class Banco:
         while self.comandos:
             trabajo, al_terminar = self.comandos.pop(0)
             d = self.diseno
-            antes, memoria = [(p, p._v, p._formula) for p in d.userParameters], d.memoria
+            antes, memoria = [(p, p._v, p._formula) for p in d.allParameters], d.memoria
             if not self.interrumpir:
                 trabajo()
             self.v.quiza_cambio()   # commandTerminated del comando anterior, con valores de prueba puestos
@@ -226,8 +234,46 @@ def test_el_motor_descarta_la_eleccion_que_rompe_otra_regla():
     b.aconsejar(i)
     c = b.esperar('propuesta')
     assert c['parametro'] == 'radio' and c['fuente'] == 'motor' and 'fondo' in c['explicacion']
-    vistos = {c['parametro']: (c['accion'], c['comentario']) for c in modelo.pedidos[0]['candidatos']}
-    assert vistos == {'radio': ('aumentar', 'comentario de radio'), 'fondo': ('reducir', 'comentario de fondo')}
+    assert not modelo.pedidos   # no hay empate: elige el motor
+    b.v.cerrar()
+
+
+def test_corrige_una_cota_sin_parametros_de_usuario():
+    def medidas(v):
+        return caja(dict(radio=v['d3'], fondo=15.0, ancho=30.0))
+    b = probar(Diseno(medidas, modelo={'d3': 1.0}))
+    b.aconsejar()
+    c = b.esperar('propuesta')
+    assert c['parametro'] == 'd3' and c['texto'] == 'Cambiar d3 (Redondeo1) de 1 mm a 3.2 mm'
+    b.hacer('aplicar', revision=b.e['revision'])
+    assert b.e['consejo']['fase'] == 'aplicada' and b.diseno.valores()['d3'] > 3 and b.e['reversible']
+    b.hacer('revertir')
+    assert b.diseno.valores()['d3'] == 1.0
+    b.v.cerrar()
+
+
+def test_de_una_cota_con_formula_sube_al_parametro_del_que_depende():
+    d = Diseno(lambda v: caja(dict(radio=v['base'] / 2, fondo=15.0, ancho=30.0)), modelo={'d3': 1.0}, base=2.0)
+    cota = d.cotas[0]
+    cota._formula, cota.dependencyParameters = 'base / 2', [d.userParameters.itemByName('base')]
+    b = probar(d)
+    b.aconsejar()
+    assert b.esperar('propuesta')['parametro'] == 'base' and cota.expression == 'base / 2'
+    b.v.cerrar()
+
+
+def test_anota_cada_revision():
+    filas = []
+    b = probar(anotar=filas.append)
+    assert filas[0]['documento'] == 'Pieza' and filas[0]['marcador'] == 3
+    assert filas[0]['avisos'] == [['radio_herramienta', 'violacion', 'Caja, Redondeo', 4]]
+    b.v.cerrar()
+
+
+def test_dice_el_ancho_minimo_que_pide_el_radio():
+    b = probar(Diseno(caja, radio=0.0, fondo=15.0, ancho=30.0))
+    b.aconsejar()
+    assert 'al menos 6 mm de ancho' in b.e['consejo']['texto']
     b.v.cerrar()
 
 

@@ -164,6 +164,8 @@ def a_ajustes(lectura, texto, vigentes):
             inventados.append('fresa {} x {}'.format(f['diametro'], f['alcance']))
         if d and habla_de('fresas'):
             nuevas.append((round(d[0] * d[1], 4), round(a[0] * a[1], 4) if a else None))
+    if _SUAVE.search(texto.lower()) and not _DURO.search(texto.lower()):   # «sugiero» no es un límite
+        ajustes = {RECOMENDADO.get(k, k): v for k, v in ajustes.items()}
     rechazos = []
     if nuevas:
         fresas = _fresas(accion, nuevas, vigentes['fresas'])
@@ -212,6 +214,9 @@ def leer_sin_modelo(texto):
 
 
 _SUAVE = re.compile(r'deber[ií]a|recom|sugi?er|conven|conviene|ideal|prefer')
+_DURO = re.compile(r'nunca|m[ií]nim|m[aá]xim|tiene que|obligatori|no (se )?acept|l[ií]mite')
+RECOMENDADO = {'radio_por_profundidad_limite': 'radio_por_profundidad',   # el aviso que acompaña a cada límite
+               'relacion_agujero_limite': 'relacion_agujero_max'}
 
 
 def dudas(lectura, texto, ajustes):

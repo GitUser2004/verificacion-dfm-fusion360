@@ -84,7 +84,7 @@ def tabla():
             sum(f['nota'] == 'equivocada' for f in fs), sum(f['cruda'] == 'equivocada' for f in fs),
             '{}{}'.format(sum(inventa[m]), contra_el_nano(inventa, m)), sum(f['fuente'] == 'respaldo' for f in fs),
             ', '.join('{}/{}'.format(sum(f['elegido'] == f['culpable'] for f in e), len(e)) for e in elige),
-            sum(bool(f['descartada']) for o in d['eleccion'].values() for f in o),
+            sum(bool(f.get('descartada')) for o in d['eleccion'].values() for f in o),
             '{:.2f}'.format(statistics.median(s)), '{:.1f}'.format(max(s)), d.get('mb_gpu', '-')])) + ' |')
 
 

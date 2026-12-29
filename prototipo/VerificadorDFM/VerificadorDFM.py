@@ -11,6 +11,7 @@ que el diseñador cambia desde el panel quedan en ajustes.json, por perfil.
 import json
 import os
 import sys
+import time
 import traceback
 
 import adsk.core
@@ -24,6 +25,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PROTOTIPO = os.path.dirname(AQUI)
 PROYECTO = os.path.dirname(PROTOTIPO)
 AJUSTES = os.path.join(AQUI, 'ajustes.json')
+REGISTRO = os.path.join(AQUI, 'registro.jsonl')   # cada revisión: qué aviso apareció y cuándo se fue
 
 _app = _ui = _verificador = None
 _manejadores = []  # Fusion solo guarda referencias débiles
@@ -119,6 +121,11 @@ def guardar_ajustes(perfil, ajustes):
     os.replace(AJUSTES + '.tmp', AJUSTES)
 
 
+def anotar(fila):
+    with open(REGISTRO, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(dict(fila, hora=time.time()), ensure_ascii=False) + '\n')
+
+
 def crear_verificador():
     if PROTOTIPO not in sys.path:
         sys.path.insert(0, PROTOTIPO)
@@ -136,7 +143,7 @@ def crear_verificador():
                        obtener_diseno, pintar, despertar=lambda: _app.fireCustomEvent(ID_EVENTO),
                        libre=lambda: _ui.activeCommand == 'SelectCommand',
                        eje=config['eje'], pausa_ms=config['pausa_ms'], ensayar=ensayar,
-                       ajustes=leer_ajustes().get(config['perfil']),
+                       ajustes=leer_ajustes().get(config['perfil']), anotar=anotar,
                        guardar=lambda ajustes: guardar_ajustes(config['perfil'], ajustes))
 
 
