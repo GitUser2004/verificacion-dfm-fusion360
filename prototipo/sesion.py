@@ -43,6 +43,16 @@ TEXTOS = {
     'relacion_cavidad': 'Cavidad profunda: {profundidad_mm:g} mm de fondo por {ancho_mm:g} de ancho',
     'relacion_agujero': 'Agujero D{diametro_mm:g} x {profundidad_mm:g} mm: pide una broca especial',
     'relacion_agujero_recomendada': 'Agujero D{diametro_mm:g} x {profundidad_mm:g} mm: más hondo que lo recomendado',
+    'profundidad_fresa': 'Cavidad de {medido:g} mm de fondo: muy honda para la fresa que cabe',
+    'diametro_agujero': 'Agujero de {medido:g} mm: más chico que el mínimo',
+    'diametro_agujero_recomendado': 'Agujero de {medido:g} mm: más chico que lo recomendado',
+    'pared': 'Pared de {medido:g} mm: más delgada que el mínimo',
+    'pared_recomendada': 'Pared de {medido:g} mm: más delgada que lo recomendado',
+    'altura_pared': 'Pared esbelta: {altura_mm:g} mm de alto por {espesor_mm:g} de espesor',
+    'altura_pared_limite': 'Pared demasiado esbelta: {altura_mm:g} mm de alto por {espesor_mm:g} de espesor',
+    'rosca_corta': 'Rosca D{diametro_mm:g} de {largo_mm:g} mm: más corta que el mínimo',
+    'rosca_recomendada': 'Rosca D{diametro_mm:g} de {largo_mm:g} mm: más corta que lo recomendado',
+    'recorridos': 'La pieza mide {medido:g} mm de un lado: no entra en la máquina',
 }
 CONSEJOS = {   # cuando no hay un parámetro que mover
     'radio_herramienta': 'Cambia el radio en la operación que lo crea.',
@@ -54,6 +64,16 @@ CONSEJOS = {   # cuando no hay un parámetro que mover
     'relacion_cavidad': 'Reduce el fondo o agranda el ancho: depende de la función de la pieza.',
     'relacion_agujero': 'Agranda el agujero, reduce su fondo o usa una broca especial.',
     'relacion_agujero_recomendada': 'Agranda el agujero o reduce su fondo.',
+    'profundidad_fresa': 'Reduce el fondo o ensancha la cavidad para usar una fresa más gruesa.',
+    'diametro_agujero': 'Agranda el agujero.',
+    'diametro_agujero_recomendado': 'Agranda el agujero.',
+    'pared': 'Engrosa la pared: separa los cortes que la forman.',
+    'pared_recomendada': 'Engrosa la pared: separa los cortes que la forman.',
+    'altura_pared': 'Engrosa la pared o reduce su altura.',
+    'altura_pared_limite': 'Engrosa la pared o reduce su altura.',
+    'rosca_corta': 'Alarga la rosca o usa un diámetro menor.',
+    'rosca_recomendada': 'Alarga la rosca o usa un diámetro menor.',
+    'recorridos': 'Reduce esa medida, parte la pieza o usa una máquina más grande.',
 }
 TOPOLOGIA = {
     'vacio': ('Todavía no hay un sólido que revisar', 'Modela la pieza en el componente raíz: es donde revisa el verificador.'),
@@ -71,6 +91,11 @@ TOPOLOGIA = {
 GRAVEDAD = ('violacion', 'aviso', 'pendiente')
 TODOS = 12   # con más parámetros directos que estos, primero se prueban los de la operación de origen
 MIDE_RADIOS = next(r.medir for r in REGLAS if r.id == 'radio_herramienta')
+
+
+def es_esquina_viva(v):
+    """Radio 0: no hay parámetro de radio que mover. Otra medida en 0 no es una esquina."""
+    return v.regla.medir is MIDE_RADIOS and v.hallazgo.medido == 0
 
 
 def directo(trabajo, al_terminar):
@@ -282,7 +307,7 @@ class Verificador:
         r = v.resumen()
         if v.regla.id == 'topologia':
             texto = TOPOLOGIA[r['tipo']][0]
-        elif v.hallazgo.medido == 0:
+        elif es_esquina_viva(v):
             texto = 'Esquina interna {}: una fresa siempre deja radio'.format(
                 'sin redondear' if v.hallazgo.sin_terminar else 'viva')
         else:
@@ -417,7 +442,7 @@ class Verificador:
         v = self._violaciones[i]
         self.asesor.cancelar()
         self._pedido = None
-        if v.regla.id == 'topologia' or v.hallazgo.medido == 0:   # no hay parámetro que mover: basta el motor
+        if v.regla.id == 'topologia' or es_esquina_viva(v):   # no hay parámetro que mover: basta el motor
             self.estado['consejo'] = {'i': i, 'fase': 'sin_parametro', 'texto': self._consejo_fijo(v)}
             return
         d = self._diseno_vigente()
@@ -448,7 +473,7 @@ class Verificador:
     def _consejo_fijo(self, v):
         if v.regla.id == 'topologia':
             return TOPOLOGIA[v.hallazgo.extra['tipo']][1]
-        if v.hallazgo.medido == 0:
+        if es_esquina_viva(v):
             r = self._objetivo(v)
             return ('Agrega un redondeo de al menos R{:.3g} mm en esa arista. Si ya tiene uno, no cabe: en una ranura '
                     'hacen falta al menos {:.3g} mm de ancho.').format(r, 2 * r)

@@ -495,11 +495,21 @@ def test_solo_revisa_si_algo_cambio_y_un_fallo_no_lo_mata():
 def test_textos_de_todas_las_reglas():
     ctx = {'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}, 'no_medido': [],
            'radios_internos': [{'radio_mm': r, 'profundidad_mm': f} for r, f in ((0, 9), (1, 9), (4, 25), (4, 20))],
-           'agujeros': [{'diametro_mm': 3, 'profundidad_mm': f} for f in (28, 31)],
-           'cavidades': [{'operacion': 'R', 'profundidad_mm': 26, 'ancho_mm': a} for a in (4, 6)]}
+           'agujeros': [{'diametro_mm': 3, 'profundidad_mm': f} for f in (28, 31)]
+           + [{'diametro_mm': d, 'profundidad_mm': 4} for d in (2, 2.8)],
+           'cavidades': [{'operacion': 'R', 'profundidad_mm': 26, 'ancho_mm': a} for a in (4, 6)]
+           + [{'operacion': 'Honda', 'profundidad_mm': 40, 'ancho_mm': 20}],
+           'pieza_mm': [900, 100, 20], 'paredes': [{'espesor_mm': e} for e in (0.4, 0.6)],
+           'paredes_altas': [{'altura_mm': h, 'espesor_mm': 2} for h in (20, 40)],
+           'roscas': [{'operacion': 'M', 'diametro_mm': 6, 'largo_mm': largo} for largo in (6, 10)]}
+    # con una fresa larga y la máquina del perfil salen las dos que las otras no pueden mostrar
+    larga = dict(U, fresas=[{'diametro_mm': 6.0, 'alcance_mm': 100}], recorridos_mm=[762, 406, 508])
     dos_fresas = con_ajustes(U, {'fresas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}, {'diametro_mm': 12, 'alcance_mm': 40}]})
     b = probar(Diseno(lambda v: ctx))
     vistas = {i['regla'] for i in b.e['items']}
+    b.v.cerrar()
+    b = probar(Diseno(lambda v: ctx), umbrales=larga)
+    vistas |= {i['regla'] for i in b.e['items']}
     b.v.cerrar()
     b = probar(Diseno(lambda v: ctx), umbrales=dos_fresas)
     vistas |= {i['regla'] for i in b.e['items']}
@@ -547,11 +557,12 @@ def test_configurar_no_cambia_nada_hasta_aceptar():
     antes = b.e['items']
     c = configurar(b, 'uso una fresa de 2 mm con 16 de alcance', 'propuesta')
     assert c['cambios'][0]['de'] == 'Ø6 (alcance 19.99)' and c['cambios'][0]['a'] == 'Ø2 (alcance 16)'
-    assert c['efecto'] == 'En esta pieza no cambia nada.'   # siguen siendo cuatro violaciones, por otra regla
+    # siguen siendo cuatro violaciones, por otra regla, y 15 de fondo ya son 7.5 diámetros de esa fresa
+    assert c['efecto'] == 'En esta pieza: de 4 violaciones y 0 avisos a 4 violaciones y 1 aviso.'
     assert b.e['items'] == antes and b.v.umbrales['radio_herr_mm'] == 3 and guardados == []
     b.hacer('aceptar_umbrales')
     # R1 con 15 de fondo: ya cabe la fresa, pero sigue bajo 1/6 del fondo
-    assert [i['regla'] for i in b.e['items']] == ['radio_limite'] and b.e['config'] is None
+    assert [i['regla'] for i in b.e['items']] == ['radio_limite', 'profundidad_fresa'] and b.e['config'] is None
     assert guardados == [{'fresas': [{'diametro_mm': 2, 'alcance_mm': 16}]}]
     assert [f['clave'] for f in b.e['umbrales'] if f['cambiado']] == ['fresas']
     b.hacer('restablecer_umbrales')
@@ -571,7 +582,8 @@ def test_los_ajustes_se_suman_y_volver_al_valor_del_perfil_no_es_ajuste():
     configurar(b, 'cavidades hasta 3', 'propuesta')
     b.hacer('aceptar_umbrales')
     b.v.modelo = Traduce(accion='reemplazar', fresas=[('1', '20')])
-    assert configurar(b, 'fresa de 1 con 20', 'propuesta')['efecto'] == 'En esta pieza no cambia nada.'
+    assert configurar(b, 'fresa de 1 con 20', 'propuesta')['efecto'] == \
+        'En esta pieza: de 4 violaciones y 0 avisos a 4 violaciones y 1 aviso.'   # 15 diámetros de fondo
     b.hacer('descartar_umbrales')
     b.v.modelo = Traduce([('agujero_limite', '8')])
     configurar(b, 'agujeros hasta 8', 'propuesta')
@@ -786,6 +798,94 @@ def test_para_mover_el_marcador_se_abren_los_grupos_y_se_vuelven_a_cerrar():
     except KeyError:
         pass
     assert cerrado.isCollapsed and not abierto.isCollapsed
+
+
+def placa(v):
+    """Pieza sin cajas: solo lo que miden las reglas nuevas."""
+    return dict(caja(dict(v, radio=5, fondo=10, ancho=30)), radios_internos=[], cavidades=[],
+                pieza_mm=[900.0, 100.0, 20.0],
+                agujeros=[{'diametro_mm': 2.0, 'profundidad_mm': 4.0, 'caras': [2], 'donde': [40, 0, 0]}],
+                paredes=[{'espesor_mm': v['pared'], 'caras': [0, 1], 'donde': [0, 0, 0]}],
+                paredes_altas=[{'altura_mm': 40.0, 'espesor_mm': 2.0, 'caras': [0, 1], 'donde': [0, 9, 0]}],
+                roscas=[{'operacion': 'Rosca1', 'diametro_mm': 6.0, 'largo_mm': 6.0, 'caras': [3], 'donde': [60, 0, 0]}])
+
+
+def test_las_reglas_nuevas_se_leen_en_el_panel_y_se_corrigen():
+    u = umbrales_fresado({'fresado': {'herramientas': [{'diametro_mm': 6.0, 'alcance_mm': 19.99}],
+                                      'maquina': {'recorridos_mm': [762, 406, 508]}}})
+    b = probar(Diseno(placa, pared=0.4), umbrales=u)
+    assert not b.v.estado['mensaje'].startswith('Error'), b.e['mensaje']
+    textos = {i['regla']: i['texto'] for i in b.e['items']}
+    assert set(textos) == {'recorridos', 'diametro_agujero', 'pared', 'altura_pared_limite', 'rosca_corta'}
+    assert textos['pared'].startswith('Pared de 0.4 mm') and 'Rosca D6' in textos['rosca_corta']
+    b.aconsejar([i['regla'] for i in b.e['items']].index('pared'))
+    c = b.esperar('propuesta')
+    assert c['parametro'] == 'pared' and float(c['a'].split()[0]) >= 0.5
+    b.v.cerrar()
+
+
+def test_una_pared_que_mide_cero_no_se_anuncia_como_esquina():
+    b = probar(Diseno(lambda v: dict(placa(dict(v, pared=0.0)), pieza_mm=None, agujeros=[], paredes_altas=[],
+                                     roscas=[]), radio=1.0))
+    item, = b.e['items']
+    assert item['regla'] == 'pared' and 'Esquina' not in item['texto']
+    b.aconsejar()
+    assert 'redondeo' not in b.e['consejo'].get('texto', '')
+    b.v.cerrar()
+
+
+def test_las_paredes_verticales_se_miden_con_su_altura():
+    """Bloque de 40 x 30 x 30 mm (en cm, como Fusion) con una caja de 20 mm de fondo cerca de un borde."""
+    c = cargar_comun(DEMOS)
+
+    def cara(n, x, y, z):
+        esquinas = [N(geometry=N(x=a, y=b, z=d)) for a in x for b in y for d in z]
+        return N(tempId=(n, x, y), geometry='plano', vertices=esquinas, pointOnFace=esquinas[0].geometry,
+                 evaluator=N(getNormalAtPoint=lambda p: (True, N(x=n[0], y=n[1], z=n[2]))))
+    x, y = (0.2, 2.0), (0.5, 2.5)
+    caras = [cara((-1, 0, 0), (0,), (0, 3), (0, 3)), cara((1, 0, 0), (4,), (0, 3), (0, 3)),
+             cara((0, -1, 0), (0, 4), (0,), (0, 3)), cara((0, 1, 0), (0, 4), (3,), (0, 3)),
+             cara((1, 0, 0), (x[0],), y, (1, 3)), cara((-1, 0, 0), (x[1],), y, (1, 3)),
+             cara((0, 1, 0), x, (y[0],), (1, 3)), cara((0, -1, 0), x, (y[1],), (1, 3)),
+             cara((0, 0, 1), x, y, (1,)), N(tempId='curva', geometry=None, vertices=[])]
+    dentro = c.adsk.fusion.PointContainment.PointInsidePointContainment
+
+    def contiene(p):
+        en_caja = x[0] < p[0] < x[1] and y[0] < p[1] < y[1] and p[2] > 1
+        return dentro if 0 < p[0] < 4 and 0 < p[1] < 3 and 0 < p[2] < 3 and not en_caja else 'fuera'
+    c.P = lambda *p: p
+    antes, c.adsk.core.Plane.cast = c.adsk.core.Plane.cast, lambda g: g
+    try:
+        paredes = c.paredes_verticales(N(faces=caras, pointContainment=contiene), N(x=0, y=0, z=1))
+    finally:
+        c.adsk.core.Plane.cast = antes
+    assert sorted((p['espesor_mm'], p['altura_mm']) for p in paredes) == [(2, 20), (5, 20), (5, 20), (20, 20)]
+    delgada = min(paredes, key=lambda p: p['espesor_mm'])
+    assert delgada['donde'] == [1.0, 15.0, 20.0] and len(delgada['caras']) == 2
+
+
+def test_las_roscas_interiores_se_leen_del_historial():
+    c = cargar_comun(DEMOS)
+    c.info_cilindro = lambda f, arriba: f.cil
+
+    def cara(i, radio, alto):
+        return N(tempId=i, pointOnFace=N(x=i / 10, y=0, z=0), cil={'radio': radio, 'altura': alto})
+
+    def rosca(nombre, caras, largo=None, interior=True, suprimida=False):
+        return N(name=nombre, entityToken=nombre, isSuppressed=suprimida, isFullLength=largo is None,
+                 threadLength=N(value=largo), inputCylindricalFaces=caras,
+                 threadInfo=N(isInternal=interior, majorDiameter=0.6))
+    con_macho = rosca('Roscado del taladro', None, largo=0.6)   # la de un taladro no da sus caras
+    taladro = N(name='Taladro1', isSuppressed=False, thread=con_macho,
+                holeTapType=c.adsk.fusion.HoleTapTypes.TappedHoleTapType,
+                sideFaces=[cara(1, 0.25, 1.0), cara(2, 0.5, 0.3)])   # la ancha es el avellanado cilíndrico
+    rasgos = N(holeFeatures=[taladro], threadFeatures=[
+        con_macho, rosca('Rosca1', [cara(3, 0.25, 1.2)]), rosca('Perno', [cara(4, 0.3, 1.0)], interior=False),
+        rosca('Vieja', [cara(5, 0.25, 1.0)], suprimida=True), rosca('Modelada', [N(tempId=6, cil=None)])])
+    filas = c.roscas(N(rootComponent=N(features=rasgos)), None)
+    medidas = sorted((f['operacion'], f['diametro_mm'], f['largo_mm'], f['caras']) for f in filas if 'nota' not in f)
+    assert medidas == [('Rosca1', 6.0, 12.0, [3]), ('Taladro1', 6.0, 6.0, [1])]
+    assert [f['operacion'] for f in filas if 'nota' in f] == ['Modelada']
 
 
 if __name__ == '__main__':

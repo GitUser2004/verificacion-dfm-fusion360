@@ -575,6 +575,85 @@ def revisar_cavidades_por_operacion(diseno, arriba, cfg, cuerpo=None):
     return violaciones, {'cavidades': cavidades}
 
 
+def paredes_verticales(cuerpo, arriba):
+    """Paredes paralelas a la herramienta: su espesor y el alto que comparten sus dos caras.
+    separacion_minima solo da la más delgada; para la esbeltez hacen falta todas."""
+    # [CALCULO] Con la normal, los vértices y pointContainment [FUSION]. Solo caras planas.
+    def tupla(p):
+        return (p.x, p.y, p.z)
+
+    def escalar(a, b):
+        return sum(x * y for x, y in zip(a, b))
+
+    def rango(puntos, eje):
+        valores = [escalar(p, eje) for p in puntos]
+        return min(valores), max(valores)
+
+    u = tupla(arriba)
+    planas = []
+    for cara in cuerpo.faces:
+        if not adsk.core.Plane.cast(cara.geometry):                # [FUSION]
+            continue
+        normal = normal_de_cara(cara)
+        puntos = [tupla(v.geometry) for v in cara.vertices]        # [FUSION]
+        if normal and puntos and abs(escalar(tupla(normal), u)) <= 1e-3:
+            planas.append((cara, tupla(normal), puntos))
+    paredes, vistas = [], set()
+    for i, (cara, n, de_a) in enumerate(planas):
+        t = (u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0])
+        alto_a, ancho_a, plano = rango(de_a, u), rango(de_a, t), escalar(de_a[0], n)
+        mejor = None   # la cara enfrentada más cercana por detrás: entre las dos hay material
+        for j, (_, m, de_b) in enumerate(planas):
+            espesor = plano - escalar(de_b[0], n)
+            if escalar(n, m) > -0.999 or espesor <= 1e-6 or (mejor and espesor >= mejor[0]):
+                continue
+            alto_b, ancho_b = rango(de_b, u), rango(de_b, t)
+            alto = (max(alto_a[0], alto_b[0]), min(alto_a[1], alto_b[1]))
+            ancho = (max(ancho_a[0], ancho_b[0]), min(ancho_a[1], ancho_b[1]))
+            if alto[1] - alto[0] > 1e-6 and ancho[1] - ancho[0] > 1e-6:
+                mejor = (espesor, j, alto, ancho)
+        if not mejor or frozenset((i, mejor[1])) in vistas:
+            continue
+        espesor, j, alto, ancho = mejor
+        vistas.add(frozenset((i, j)))
+        medio = [n[k] * (plano - espesor / 2) + u[k] * sum(alto) / 2 + t[k] * sum(ancho) / 2 for k in range(3)]
+        dentro = adsk.fusion.PointContainment.PointInsidePointContainment
+        if cuerpo.pointContainment(P(*medio)) != dentro:           # [FUSION] no es una pared: hay aire
+            continue
+        paredes.append({'altura_mm': mm(alto[1] - alto[0]), 'espesor_mm': mm(espesor),
+                        'caras': [cara.tempId, planas[j][0].tempId], 'donde': [mm(x) for x in medio]})
+    return paredes
+
+
+def roscas(diseno, arriba):
+    """Roscas interiores del componente raíz: diámetro y largo de cada cara roscada. La de un
+    taladro con macho no entrega sus caras, así que se toman las del taladro."""
+    rasgos = diseno.rootComponent.features
+    halladas = {}
+    for r in rasgos.threadFeatures:                                # [FUSION]
+        if not r.isSuppressed:
+            halladas[r.entityToken] = (r.name, r, list(r.inputCylindricalFaces or []))
+    for t in rasgos.holeFeatures:                                  # [FUSION]
+        if not t.isSuppressed and t.holeTapType == adsk.fusion.HoleTapTypes.TappedHoleTapType and t.thread:
+            halladas[t.thread.entityToken] = (t.name, t.thread, list(t.sideFaces))
+    filas = []
+    for nombre, rosca, caras in halladas.values():
+        datos = rosca.threadInfo                                   # [FUSION] ThreadInfo
+        if not datos.isInternal:
+            continue
+        antes = len(filas)
+        for cara in caras:
+            info = info_cilindro(cara, arriba)
+            if not info or 2 * info['radio'] > datos.majorDiameter * 1.05:   # un avellanado no lleva rosca
+                continue
+            filas.append({'operacion': nombre, 'diametro_mm': mm(datos.majorDiameter),
+                          'largo_mm': mm(info['altura'] if rosca.isFullLength else rosca.threadLength.value),
+                          'caras': [cara.tempId], 'donde': punto_mm(cara.pointOnFace)})
+        if len(filas) == antes:
+            filas.append({'operacion': nombre, 'nota': 'sin cara cilíndrica que medir'})
+    return filas
+
+
 def lanzar_rayo(raiz, origen, direccion):
     """[(cara, distancia en cm)] ordenado de más cerca a más lejos."""
     # [FUSION] Component.findBRepUsingRay: caras que corta el rayo y dónde.

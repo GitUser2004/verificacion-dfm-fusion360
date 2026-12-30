@@ -1,5 +1,27 @@
 # Prototipo: primera versión del verificador
 
+## Versión 3 (rama `version-3`, 30-dic-2026)
+
+La versión 2 con los 13 límites de fresado en el motor: 20 reglas contra 10. **Probada solo sin Fusion** (47 y 42
+pruebas), así que las mediciones nuevas todavía no corrieron sobre una pieza real.
+
+| Límite nuevo | Aviso | Violación | De dónde sale la medida |
+|---|---|---|---|
+| Profundidad / diámetro de fresa | 6 | - | La fresa más gruesa que cabe en la cavidad |
+| Diámetro de agujero | 3 mm | 2.5 mm | Los agujeros que ya se medían |
+| Espesor de pared | 0.8 mm | 0.5 mm | `separacion_minima`: solo la pared más delgada |
+| Altura / espesor de pared | 8 | 15 | `paredes_verticales`: caras planas paralelas a la herramienta |
+| Largo de rosca / diámetro | 2 | 1.5 | `roscas`: interiores, del componente raíz |
+| Recorridos de la máquina | - | los del perfil | La caja que envuelve la pieza, en cualquier orientación recta |
+
+- Si una medición nueva falla, se anota en «Sin medir» y el resto se revisa igual.
+- Las paredes se buscan hasta 2 mm (`PARED_INTERES_MM`): sus umbrales no pueden pasar de ahí.
+- Con la fresa del perfil (alcance 19.99 mm) la regla de profundidad / fresa no llega a verse: antes actúa el alcance.
+- Los umbrales nuevos se ven en el panel con su fuente y se cambian desde el perfil, todavía no con frases.
+
+Falta comprobarlo en Fusion, medir cuánto tardan las paredes en piezas grandes y repetir las demos 18, 21 y 22.
+El torneado sigue fuera del add-in.
+
 ## Versión 2 (rama `version-2`, 28-dic-2026)
 
 Mismo motor de reglas. **Probada solo sin Fusion** (40 y 38 pruebas). Las cifras de más abajo son de la versión 1.
@@ -17,8 +39,8 @@ Falta: comprobarlo en Fusion, y revisar solo lo que cambió (antes hay que medir
 Desde esta carpeta, sin Fusion:
 
 ```bash
-python test_prototipo.py      # 39 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
-python test_sesion.py         # 34 pruebas: el ciclo completo con una pieza simulada
+python test_prototipo.py      # 47 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
+python test_sesion.py         # 42 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08
@@ -251,6 +273,6 @@ Por hacer:
 - más casos con dos o más candidatos, para saber si el modelo aporta algo al elegir el parámetro;
 - que el motor trate como recomendación lo que se escribe con «sugiero», «lo ideal» o «preferiría»: hoy solo avisa de
   la duda, y es el error más repetido entre los modelos;
-- las reglas validadas que aún no están en el código: altura/espesor de pared, agujero mínimo, largo y salida
-  de rosca (ver `docs/validacion_reglas.md`, sección 8);
-- espesor de pared y accesibilidad (reglas deseables), que hoy solo están en las demos.
+- las reglas de torneado, y la salida de rosca y la profundidad de ranura, que no tienen medida
+  (ver `docs/validacion_reglas.md`, sección 8);
+- accesibilidad (regla deseable), que hoy solo está en las demos.

@@ -4,15 +4,18 @@ Solo mide; no compara con umbrales (eso es del motor). Usa las mediciones de
 demos/comun.py, que se pasa como argumento 'c': así este archivo no importa
 Fusion y se puede probar fuera con un doble.
 
-Límites: un solo eje de herramienta, el primer cuerpo sólido, y las cavidades
-salen de las extrusiones de corte del historial.
+Límites: un solo eje de herramienta, el primer cuerpo sólido, las cavidades salen de
+las extrusiones de corte del historial, la altura de pared solo se mide entre caras
+planas y las roscas solo en el componente raíz.
 """
 VUELTA_COMPLETA = 0.95   # fracción de cilindro desde la que es un agujero y no un redondeo
+PARED_INTERES_MM = 2.0   # hasta qué espesor se buscan paredes; los umbrales de pared no pueden pasarlo
 
 
 def extraer(diseno, c, eje=(0, 0, 1)):
     solidos = [b for b in diseno.rootComponent.bRepBodies if b.isSolid]
     ctx = {'radios_internos': [], 'agujeros': [], 'cavidades': [], 'no_medido': [],
+           'pieza_mm': None, 'paredes': [], 'paredes_altas': [], 'roscas': [],
            'topologia': {
                'cuerpos': len(solidos),
                'sin_unir': len(solidos) > 1 and c.falta_unir(diseno, solidos),
@@ -27,7 +30,34 @@ def extraer(diseno, c, eje=(0, 0, 1)):
     _esquinas_vivas(ctx, diseno, cuerpo, arriba, c)
     _cilindros(ctx, cuerpo, arriba, c)
     _cavidades(ctx, diseno, cuerpo, arriba, c)
+    _aparte(ctx, 'Tamaño de la pieza',
+            lambda: ctx.update(pieza_mm=[c.mm(e) for e in c.extension_caja(cuerpo.boundingBox)]))
+    _aparte(ctx, 'Espesor de pared', lambda: _pared(ctx, cuerpo, c))
+    _aparte(ctx, 'Altura de pared', lambda: ctx['paredes_altas'].extend(c.paredes_verticales(cuerpo, arriba)))
+    _aparte(ctx, 'Roscas', lambda: _roscas(ctx, diseno, arriba, c))
     return ctx
+
+
+def _aparte(ctx, que, medir):
+    """Una medida que falla se anota y no deja sin revisar lo demás."""
+    try:
+        medir()
+    except Exception as e:
+        ctx['no_medido'].append({'operacion': que, 'motivo': (str(e).splitlines() or [repr(e)])[0]})
+
+
+def _pared(ctx, cuerpo, c):
+    s = c.separacion_minima(cuerpo, PARED_INTERES_MM / 10)['por_tipo'].get('pared')
+    if s:
+        ctx['paredes'].append({'espesor_mm': s['valor_mm'], 'caras': s['caras'], 'donde': s['ubicacion_mm']})
+
+
+def _roscas(ctx, diseno, arriba, c):
+    for fila in c.roscas(diseno, arriba):
+        if fila.get('nota'):
+            ctx['no_medido'].append({'operacion': fila['operacion'], 'motivo': fila['nota']})
+        else:
+            ctx['roscas'].append(fila)
 
 
 def _esquinas_vivas(ctx, diseno, cuerpo, arriba, c):

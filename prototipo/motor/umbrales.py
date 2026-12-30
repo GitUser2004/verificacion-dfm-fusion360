@@ -32,6 +32,23 @@ UMBRALES = {
                                    'SolidWorks 2.75, NPTEL 3, Hubs y Xometry 4'),
     'relacion_agujero_limite': Umbral('Agujero: profundidad / diámetro', 'violacion', 2, 40, (8, 10),
                                       'SendCutSend 8, Hubs y CNCCookbook 10; hasta 40 con broca especial'),
+    'profundidad_por_fresa_max': Umbral('Cavidad: profundidad / diámetro de fresa', 'aviso', 2, 15, (5, 10),
+                                        'CNCCookbook: 5 en acero, 10 en aluminio'),
+    'agujero_diametro_min_mm': Umbral('Agujero: diámetro mínimo (mm)', 'violacion', 0.5, 6, (2.5, 3),
+                                      'Xometry 2.5, SolidWorks 3'),
+    'agujero_diametro_recomendado_mm': Umbral('Agujero: diámetro recomendado (mm)', 'aviso', 0.5, 6, (2.5, 3),
+                                              'NPTEL y SolidWorks 3'),
+    # el extractor mide paredes hasta 2 mm (PARED_INTERES_MM): el máximo no puede pasar de ahí
+    'pared_min_mm': Umbral('Pared: espesor mínimo (mm)', 'violacion', 0.2, 2, (0.5, 0.8), 'RapidDirect, 6061: 0.5'),
+    'pared_recomendada_mm': Umbral('Pared: espesor recomendado (mm)', 'aviso', 0.3, 2, (0.79, 0.8),
+                                   'Xometry 0.794, RapidDirect 0.8'),
+    'altura_pared_max': Umbral('Pared: altura / espesor recomendado', 'aviso', 3, 30, (8, 10),
+                               'SendCutSend 8, Xometry 10'),
+    'altura_pared_limite': Umbral('Pared: altura / espesor máximo', 'violacion', 5, 40, (15, 15),
+                                  'RapidDirect: 15 sin apoyo'),
+    'rosca_min': Umbral('Rosca: largo mínimo / diámetro', 'violacion', 0.8, 3, (1.2, 1.8),
+                        'CNCCookbook 1.5; cálculo propio 1.2 a 1.8'),
+    'rosca_recomendada': Umbral('Rosca: largo recomendado / diámetro', 'aviso', 1, 3, (2, 2), 'Nord-Lock: 2 en aluminio'),
 }
 DIAMETRO, ALCANCE = (0.2, 50.0), (0.5, 300.0)   # mm
 ALCANCE_ESTIMADO = 3.0   # x diámetro, si no se sabe: las fresas DIN 6527 de Ø6 dan de 3 a 3.8

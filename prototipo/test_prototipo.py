@@ -12,7 +12,7 @@ from agente.modelos import LMStudio, Modelo, Respaldo
 from agente.segundo_plano import EnSegundoPlano
 from demo_agente import evaluar_modelo, resumen
 from demo_modelos import azar
-from extractor import extraer
+from extractor import PARED_INTERES_MM, extraer
 from motor.catalogo import REGLAS, umbrales_fresado
 from motor.nucleo import evaluar
 from motor.umbrales import UMBRALES, comparar, con_ajustes, revisar_ajustes, tabla, texto
@@ -88,6 +88,75 @@ def test_agujero():
     assert f(31) == [('relacion_agujero', 'violacion')]
 
 
+def de(u=U, **ctx):
+    return ids(evaluar(con(**ctx), REGLAS, u))
+
+
+def perfil_con(*fresas, recorridos=None):
+    f = {'herramientas': [{'diametro_mm': d, 'alcance_mm': 100.0} for d in fresas]}
+    if recorridos:
+        f['maquina'] = {'recorridos_mm': recorridos}
+    return umbrales_fresado({'fresado': f})
+
+
+def test_diametro_minimo_de_agujero():
+    def hoyo(d):
+        return de(agujeros=[{'diametro_mm': d, 'profundidad_mm': 2 * d}])
+    assert hoyo(2.0) == [('diametro_agujero', 'violacion')]
+    assert hoyo(2.8) == [('diametro_agujero_recomendado', 'aviso')]
+    assert hoyo(3.0) == []
+
+
+def test_profundidad_por_diametro_de_fresa():
+    def fondo(prof, *fresas):
+        return de(perfil_con(*fresas), cavidades=[{'operacion': 'Caja', 'profundidad_mm': prof, 'ancho_mm': 20.0}])
+    assert fondo(40.0, 6.0) == [('profundidad_fresa', 'aviso')]
+    assert fondo(36.0, 6.0) == []
+    assert fondo(40.0, 6.0, 12.0) == []                                   # con la de 12 son 3.3 diámetros
+    assert fondo(40.0, 6.0, 25.0) == [('profundidad_fresa', 'aviso')]     # la de 25 no cabe
+    # con la fresa del perfil ni siquiera llega: manda lo más grave
+    assert de(cavidades=[{'operacion': 'Caja', 'profundidad_mm': 40.0, 'ancho_mm': 20.0}]) == [
+        ('alcance_herramienta', 'violacion')]
+
+
+def test_recorridos_de_la_maquina():
+    u = perfil_con(6.0, recorridos=[762, 406, 508])
+
+    def mide(*lados):
+        res = evaluar(con(pieza_mm=list(lados)), REGLAS, u)
+        assert len({v.hallazgo.donde for v in res.violaciones}) == len(res.violaciones)   # se distinguen al recalcular
+        return sorted((v.regla.id, v.hallazgo.medido, v.limite) for v in res.violaciones)
+    assert mide(100, 800, 500) == [('recorridos', 800, 762)]
+    assert mide(500, 500, 500) == [('recorridos', 500, 406)]
+    assert mide(900, 100, 600) == [('recorridos', 600, 508), ('recorridos', 900, 762)]
+    assert mide(406, 762, 508) == []                                       # cabe girada
+    assert de(pieza_mm=[900, 900, 900]) == []                              # sin máquina en el perfil
+
+
+def test_espesor_de_pared():
+    def mide(e):
+        return de(paredes=[{'espesor_mm': e, 'caras': [1, 2], 'donde': [0, 0, 0]}])
+    assert mide(0.4) == [('pared', 'violacion')]
+    assert mide(0.6) == [('pared_recomendada', 'aviso')]
+    assert mide(0.8) == []
+
+
+def test_altura_de_pared():
+    def mide(alto):
+        return de(paredes_altas=[{'altura_mm': alto, 'espesor_mm': 2.0, 'caras': [1, 2], 'donde': [0, 0, 0]}])
+    assert mide(16.0) == []
+    assert mide(17.0) == [('altura_pared', 'aviso')]
+    assert mide(32.0) == [('altura_pared_limite', 'violacion')]
+
+
+def test_largo_de_rosca():
+    def mide(largo):
+        return de(roscas=[{'operacion': 'Rosca1', 'diametro_mm': 6.0, 'largo_mm': largo}])
+    assert mide(6.0) == [('rosca_corta', 'violacion')]
+    assert mide(10.0) == [('rosca_recomendada', 'aviso')]
+    assert mide(12.0) == []
+
+
 def test_lo_que_quiza_falta_terminar_es_pendiente_hasta_la_revision_final():
     viva = {'radio_mm': 0.0, 'profundidad_mm': 10}
     sin_redondear, no_cupo = (con(radios_internos=[dict(viva, sin_redondear=x)]) for x in (True, False))
@@ -127,7 +196,8 @@ def test_una_regla_rota_no_detiene_a_las_demas():
     ctx = {'radios_internos': [{'radio_mm': 1.0, 'profundidad_mm': 20}], 'agujeros': [],
            'topologia': {'cuerpos': 1, 'vacios': 0, 'no_variedad': 0}}   # falta 'cavidades'
     res = evaluar(ctx, REGLAS, U)
-    assert {f[0] for f in res.fallos} == {'ancho_ranura', 'alcance_herramienta', 'relacion_cavidad'} and len(res.violaciones) == 1
+    assert {f[0] for f in res.fallos} == {'ancho_ranura', 'alcance_herramienta', 'relacion_cavidad',
+                                        'profundidad_fresa'} and len(res.violaciones) == 1
 
 
 class Fijo(Modelo):
@@ -198,7 +268,8 @@ def pieza_falsa(**cambios):
     datos = dict(isSolid=True, shells=[N(isVoid=False)], edges=[arista, punta], concaveEdges=[arista],
                  faces=[cilindro(1, .1, 1.2, .25, 'a'), cilindro(2, .15, 2.8, .5, 'b'),
                         cilindro(3, .15, 2.8, .5, 'b'), cilindro(4, 2, 3, .25, 'c', concava=False),
-                        pared(5, 2.5), pared(6, 7.5)])
+                        pared(5, 2.5), pared(6, 7.5)],
+                 boundingBox=N(minPoint=N(x=0, y=0, z=0), maxPoint=N(x=10, y=6, z=2)))
     datos.update(cambios)
     return N(**datos)
 
@@ -210,7 +281,15 @@ COMUN = N(vector_unitario=tuple, mm=lambda x: round(x * 10, 4), punto_mm=list, i
           revisar_cavidades_por_operacion=lambda d, e, cfg, cuerpo: ([], {'cavidades': [
               {'operacion': 'Ranura', 'caras': [5, 6], 'profundidad_mm': 26.0, 'ancho_mm': 4.0},
               {'operacion': 'Taladro', 'caras': [2, 3], 'profundidad_mm': 28.0, 'ancho_mm': 3.0},
-              {'operacion': 'Socavado', 'caras': [9], 'nota': 'corte lateral', 'lateral': True}]}))
+              {'operacion': 'Socavado', 'caras': [9], 'nota': 'corte lateral', 'lateral': True}]}),
+          extension_caja=lambda b: [getattr(b.maxPoint, e) - getattr(b.minPoint, e) for e in 'xyz'],
+          separacion_minima=lambda cuerpo, cm: {'por_tipo': {'pared': {
+              'valor_mm': 0.6, 'ubicacion_mm': [1, 2, 3], 'caras': [5, 6]}}},
+          paredes_verticales=lambda cuerpo, arriba: [
+              {'altura_mm': 30.0, 'espesor_mm': 2.0, 'caras': [5, 6], 'donde': [0, 0, 0]}],
+          roscas=lambda d, arriba: [
+              {'operacion': 'Rosca1', 'diametro_mm': 6.0, 'largo_mm': 6.0, 'caras': [2], 'donde': [0, 0, 0]},
+              {'operacion': 'Rosca2', 'nota': 'sin cara cilíndrica que medir'}])
 
 
 def diseno(*cuerpos, en_componentes=()):
@@ -225,9 +304,22 @@ def test_extractor():
     agujero, = ctx['agujeros']
     assert (agujero['diametro_mm'], agujero['profundidad_mm'], agujero['caras']) == (3.0, 28.0, [2, 3])
     assert [c['operacion'] for c in ctx['cavidades']] == ['Ranura']     # el taladro no se cuenta dos veces
-    assert [n['operacion'] for n in ctx['no_medido']] == ['Socavado']   # lo que no se midió queda dicho
+    assert [n['operacion'] for n in ctx['no_medido']] == ['Socavado', 'Rosca2']   # lo no medido queda dicho
+    assert ctx['pieza_mm'] == [100.0, 60.0, 20.0]
+    assert ctx['paredes'] == [{'espesor_mm': 0.6, 'caras': [5, 6], 'donde': [1, 2, 3]}]
+    assert ctx['paredes_altas'][0]['altura_mm'] == 30.0
+    assert [r['operacion'] for r in ctx['roscas']] == ['Rosca1']
+    assert {'pared_recomendada', 'altura_pared', 'rosca_corta'} <= set(dict(ids(evaluar(ctx, REGLAS, U))))
     res = evaluar(ctx, REGLAS, U)
     assert not res.fallos and {'radio_herramienta', 'ancho_ranura', 'relacion_agujero_recomendada'} <= set(dict(ids(res)))
+
+
+def test_una_medicion_nueva_que_falla_no_tumba_la_revision():
+    def roto(*a):
+        raise RuntimeError('sin API')
+    ctx = extraer(diseno(pieza_falsa()), N(**dict(vars(COMUN), separacion_minima=roto, roscas=roto)))
+    assert [n['operacion'] for n in ctx['no_medido']] == ['Socavado', 'Espesor de pared', 'Roscas']
+    assert ctx['radios_internos'] and ctx['paredes'] == [] and ctx['roscas'] == []
 
 
 def test_una_esquina_viva_falta_redondearla_salvo_que_la_haya_dejado_un_redondeo():
@@ -410,7 +502,8 @@ def test_catalogo_de_umbrales():
     assert not comparar(U, {'relacion_max': 5})[0]['nota']
     u = con_ajustes(U, {'fresas': [{'diametro_mm': 4, 'alcance_mm': 12}]})
     assert u['radio_herr_mm'] == 2 and U['radio_herr_mm'] == 3
-    assert [f['clave'] for f in tabla(u, {'fresas'}) if f['cambiado']] == ['fresas'] and len(tabla(u)) == 7
+    assert [f['clave'] for f in tabla(u, {'fresas'}) if f['cambiado']] == ['fresas'] and len(tabla(u)) == 16
+    assert max(UMBRALES[k].maximo for k in ('pared_min_mm', 'pared_recomendada_mm')) <= PARED_INTERES_MM
     buenos, rechazos = revisar_ajustes(U, {'relacion_max': 4, 'color': 1, 'relacion_agujero_max': 0})
     assert buenos == {} and len(rechazos) == 2   # igual al vigente, desconocido y fuera de rango
     malos = {'relacion_max': 'cuatro', 'relacion_agujero_max': float('nan'), 'fresas': [{'diametro_mm': 6}]}
