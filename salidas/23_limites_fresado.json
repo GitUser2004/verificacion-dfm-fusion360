@@ -1,0 +1,660 @@
+{
+  "id": "20261230_172723_790100",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "ok  placa lisa de 100 x 60 x 20",
+      "ok  caja a 2 mm del borde, 20 de fondo",
+      "ok  caja a 0.6 mm del borde, 4 de fondo",
+      "ok  caja a 0.4 mm del borde, 8 de fondo",
+      "ok  nervio de 1.5 entre dos cajas de 15",
+      "ok  nervio de 1.5 girado 30 grados",
+      "ok  tubo de 1 mm de pared y 20 de alto",
+      "ok  agujeros de 2 y 2.8 mm",
+      "ok  bloque de 800 mm",
+      "ok  taladro M6 de 12 de fondo, largo de rosca de Fusion",
+      "ok  taladro M6 con 9 de rosca, justo 1.5 diámetros",
+      "ok  taladro M6 con 12 de rosca, justo 2 diámetros",
+      "ok  rosca M6 de 12 que una caja deja en 5",
+      "ok  rosca 1/4-20 UNC de 10",
+      "ok  rosca M6 en un cuerpo con el eje acostado",
+      "      sin medir: Lateral (corte lateral: no entra por el eje de herramienta)",
+      "ok  taladro M6 con 6 de rosca",
+      "ok  taladro M6 abocardado, 10 de rosca",
+      "ok  hueco de 5 mm con rosca M6 entera de 10",
+      "ok  hueco de 5 mm con 6 de rosca M6",
+      "ok  perno M6 con rosca exterior",
+      "ok  hueco con rosca M6 modelada",
+      "21 de 21 como se espera"
+    ],
+    "casos": [
+      {
+        "caso": "placa lisa de 100 x 60 x 20",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            100.0,
+            60.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              60.0,
+              20.0
+            ],
+            [
+              100.0,
+              20.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [],
+        "fusion": []
+      },
+      {
+        "caso": "caja a 2 mm del borde, 20 de fondo",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            40.0,
+            30.0,
+            30.0
+          ],
+          "pared": 2.0,
+          "altas": [
+            [
+              2.0,
+              20.0
+            ],
+            [
+              5.0,
+              20.0
+            ],
+            [
+              5.0,
+              20.0
+            ],
+            [
+              20.0,
+              20.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso radio_recomendado: 4 mm (se pide >= 6.667)",
+          "aviso radio_recomendado: 4 mm (se pide >= 6.667)",
+          "aviso radio_recomendado: 4 mm (se pide >= 6.667)",
+          "aviso radio_recomendado: 4 mm (se pide >= 6.667)",
+          "violacion alcance_herramienta: 20 mm (se pide <= 19.99)",
+          "aviso altura_pared: 10 alto/espesor (se pide <= 8)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "caja a 0.6 mm del borde, 4 de fondo",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            40.0,
+            30.0,
+            30.0
+          ],
+          "pared": 0.6,
+          "altas": [
+            [
+              0.6,
+              4.0
+            ],
+            [
+              5.0,
+              4.0
+            ],
+            [
+              5.0,
+              4.0
+            ],
+            [
+              20.0,
+              4.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso pared_recomendada: 0.6 mm (se pide >= 0.8)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "caja a 0.4 mm del borde, 8 de fondo",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            40.0,
+            30.0,
+            30.0
+          ],
+          "pared": 0.4,
+          "altas": [
+            [
+              0.4,
+              8.0
+            ],
+            [
+              5.0,
+              8.0
+            ],
+            [
+              5.0,
+              8.0
+            ],
+            [
+              20.0,
+              8.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion pared: 0.4 mm (se pide >= 0.5)",
+          "violacion altura_pared_limite: 20 alto/espesor (se pide <= 15)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "nervio de 1.5 entre dos cajas de 15",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            30.0
+          ],
+          "pared": 1.5,
+          "altas": [
+            [
+              1.5,
+              15.0
+            ],
+            [
+              8.0,
+              15.0
+            ],
+            [
+              10.0,
+              15.0
+            ],
+            [
+              10.0,
+              15.0
+            ],
+            [
+              10.0,
+              15.0
+            ],
+            [
+              10.0,
+              15.0
+            ],
+            [
+              10.0,
+              15.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "aviso altura_pared: 10 alto/espesor (se pide <= 8)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "nervio de 1.5 girado 30 grados",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            100.0,
+            100.0,
+            30.0
+          ],
+          "pared": 1.5,
+          "altas": [
+            [
+              1.5,
+              15.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "pendiente radio_herramienta: 0 mm (se pide >= 3)",
+          "aviso altura_pared: 10 alto/espesor (se pide <= 8)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "tubo de 1 mm de pared y 20 de alto",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "pared": 1.0,
+          "altas": [],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [],
+        "fusion": []
+      },
+      {
+        "caso": "agujeros de 2 y 2.8 mm",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              40.0,
+              20.0
+            ],
+            [
+              60.0,
+              20.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion diametro_agujero: 2 mm (se pide >= 2.5)",
+          "aviso diametro_agujero_recomendado: 2.8 mm (se pide >= 3)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "bloque de 800 mm",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            800.0,
+            100.0,
+            50.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              100.0,
+              50.0
+            ],
+            [
+              800.0,
+              50.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion recorridos: 800 mm (se pide <= 762)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "taladro M6 de 12 de fondo, largo de rosca de Fusion",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              10.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso rosca_recomendada: 1.66667 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "taladro M6 con 9 de rosca, justo 1.5 diámetros",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              9.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso rosca_recomendada: 1.5 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "taladro M6 con 12 de rosca, justo 2 diámetros",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              12.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [],
+        "fusion": []
+      },
+      {
+        "caso": "rosca M6 de 12 que una caja deja en 5",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              10.0,
+              10.0
+            ],
+            [
+              10.0,
+              10.0
+            ],
+            [
+              20.0,
+              10.0
+            ],
+            [
+              20.0,
+              10.0
+            ]
+          ],
+          "roscas": [
+            [
+              6.0,
+              5.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion rosca_corta: 0.833333 largo/diám (se pide >= 1.5)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "rosca 1/4-20 UNC de 10",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.35,
+              10.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso rosca_recomendada: 1.5748 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "rosca M6 en un cuerpo con el eje acostado",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              40.0,
+              20.0
+            ],
+            [
+              60.0,
+              20.0
+            ]
+          ],
+          "roscas": [
+            [
+              6.0,
+              6.0
+            ]
+          ]
+        },
+        "no_medido": [
+          {
+            "operacion": "Lateral",
+            "motivo": "corte lateral: no entra por el eje de herramienta"
+          }
+        ],
+        "todas": [
+          "violacion rosca_corta: 1 largo/diám (se pide >= 1.5)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "taladro M6 con 6 de rosca",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              6.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion rosca_corta: 1 largo/diám (se pide >= 1.5)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "taladro M6 abocardado, 10 de rosca",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            25.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              10.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso rosca_recomendada: 1.66667 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "hueco de 5 mm con rosca M6 entera de 10",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              10.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "aviso rosca_recomendada: 1.66667 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "hueco de 5 mm con 6 de rosca M6",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              6.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion rosca_corta: 1 largo/diám (se pide >= 1.5)"
+        ],
+        "fusion": []
+      },
+      {
+        "caso": "perno M6 con rosca exterior",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            28.0
+          ],
+          "pared": null,
+          "altas": [
+            [
+              40.0,
+              20.0
+            ],
+            [
+              60.0,
+              20.0
+            ]
+          ],
+          "roscas": []
+        },
+        "no_medido": [],
+        "todas": [],
+        "fusion": []
+      },
+      {
+        "caso": "hueco con rosca M6 modelada",
+        "malos": [],
+        "leido": {
+          "pieza": [
+            60.0,
+            40.0,
+            20.0
+          ],
+          "pared": null,
+          "altas": [],
+          "roscas": [
+            [
+              6.0,
+              10.0
+            ]
+          ]
+        },
+        "no_medido": [],
+        "todas": [
+          "violacion radio_herramienta: 2.5175 mm (se pide >= 3)",
+          "aviso radio_recomendado: 3.0735 mm (se pide >= 4)",
+          "violacion ancho_ranura: 5.035 mm (se pide >= 6)",
+          "aviso rosca_recomendada: 1.66667 largo/diám (se pide >= 2)"
+        ],
+        "fusion": []
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 33442.303
+}

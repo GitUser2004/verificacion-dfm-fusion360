@@ -1,0 +1,239 @@
+{
+  "id": "20261230_172630_9c5302",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "ok  pared: Cambiar borde de 0.4 mm a 0.6 mm  1126 ms  queda [['pared_recomendada', 'aviso']]",
+      "ok  altura_pared_limite: Cambiar fondo de 18 mm a 14.2 mm  1158 ms  queda [['radio_recomendado', 'aviso'], ['altura_pared', 'aviso']]",
+      "ok  diametro_agujero: Cambiar d_agujero de 2 mm a 2.7 mm  87 ms  queda [['diametro_agujero_recomendado', 'aviso']]",
+      "ok  recorridos: Cambiar largo de 800 mm a 723.90 mm  58 ms  queda []",
+      "ok  rosca_corta: Cambiar d7 (Hole1-Thread1) de 6.00 mm a 9.5 mm  207 ms  queda [['rosca_recomendada', 'aviso']]",
+      "ok  rosca_corta: Cambiar d6 (Thread1) de 6 mm a 9.5 mm  210 ms  queda [['rosca_recomendada', 'aviso']]"
+    ],
+    "correcciones": [
+      {
+        "regla": "pared",
+        "malos": [],
+        "item": {
+          "regla": "pared",
+          "nivel": "violacion",
+          "texto": "Pared de 0.4 mm: más delgada que el mínimo",
+          "detalle": "Mide 0.4, se pide al menos 0.5 mm",
+          "operacion": "Redondeo, Base",
+          "veces": 1,
+          "caras": 2
+        },
+        "ms": 1126,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar borde de 0.4 mm a 0.6 mm",
+          "ms_pruebas": 1122,
+          "candidatos": [
+            "borde"
+          ],
+          "parametro": "borde",
+          "de": "0.4 mm",
+          "a": "0.6 mm",
+          "avisos": [
+            "pared_recomendada"
+          ],
+          "fuente": "motor",
+          "explicacion": "Es el único que mueve esta medida."
+        },
+        "despues": [
+          [
+            "pared_recomendada",
+            "aviso"
+          ]
+        ]
+      },
+      {
+        "regla": "altura_pared_limite",
+        "malos": [],
+        "item": {
+          "regla": "altura_pared_limite",
+          "nivel": "violacion",
+          "texto": "Pared demasiado esbelta: 18 mm de alto por 1 de espesor",
+          "detalle": "Mide 18, se pide como máximo 15 alto/espesor",
+          "operacion": "Caja, Base",
+          "veces": 1,
+          "caras": 2
+        },
+        "ms": 1158,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar fondo de 18 mm a 14.2 mm",
+          "ms_pruebas": 1154,
+          "candidatos": [
+            "fondo",
+            "borde"
+          ],
+          "parametro": "fondo",
+          "de": "18 mm",
+          "a": "14.2 mm",
+          "avisos": [
+            "altura_pared"
+          ],
+          "fuente": "Respaldo",
+          "explicacion": "Mueven la medida por igual: fondo, borde."
+        },
+        "despues": [
+          [
+            "radio_recomendado",
+            "aviso"
+          ],
+          [
+            "altura_pared",
+            "aviso"
+          ]
+        ]
+      },
+      {
+        "regla": "diametro_agujero",
+        "malos": [],
+        "item": {
+          "regla": "diametro_agujero",
+          "nivel": "violacion",
+          "texto": "Agujero de 2 mm: más chico que el mínimo",
+          "detalle": "Mide 2, se pide al menos 2.5 mm",
+          "operacion": "Hole1",
+          "veces": 1,
+          "caras": 1
+        },
+        "ms": 87,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar d_agujero de 2 mm a 2.7 mm",
+          "ms_pruebas": 85,
+          "candidatos": [
+            "d_agujero"
+          ],
+          "parametro": "d_agujero",
+          "de": "2 mm",
+          "a": "2.7 mm",
+          "avisos": [
+            "diametro_agujero_recomendado"
+          ],
+          "fuente": "motor",
+          "explicacion": "Es el único que mueve esta medida."
+        },
+        "despues": [
+          [
+            "diametro_agujero_recomendado",
+            "aviso"
+          ]
+        ]
+      },
+      {
+        "regla": "recorridos",
+        "malos": [],
+        "item": {
+          "regla": "recorridos",
+          "nivel": "violacion",
+          "texto": "La pieza mide 800 mm de un lado: no entra en la máquina",
+          "detalle": "Mide 800, se pide como máximo 762 mm",
+          "operacion": null,
+          "veces": 1,
+          "caras": 0
+        },
+        "ms": 58,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar largo de 800 mm a 723.90 mm",
+          "ms_pruebas": 56,
+          "candidatos": [
+            "largo"
+          ],
+          "parametro": "largo",
+          "de": "800 mm",
+          "a": "723.90 mm",
+          "avisos": [],
+          "fuente": "motor",
+          "explicacion": "Es el único que mueve esta medida."
+        },
+        "despues": []
+      },
+      {
+        "regla": "rosca_corta",
+        "malos": [],
+        "item": {
+          "regla": "rosca_corta",
+          "nivel": "violacion",
+          "texto": "Rosca D6 de 6 mm: más corta que el mínimo",
+          "detalle": "Mide 1, se pide al menos 1.5 largo/diám",
+          "operacion": "Hole1-Thread1",
+          "veces": 1,
+          "caras": 1
+        },
+        "ms": 207,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar d7 (Hole1-Thread1) de 6.00 mm a 9.5 mm",
+          "ms_pruebas": 206,
+          "candidatos": [
+            "d7"
+          ],
+          "parametro": "d7",
+          "de": "6.00 mm",
+          "a": "9.5 mm",
+          "avisos": [
+            "rosca_recomendada"
+          ],
+          "fuente": "motor",
+          "explicacion": "Es el único que mueve esta medida."
+        },
+        "despues": [
+          [
+            "rosca_recomendada",
+            "aviso"
+          ]
+        ]
+      },
+      {
+        "regla": "rosca_corta",
+        "malos": [],
+        "item": {
+          "regla": "rosca_corta",
+          "nivel": "violacion",
+          "texto": "Rosca D6 de 6 mm: más corta que el mínimo",
+          "detalle": "Mide 1, se pide al menos 1.5 largo/diám",
+          "operacion": "Thread1",
+          "veces": 1,
+          "caras": 1
+        },
+        "ms": 210,
+        "consejo": {
+          "i": 0,
+          "fase": "propuesta",
+          "texto": "Cambiar d6 (Thread1) de 6 mm a 9.5 mm",
+          "ms_pruebas": 207,
+          "candidatos": [
+            "d6"
+          ],
+          "parametro": "d6",
+          "de": "6 mm",
+          "a": "9.5 mm",
+          "avisos": [
+            "rosca_recomendada"
+          ],
+          "fuente": "motor",
+          "explicacion": "Es el único que mueve esta medida."
+        },
+        "despues": [
+          [
+            "rosca_recomendada",
+            "aviso"
+          ]
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 15711.518
+}

@@ -43,6 +43,7 @@ Los umbrales se pasan como `clave=valor`, por ejemplo `radio_herr_mm=2 "eje=[0,0
 | `20_misma_receta` | Si los mismos parámetros dan siempre la misma pieza: caminos, orden de las aristas y recálculo completo | Documentos nuevos que cierra sin guardar |
 | `21_avisos_pasajeros` | Arma piezas sanas en distinto orden, las revisa tras cada operación con el verificador del prototipo y cuenta los avisos que se van solos y los pendientes; con `actual=true`, lo mismo sobre el diseño abierto | Documentos nuevos que cierra sin guardar; con `actual=true` mueve el marcador y lo devuelve |
 | `22_pendiente_o_error` | Arma casos que se ven igual, unos sin terminar y otros mal hechos, y comprueba que el verificador los distinga | Documentos nuevos que cierra sin guardar |
+| `23_limites_fresado` | Arma piezas de medidas conocidas y comprueba paredes, roscas, agujeros y tamaño contra las reglas nuevas del prototipo; con `corregir=true`, también el consejo; con `nist=4`, los tiempos | Documentos nuevos que cierra sin guardar |
 | `SondaEventos/` (add-in) | Registra los eventos de comando mientras modelas a mano | `salidas/eventos.jsonl` |
 
 `comun.py` tiene las comprobaciones y utilidades compartidas, `procesos.py` las reglas por

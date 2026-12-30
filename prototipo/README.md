@@ -2,8 +2,8 @@
 
 ## Versión 3 (rama `version-3`, 30-dic-2026)
 
-La versión 2 con los 13 límites de fresado en el motor: 20 reglas contra 10. **Probada solo sin Fusion** (47 y 42
-pruebas), así que las mediciones nuevas todavía no corrieron sobre una pieza real.
+La versión 2 con los 13 límites de fresado en el motor: 20 reglas contra 10. Probada con 47 y
+44 pruebas y dentro de Fusion 2707.1.38 (demo 23), en piezas propias de medidas conocidas.
 
 | Límite nuevo | Aviso | Violación | De dónde sale la medida |
 |---|---|---|---|
@@ -19,12 +19,33 @@ pruebas), así que las mediciones nuevas todavía no corrieron sobre una pieza r
 - Con la fresa del perfil (alcance 19.99 mm) la regla de profundidad / fresa no llega a verse: antes actúa el alcance.
 - Los umbrales nuevos se ven en el panel con su fuente y se cambian desde el perfil, todavía no con frases.
 
-Falta comprobarlo en Fusion, medir cuánto tardan las paredes en piezas grandes y repetir las demos 18, 21 y 22.
+| Qué se midió en Fusion | Resultado |
+|---|---|
+| Piezas de medidas conocidas (demo 23) | 21 de 21: mide lo que debe y saltan solo las reglas que deben |
+| Aconsejar, aplicar y revertir las reglas nuevas (`corregir=true`) | 6 de 6, y la pieza vuelve a ser la misma |
+| Avisos pasajeros en las 35 piezas sanas (demo 21) | Los mismos que antes: las reglas nuevas no agregan ninguno |
+| Pared de 0.5 mm de la semilla (demo 21) | Avisa en la operación que la crea; antes el add-in no la veía |
+| Ciclo completo y pendientes (demos 18 y 22) | 4 de 4, y 18 de 18 igual que antes |
+| Extraer en piezas de NIST de 247, 405 y 493 caras | 0.71, 1.0 y 2.6 s (antes 0.46, 0.85 y 2.5). Buscar paredes cuesta de 0.3 a 0.7 s |
+
+La primera corrida encontró dos errores que las pruebas con piezas simuladas no podían ver, los dos en las roscas: pedir
+`inputCylindricalFaces` falla si no se retrocede el historial, y el largo de rosca de un taladro es de una operación que
+no aparece en él. Además, `majorDiameter` de un M6 interior es 6.147 mm: se usa el diámetro nominal.
+
+Límites encontrados:
+
+- **La esbeltez se mide sobre el único eje de herramienta.** Una placa delgada modelada de pie sale como pared demasiado
+  esbelta aunque se pueda fresar acostada (pasa en FTC-07 de NIST).
+- La altura de una pared curva, como la de un tubo, no se mide; su espesor sí.
+- Un hueco con rosca *modelada* ya no parece un cilindro entero y sale como radio y ranura muy cerrados.
+- Se corrige una regla por vez: subir un agujero de 1.5 a 2.1 mm arregla su profundidad y deja su diámetro bajo el mínimo.
+
 El torneado sigue fuera del add-in.
 
 ## Versión 2 (rama `version-2`, 28-dic-2026)
 
-Mismo motor de reglas. **Probada solo sin Fusion** (40 y 38 pruebas). Las cifras de más abajo son de la versión 1.
+Mismo motor de reglas. Se escribió probándola solo sin Fusion; corrió por primera vez en Fusion el 30-dic-2026, con la
+versión 3: ciclo completo, cotas de operación y el add-in con sus eventos. Las cifras de más abajo son de la versión 1.
 
 - **Del defecto a la cota:** sigue cara, operación y cota, así que corrige también cotas de boceto y de operación,
   no solo parámetros de usuario. De una fórmula sube al parámetro del que depende.
@@ -34,13 +55,13 @@ Mismo motor de reglas. **Probada solo sin Fusion** (40 y 38 pruebas). Las cifras
 - **Registro:** cada revisión se anota en `VerificadorDFM/registro.jsonl`.
 - **Modelo:** Qwen3.5 4B.
 
-Falta: comprobarlo en Fusion, y revisar solo lo que cambió (antes hay que medir dónde se va el tiempo).
+Falta: revisar solo lo que cambió (antes hay que medir dónde se va el tiempo).
 
 Desde esta carpeta, sin Fusion:
 
 ```bash
 python test_prototipo.py      # 47 pruebas: motor, extractor, umbrales, modelos y avisos pasajeros
-python test_sesion.py         # 42 pruebas: el ciclo completo con una pieza simulada
+python test_sesion.py         # 44 pruebas: el ciclo completo con una pieza simulada
 python demo_motor.py          # el motor sobre un contexto de ejemplo
 python demo_umbrales.py       # frases a umbrales, sin modelo (con modelo: ver el archivo)
 python demo_agente.py         # el asesor sin modelo contra los 18 errores de la demo 08

@@ -245,7 +245,8 @@ class Verificador:
         base = limite if base is None else base
         return {'regla': v.regla.id, 'nivel': v.regla.nivel, 'sentido': v.regla.sentido,
                 'medido': v.hallazgo.medido - limite + base, 'umbral': base, 'unidad': v.regla.unidad,
-                'ubicacion_mm': list(v.hallazgo.donde or (0, 0, 0)), 'caras': list(v.hallazgo.caras)}
+                'ubicacion_mm': list(v.hallazgo.donde or (0, 0, 0)), 'caras': list(v.hallazgo.caras),
+                'operacion': v.hallazgo.extra.get('operacion')}
 
     def _revision_final(self):
         self._revisar(final=True)

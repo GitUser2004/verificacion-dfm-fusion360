@@ -23,6 +23,7 @@ llamada lleva [FUSION] y la lógica que decide qué medir o con qué resultado
 quedarse lleva [CALCULO].
 """
 import contextlib
+import fractions
 import math
 import re
 import time
@@ -332,7 +333,8 @@ def trazar(violaciones, origen, params, bocetos):
     """Completa cada violación con operaciones de origen y parámetros candidatos."""
     # [CALCULO] Cruce de los mapas anteriores: caras -> operaciones -> parámetros.
     for v in violaciones:
-        operaciones = []
+        # La rosca de un taladro no figura en sus caras ni en el historial: se sabe por la violación.
+        operaciones = [v['operacion']] if v.get('operacion') in params else []
         for cid in v.get('caras', []):
             for nombre in origen.get(cid, []):
                 if nombre not in operaciones:
@@ -625,32 +627,37 @@ def paredes_verticales(cuerpo, arriba):
     return paredes
 
 
+def diametro_nominal(datos):
+    """Diámetro nominal en mm. majorDiameter no sirve: en un M6 interior es 6.147 mm. threadSize viene en
+    mm o en pulgadas según el tipo; en las de tubo no es un diámetro, y ahí sí vale el mayor."""
+    mayor = datos.majorDiameter * 10.0                             # [FUSION] ThreadInfo
+    try:
+        tamano = float(sum(fractions.Fraction(x) for x in datos.threadSize.split()))   # '6.0', '1 3/8'
+    except ValueError:
+        return mm(datos.majorDiameter)
+    cercano = min((tamano, tamano * 25.4), key=lambda x: abs(x - mayor))
+    return round(cercano if abs(cercano - mayor) <= 0.1 * mayor else mayor, 4)
+
+
 def roscas(diseno, arriba):
-    """Roscas interiores del componente raíz: diámetro y largo de cada cara roscada. La de un
-    taladro con macho no entrega sus caras, así que se toman las del taladro."""
-    rasgos = diseno.rootComponent.features
-    halladas = {}
-    for r in rasgos.threadFeatures:                                # [FUSION]
-        if not r.isSuppressed:
-            halladas[r.entityToken] = (r.name, r, list(r.inputCylindricalFaces or []))
-    for t in rasgos.holeFeatures:                                  # [FUSION]
-        if not t.isSuppressed and t.holeTapType == adsk.fusion.HoleTapTypes.TappedHoleTapType and t.thread:
-            halladas[t.thread.entityToken] = (t.name, t.thread, list(t.sideFaces))
+    """Roscas interiores del componente raíz, también las de los taladros: diámetro nominal y largo."""
     filas = []
-    for nombre, rosca, caras in halladas.values():
-        datos = rosca.threadInfo                                   # [FUSION] ThreadInfo
-        if not datos.isInternal:
+    for r in diseno.rootComponent.features.threadFeatures:         # [FUSION]
+        if r.isSuppressed or seguro(lambda: r.timelineObject.isRolledBack, False) or not r.threadInfo.isInternal:
             continue
-        antes = len(filas)
-        for cara in caras:
+        # [FUSION] ThreadFeature.faces: inputCylindricalFaces obliga a retroceder el historial (demo 23).
+        huecos = {}   # un hueco puede venir partido en varias caras: mismo eje
+        for cara in r.faces:
             info = info_cilindro(cara, arriba)
-            if not info or 2 * info['radio'] > datos.majorDiameter * 1.05:   # un avellanado no lleva rosca
-                continue
-            filas.append({'operacion': nombre, 'diametro_mm': mm(datos.majorDiameter),
-                          'largo_mm': mm(info['altura'] if rosca.isFullLength else rosca.threadLength.value),
-                          'caras': [cara.tempId], 'donde': punto_mm(cara.pointOnFace)})
-        if len(filas) == antes:
-            filas.append({'operacion': nombre, 'nota': 'sin cara cilíndrica que medir'})
+            if info:
+                huecos.setdefault(info['centro'], []).append((cara, info['altura']))
+        for caras in huecos.values():
+            alto = max(a for _, a in caras)
+            largo = alto if r.isFullLength else min(alto, r.threadLength.value)
+            filas.append({'operacion': r.name, 'diametro_mm': diametro_nominal(r.threadInfo), 'largo_mm': mm(largo),
+                          'caras': [f.tempId for f, _ in caras], 'donde': punto_mm(caras[0][0].pointOnFace)})
+        if not huecos:
+            filas.append({'operacion': r.name, 'nota': 'sin cara cilíndrica que medir'})
     return filas
 
 

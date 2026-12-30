@@ -865,27 +865,64 @@ def test_las_paredes_verticales_se_miden_con_su_altura():
 
 
 def test_las_roscas_interiores_se_leen_del_historial():
+    """El doble se comporta como Fusion (demo 23): pedir inputCylindricalFaces falla si no se retrocede el historial,
+    y el diámetro mayor de un M6 interior es 6.147 mm."""
     c = cargar_comun(DEMOS)
     c.info_cilindro = lambda f, arriba: f.cil
 
-    def cara(i, radio, alto):
-        return N(tempId=i, pointOnFace=N(x=i / 10, y=0, z=0), cil={'radio': radio, 'altura': alto})
+    class Rosca:
+        isSuppressed, isFullLength, threadLength, timelineObject = False, True, None, N(isRolledBack=False)
+        threadInfo = N(isInternal=True, majorDiameter=0.6147, threadSize='6.0')
 
-    def rosca(nombre, caras, largo=None, interior=True, suprimida=False):
-        return N(name=nombre, entityToken=nombre, isSuppressed=suprimida, isFullLength=largo is None,
-                 threadLength=N(value=largo), inputCylindricalFaces=caras,
-                 threadInfo=N(isInternal=interior, majorDiameter=0.6))
-    con_macho = rosca('Roscado del taladro', None, largo=0.6)   # la de un taladro no da sus caras
-    taladro = N(name='Taladro1', isSuppressed=False, thread=con_macho,
-                holeTapType=c.adsk.fusion.HoleTapTypes.TappedHoleTapType,
-                sideFaces=[cara(1, 0.25, 1.0), cara(2, 0.5, 0.3)])   # la ancha es el avellanado cilíndrico
-    rasgos = N(holeFeatures=[taladro], threadFeatures=[
-        con_macho, rosca('Rosca1', [cara(3, 0.25, 1.2)]), rosca('Perno', [cara(4, 0.3, 1.0)], interior=False),
-        rosca('Vieja', [cara(5, 0.25, 1.0)], suprimida=True), rosca('Modelada', [N(tempId=6, cil=None)])])
-    filas = c.roscas(N(rootComponent=N(features=rasgos)), None)
-    medidas = sorted((f['operacion'], f['diametro_mm'], f['largo_mm'], f['caras']) for f in filas if 'nota' not in f)
-    assert medidas == [('Rosca1', 6.0, 12.0, [3]), ('Taladro1', 6.0, 6.0, [1])]
-    assert [f['operacion'] for f in filas if 'nota' in f] == ['Modelada']
+        def __init__(self, nombre, *caras, **cambios):
+            self.name, self.faces = nombre, caras
+            vars(self).update(cambios)
+
+        @property
+        def inputCylindricalFaces(self):
+            raise RuntimeError("3 : Didn't roll editing feature back.")
+
+    def cara(i, alto, centro=0):
+        return N(tempId=i, pointOnFace=N(x=i / 10, y=0, z=0), cil={'radio': 0.25, 'altura': alto, 'centro': centro})
+
+    def con_largo(cm):
+        return {'isFullLength': False, 'threadLength': N(value=cm)}
+    helicoide = N(tempId=9, cil=None)
+    filas = c.roscas(N(rootComponent=N(features=N(threadFeatures=[
+        Rosca('Entera', cara(1, 1.2)), Rosca('Parcial', cara(2, 1.5), **con_largo(0.6)),
+        Rosca('Recortada', cara(3, 0.5), **con_largo(1.0)),              # una caja le quitó parte del hueco
+        Rosca('Dos huecos', cara(4, 1.0, 'a'), cara(5, 0.8, 'b')),
+        Rosca('Partida', cara(6, 0.3, 'c'), cara(7, 1.0, 'c')),          # el mismo hueco en dos caras
+        Rosca('Modelada', helicoide, cara(8, 1.0)), Rosca('Sin cilindro', helicoide),
+        Rosca('Perno', cara(10, 1.0), threadInfo=N(isInternal=False)), Rosca('Vieja', cara(11, 1.0), isSuppressed=True),
+        Rosca('Por venir', cara(12, 1.0), timelineObject=N(isRolledBack=True))]))), None)
+    assert [(f['operacion'], f['largo_mm'], f['caras']) for f in filas if 'nota' not in f] == [
+        ('Entera', 12, [1]), ('Parcial', 6, [2]), ('Recortada', 5, [3]), ('Dos huecos', 10, [4]), ('Dos huecos', 8, [5]),
+        ('Partida', 10, [6, 7]), ('Modelada', 10, [8])]
+    assert {f['diametro_mm'] for f in filas if 'nota' not in f} == {6.0}
+    assert [f['operacion'] for f in filas if 'nota' in f] == ['Sin cilindro']
+
+
+def test_el_largo_de_la_rosca_de_un_taladro_se_encuentra_aunque_su_cara_sea_del_taladro():
+    """Nombres tal como los da Fusion (demo 23): la cara es de Hole1, pero el largo es de Hole1-Thread1."""
+    b = probar(Diseno(lambda v: dict(caja(dict(v, radio=5, fondo=10, ancho=30)), radios_internos=[], cavidades=[], roscas=[
+        {'operacion': 'Hole1-Thread1', 'diametro_mm': 6.0, 'largo_mm': 6.0, 'caras': [0], 'donde': [0, 0, 0]}])))
+    violacion = b.v._plana(b.v._violaciones[0])
+    b.v.cerrar()
+    cargar_comun(DEMOS).trazar([violacion], {0: ['Hole1']}, {'Hole1': [{'nombre': 'd3'}], 'Hole1-Thread1': [{'nombre': 'd7'}],
+                                                             'Base': [{'nombre': 'd1'}]}, {})
+    assert {p['nombre'] for p in violacion['parametros_candidatos']} == {'d3', 'd7'}
+
+
+def test_el_diametro_nominal_sale_en_mm_aunque_la_rosca_sea_en_pulgadas():
+    c = cargar_comun(DEMOS)   # tamaño y diámetro mayor (cm) tal como los da Fusion
+
+    def nominal(tamano, mayor):
+        return c.diametro_nominal(N(threadSize=tamano, majorDiameter=mayor))
+    assert nominal('6.0', 0.6147) == 6.0 and nominal('0.25', 0.0266) == 0.25
+    assert nominal('1/4', 0.6731) == 6.35 and nominal('1 3/8', 3.5687) == 34.925
+    assert nominal('1/16', 0.7723) == 7.723   # rosca de tubo: el tamaño no es su diámetro
+    assert nominal('raro', 0.5) == 5.0
 
 
 if __name__ == '__main__':

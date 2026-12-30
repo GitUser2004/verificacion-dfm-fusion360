@@ -1,0 +1,252 @@
+{
+  "id": "20261230_172844_7c2496",
+  "ok": true,
+  "result": {
+    "resumen": [
+      "nist_ctc_02_as (493 caras)  ms {'pared': 677.515, 'altura': 70.383, 'extraer_todo': 2616.043}  {'pared_recomendada': 1, 'recorridos': 2}  sin medir []",
+      "nist_ctc_04_as (405 caras)  ms {'pared': 321.186, 'altura': 55.492, 'extraer_todo': 1022.166}  {'radio_herramienta': 9, 'radio_recomendado': 12, 'pared_recomendada': 1, 'recorridos': 1}  sin medir []",
+      "nist_ftc_08_as (247 caras)  ms {'pared': 305.645, 'altura': 42.589, 'extraer_todo': 705.68}  {'radio_herramienta': 15, 'radio_limite': 8, 'radio_recomendado': 29, 'pared_recomendada': 1}  sin medir []",
+      "nist_ftc_07_as (269 caras)  ms {'pared': 448.224, 'altura': 28.543, 'extraer_todo': 719.093}  {'radio_herramienta': 18, 'radio_limite': 2, 'altura_pared_limite': 3}  sin medir []"
+    ],
+    "piezas": [
+      {
+        "pieza": "nist_ctc_02_as",
+        "caras": 493,
+        "ms": {
+          "pared": 677.515,
+          "altura": 70.383,
+          "extraer_todo": 2616.043
+        },
+        "altas": 4,
+        "conteo": {
+          "pared_recomendada": 1,
+          "recorridos": 2
+        },
+        "no_medido": [],
+        "nuevas": [
+          {
+            "regla": "pared_recomendada",
+            "nivel": "aviso",
+            "respuesta": "elegir",
+            "sentido": "min",
+            "medido": 0.7842,
+            "umbral": 0.8,
+            "unidad": "mm",
+            "caras": [
+              464,
+              466
+            ],
+            "donde": [
+              -166.279,
+              0.643,
+              -18.423
+            ]
+          },
+          {
+            "regla": "recorridos",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 860.0,
+            "umbral": 762,
+            "unidad": "mm",
+            "caras": [],
+            "donde": [
+              0,
+              0,
+              0
+            ],
+            "orden": 0
+          },
+          {
+            "regla": "recorridos",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 680.0,
+            "umbral": 508,
+            "unidad": "mm",
+            "caras": [],
+            "donde": [
+              0,
+              0,
+              100
+            ],
+            "orden": 1
+          }
+        ]
+      },
+      {
+        "pieza": "nist_ctc_04_as",
+        "caras": 405,
+        "ms": {
+          "pared": 321.186,
+          "altura": 55.492,
+          "extraer_todo": 1022.166
+        },
+        "altas": 24,
+        "conteo": {
+          "radio_herramienta": 9,
+          "radio_recomendado": 12,
+          "pared_recomendada": 1,
+          "recorridos": 1
+        },
+        "no_medido": [],
+        "nuevas": [
+          {
+            "regla": "pared_recomendada",
+            "nivel": "aviso",
+            "respuesta": "elegir",
+            "sentido": "min",
+            "medido": 0.7842,
+            "umbral": 0.8,
+            "unidad": "mm",
+            "caras": [
+              380,
+              382
+            ],
+            "donde": [
+              163.721,
+              0.0,
+              19.066
+            ]
+          },
+          {
+            "regla": "recorridos",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 780.0,
+            "umbral": 762,
+            "unidad": "mm",
+            "caras": [],
+            "donde": [
+              0,
+              0,
+              0
+            ],
+            "orden": 0
+          }
+        ]
+      },
+      {
+        "pieza": "nist_ftc_08_as",
+        "caras": 247,
+        "ms": {
+          "pared": 305.645,
+          "altura": 42.589,
+          "extraer_todo": 705.68
+        },
+        "altas": 39,
+        "conteo": {
+          "radio_herramienta": 15,
+          "radio_limite": 8,
+          "radio_recomendado": 29,
+          "pared_recomendada": 1
+        },
+        "no_medido": [],
+        "nuevas": [
+          {
+            "regla": "pared_recomendada",
+            "nivel": "aviso",
+            "respuesta": "elegir",
+            "sentido": "min",
+            "medido": 0.7842,
+            "umbral": 0.8,
+            "unidad": "mm",
+            "caras": [
+              222,
+              224
+            ],
+            "donde": [
+              146.018,
+              -11.661,
+              28.834
+            ]
+          }
+        ]
+      },
+      {
+        "pieza": "nist_ftc_07_as",
+        "caras": 269,
+        "ms": {
+          "pared": 448.224,
+          "altura": 28.543,
+          "extraer_todo": 719.093
+        },
+        "altas": 7,
+        "conteo": {
+          "radio_herramienta": 18,
+          "radio_limite": 2,
+          "altura_pared_limite": 3
+        },
+        "no_medido": [],
+        "nuevas": [
+          {
+            "regla": "altura_pared_limite",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 15.261,
+            "umbral": 15.0,
+            "unidad": "alto/espesor",
+            "caras": [
+              83,
+              171
+            ],
+            "donde": [
+              -146.6418,
+              -57.2234,
+              0.0
+            ],
+            "altura_mm": 145.2436,
+            "espesor_mm": 9.5173
+          },
+          {
+            "regla": "altura_pared_limite",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 15.261,
+            "umbral": 15.0,
+            "unidad": "alto/espesor",
+            "caras": [
+              85,
+              243
+            ],
+            "donde": [
+              146.6418,
+              -57.2234,
+              -0.0
+            ],
+            "altura_mm": 145.2436,
+            "espesor_mm": 9.5173
+          },
+          {
+            "regla": "altura_pared_limite",
+            "nivel": "violacion",
+            "respuesta": "elegir",
+            "sentido": "max",
+            "medido": 37.3686,
+            "umbral": 15.0,
+            "unidad": "alto/espesor",
+            "caras": [
+              86,
+              177
+            ],
+            "donde": [
+              0.0,
+              -118.11,
+              0.0
+            ],
+            "altura_mm": 189.8327,
+            "espesor_mm": 5.08
+          }
+        ]
+      }
+    ]
+  },
+  "stdout": "",
+  "error": null,
+  "elapsed_ms": 13530.372
+}

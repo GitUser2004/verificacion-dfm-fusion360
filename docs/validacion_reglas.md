@@ -129,7 +129,7 @@ DFMPro, 3 en agujeros y 8 en esbeltez [N16] (L). SolidWorks además permite conf
 - **Aplicado al código el 24-dic-2026** (`demos/procesos.py`, `demos/comun.py` y `prototipo/motor/catalogo.py`):
   radio 1/3 y 1/6, fresa ≤ 1.5 × radio, profundidad/ancho como aviso, agujero 4 y 10, pared de torneado 0.8 y
   0.5, y la envolvente del torno del perfil.
-- **Aplicado al add-in el 30-dic-2026** (rama `version-3`, sin probar en Fusion): altura/espesor de pared (8 y
+- **Aplicado al add-in el 30-dic-2026** (rama `version-3`, probado en Fusion con la demo 23): altura/espesor de pared (8 y
   15), agujero mínimo (3 y 2.5), largo de rosca (1.5 y 2 × D), pared (0.8 y 0.5), profundidad / diámetro de
   fresa (6, como aviso) y los recorridos de la máquina.
 - Validados pero todavía sin regla en el código: salida de rosca (tabla de ISO 4755) y profundidad de ranura
